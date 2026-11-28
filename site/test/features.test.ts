@@ -71,11 +71,11 @@ describe("the feature copy", () => {
       expect(["Needs Octo", "Needs Aurral"]).toContain(note);
     }
     expect(DISCOVERY_FEATURES.find((feature) => feature.id === "family")?.needs).toBe("Needs Octo");
-    expect(DISCOVERY_FEATURES.find((feature) => feature.id === "lyrics-top")?.needs).toBe("Needs Octo");
+    expect(DISCOVERY_FEATURES.find((feature) => feature.id === "lyric-sources")?.needs).toBe("Needs Octo");
   });
 
   it("has lyric sources as a text band with no picture, since top songs work on any server", () => {
-    const lyricsTop = DISCOVERY_FEATURES.find((feature) => feature.id === "lyrics-top");
+    const lyricsTop = DISCOVERY_FEATURES.find((feature) => feature.id === "lyric-sources");
     expect(lyricsTop?.title).toBe("Lyric sources and animated covers");
     expect(lyricsTop?.wide).toBeUndefined();
     expect(lyricsTop?.image).toBeUndefined();
@@ -92,16 +92,16 @@ describe("the feature copy", () => {
   });
 
   it("lists the other discovery providers as coming", () => {
-    expect(COMING).toContain("More from discovery providers, such as endless radio on Aurral");
+    expect(COMING).toContain("Endless radio on Aurral");
   });
 
   it("lists exactly the things still on the way", () => {
     expect(COMING).toEqual([
       "Plex servers",
       "Local music files",
-      "Sonor in the App Store, Google Play and the Microsoft Store",
-      "Companion services with their own address, such as Lidarr",
-      "More from discovery providers, such as endless radio on Aurral",
+      "App Store, Google Play and Microsoft Store",
+      "Companion services, such as Lidarr",
+      "Endless radio on Aurral",
     ]);
   });
 

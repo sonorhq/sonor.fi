@@ -99,6 +99,24 @@ describe("the rendered pages", () => {
     expect(html).toContain("Sonor for macOS needs a Mac with Apple silicon.");
   });
 
+  it("shows the Intel Mac the Apple silicon note above the macOS builds, and not to an Apple silicon Mac", async () => {
+    const intel = await render("/", { "user-agent": UA.mac, "sec-ch-ua-platform": '"macOS"', "sec-ch-ua-arch": '"x86"' });
+    expect(intel.html).toContain("These builds are for Macs with Apple silicon and won&#x27;t run on an Intel Mac.");
+    const silicon = await render("/", { "user-agent": UA.mac, "sec-ch-ua-platform": '"macOS"', "sec-ch-ua-arch": '"arm"' });
+    expect(silicon.html).not.toContain("These builds are for Macs with Apple silicon");
+  });
+
+  it("offers the disk image when a Windows PC asks for macOS with ?os=macos, since it has no Mac architecture", async () => {
+    const { html } = await render("/?os=macos", { "user-agent": UA.windows, "sec-ch-ua-platform": '"Windows"', "sec-ch-ua-arch": '"x86"' });
+    const actions = html.match(/<div class="actions">([\s\S]*?)<\/div>/)?.[1] ?? "";
+    expect(actions).toMatch(/href="[^"]*macos\.dmg" download=""/);
+  });
+
+  it("keeps the octo-fiesta name on one line in the provider note", async () => {
+    const { html } = await render("/");
+    expect(html).toContain('<span class="nowrap">octo-fiesta</span>');
+  });
+
   it("says Windows has media keys, not system media controls", async () => {
     const { html } = await render("/", { "user-agent": UA.windows });
     expect(html).toContain("<span>Media keys</span>");
@@ -157,7 +175,7 @@ describe("the rendered pages", () => {
     expect(html).not.toContain("/screenshots/features/devices.webp");
     expect(html).toContain("<h2>Discover new music</h2>");
     expect(html).toContain("Discovery needs a discovery provider on your server");
-    expect(html).toContain("Octo or octo-fiesta");
+    expect(html).toContain('Octo or <span class="nowrap">octo-fiesta</span>');
     expect(html).toContain("Apple silicon");
     expect(html).toContain("<h3>Add music to your library</h3>");
     expect(html).toContain("such as Soulseek");

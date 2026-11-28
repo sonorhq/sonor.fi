@@ -32,7 +32,8 @@ async function data(pageContext: {
   const detected = detectPlatform(hintsFromHeaders(pageContext.headers ?? {}));
   // ?os= picks the platform for the page (and the tab), for testing; anything else is ignored.
   const override = parseOS(pageContext.urlParsed?.search?.os);
-  const platform: Platform = override ? { ...detected, os: override } : detected;
+  // An architecture belongs to the system it was read from: a Windows x64 PC asking for macOS has no arch.
+  const platform: Platform = override ? { os: override, arch: override === detected.os ? detected.arch : "unknown" } : detected;
   const release = await latestRelease();
   if (!release) return { platform, downloads: null };
 

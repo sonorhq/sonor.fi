@@ -74,10 +74,6 @@ function primaryFor(platform: Platform, downloads: Downloads | null): Primary {
       meta: "Public TestFlight beta · App Store coming",
     };
   }
-  // Only a Mac that reports Intel is ruled out; an unknown architecture still gets the file.
-  if (os === "macos" && platform.arch === "x64") {
-    return { label: `Download for ${name}`, href: "#download", file: false, meta: "Sonor for macOS needs a Mac with Apple silicon." };
-  }
   if (!downloads) {
     return {
       label: `Download for ${name}`,
@@ -89,12 +85,11 @@ function primaryFor(platform: Platform, downloads: Downloads | null): Primary {
   const file = pickFile(downloads.files, { os, arch: platform.arch });
   if (!file) {
     const arch = ARCH_NAMES[platform.arch] ? ` ${ARCH_NAMES[platform.arch]}` : "";
-    return {
-      label: `Download for ${name}`,
-      href: "#download",
-      file: false,
-      meta: `No ${name}${arch} build in ${downloads.version}; see all downloads.`,
-    };
+    const meta =
+      os === "macos" && platform.arch === "x64"
+        ? "Sonor for macOS needs a Mac with Apple silicon."
+        : `No ${name}${arch} build in ${downloads.version}; see all downloads.`;
+    return { label: `Download for ${name}`, href: "#download", file: false, meta };
   }
   return {
     label: `Download for ${name}`,
@@ -172,7 +167,7 @@ export function DownloadTabs({ platform, downloads }: { platform: Platform; down
       </div>
       <div className="panels">
         {TABS.map((tab) => (
-          <Panel key={tab.os} os={tab.os} note={tab.note} downloads={downloads} hidden={selected !== tab.os} />
+          <Panel key={tab.os} os={tab.os} note={tab.note} platform={platform} downloads={downloads} hidden={selected !== tab.os} />
         ))}
       </div>
       <p className="fine">
@@ -192,14 +187,33 @@ export function DownloadTabs({ platform, downloads }: { platform: Platform; down
   );
 }
 
-function Panel({ os, note, downloads, hidden }: { os: Exclude<OS, "unknown">; note: string; downloads: Downloads | null; hidden: boolean }) {
+function Panel({
+  os,
+  note,
+  platform,
+  downloads,
+  hidden,
+}: {
+  os: Exclude<OS, "unknown">;
+  note: string;
+  platform: Platform;
+  downloads: Downloads | null;
+  hidden: boolean;
+}) {
   const files = downloads ? (groupByOS(downloads.files).find((group) => group.os === os)?.files ?? []) : [];
+  // The disk image below is for Apple silicon only, so an Intel Mac is told before it is offered the file.
+  const intelMac = os === "macos" && platform.arch === "x64";
   return (
     <div className="panel" role="tabpanel" tabIndex={0} id={`panel-${os}`} aria-labelledby={`tab-${os}`} hidden={hidden}>
       <header>
         <h3>{OS_NAMES[os]}</h3>
         <span>{note}</span>
       </header>
+      {intelMac ? (
+        <div className="soon">
+          <p>These builds are for Macs with Apple silicon and won't run on an Intel Mac.</p>
+        </div>
+      ) : null}
       {os === "ios" ? (
         <div className="soon">
           <p>

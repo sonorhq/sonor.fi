@@ -79,8 +79,8 @@ export default function Page() {
           </div>
           <div className="notes">
             <p className="note">
-              Discovery needs a discovery provider on your server. Today that is Octo or octo-fiesta, which run in front of
-              Navidrome, or Aurral, a music server with its own discovery. More are planned. On any other server, Sonor is the
+              Discovery needs a discovery provider on your server. Today that is Octo or <span className="nowrap">octo-fiesta</span>,
+              which run in front of Navidrome, or Aurral, a music server with its own discovery. More are planned. On any other server, Sonor is the
               player above.
             </p>
             <p className="note">

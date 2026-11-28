@@ -121,7 +121,7 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "likes",
     title: "Likes, ratings and top songs",
-    text: "Like songs, albums and artists, and rate songs from one to five, on your server. Artist pages show their most played songs.",
+    text: "Like songs, albums and artists on your server, and rate songs from one to five on Subsonic and Navidrome servers. Artist pages show their most played songs.",
     where: "Everywhere",
     flagship: true,
     image: {
@@ -170,19 +170,19 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "radio",
     title: "Radio from any song",
-    text: "Start a radio from a song, album or artist, and your server fills the queue with similar music, when it offers that.",
+    text: "Start a radio from a song, album or artist, and the queue fills with similar music from your server.",
     where: "Everywhere",
   },
   {
     id: "updates",
     title: "Updates in the app",
-    text: "Sonor tells you when a new version is out. On desktop and Android it downloads the update, checks it and installs it for you.",
+    text: "Sonor tells you when a new version is out. On macOS, Windows, Android and the Linux AppImage it downloads the update, checks it and installs it for you.",
     where: "Desktop · Android · iPhone through TestFlight",
   },
   {
     id: "phone-controls",
     title: "Lock screen and headphones",
-    text: "The lock screen, the notification and your headphones control playback, and music pauses for a call.",
+    text: "The lock screen, Control Centre or the notification, and your headphones control playback. Music pauses for a call and when headphones are unplugged.",
     where: "Android · iPhone",
   },
   {
@@ -287,7 +287,7 @@ export const DISCOVERY_FEATURES: Feature[] = [
     needs: "Needs Octo",
   },
   {
-    id: "lyrics-top",
+    id: "lyric-sources",
     title: "Lyric sources and animated covers",
     text: "Choose another lyric source when the first one is wrong. Some albums have animated covers.",
     needs: "Needs Octo",
@@ -298,7 +298,7 @@ export const DISCOVERY_FEATURES: Feature[] = [
 export const COMING: string[] = [
   "Plex servers",
   "Local music files",
-  "Sonor in the App Store, Google Play and the Microsoft Store",
-  "Companion services with their own address, such as Lidarr",
-  "More from discovery providers, such as endless radio on Aurral",
+  "App Store, Google Play and Microsoft Store",
+  "Companion services, such as Lidarr",
+  "Endless radio on Aurral",
 ];
