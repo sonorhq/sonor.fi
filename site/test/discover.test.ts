@@ -34,6 +34,8 @@ describe("the music discovery page", () => {
     expect(html).toContain('<link rel="canonical" href="https://sonor.fi/discover"/>');
     expect(html).toContain('href="https://github.com/winters27/octo"');
     expect(html).toContain('href="https://github.com/lklynet/aurral"');
+    // Links to other projects open in a new tab, so the reader keeps this page.
+    expect(html).toContain('href="https://github.com/lklynet/aurral" target="_blank" rel="noopener noreferrer"');
     expect(html).toContain('href="https://github.com/V1ck3s/octo-fiesta"');
     expect(html).toContain("Three work today");
     expect(html).not.toContain("Top songs on artist pages");

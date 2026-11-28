@@ -78,7 +78,7 @@ export default function Page() {
       </p>
       <h3>Lyrics from LRCLIB</h3>
       <p>
-        When your server has no lyrics for a song, Sonor asks <a href="https://lrclib.net">LRCLIB</a> with the song's
+        When your server has no lyrics for a song, Sonor asks <a href="https://lrclib.net" target="_blank" rel="noopener noreferrer">LRCLIB</a> with the song's
         title, artist, album and length. LRCLIB sees your IP address. This is on by default; turn it off with Settings ›
         Privacy › Look up lyrics online.
       </p>
@@ -137,7 +137,7 @@ export default function Page() {
         keeps none of them. The release list comes from GitHub through our server, not from your browser. Cloudflare
         sees your IP address to deliver the page and protect it from attacks, and keeps its standard traffic
         statistics for us, such as the number of visits and the countries they come from, which we only see in total.
-        That is handled under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.
+        That is handled under <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare's privacy policy</a>.
       </p>
 
       <h2>Who else handles the data</h2>

@@ -49,7 +49,7 @@ export default function Page() {
 
       <h3>Octo, for Navidrome</h3>
       <p>
-        <a href="https://github.com/winters27/octo">Octo</a> is an extension that runs in front of Navidrome. It gives
+        <a href="https://github.com/winters27/octo" target="_blank" rel="noopener noreferrer">Octo</a> is an extension that runs in front of Navidrome. It gives
         Sonor the most discovery: mixes and stations, charts by country, search for songs, albums and artists you can
         play, adding music with a choice of copy that shows quality, format, size and source, and family requests that
         wait for the owner's approval. It also adds a choice of lyric sources and animated covers on some albums.
@@ -57,7 +57,7 @@ export default function Page() {
 
       <h3>Aurral</h3>
       <p>
-        <a href="https://github.com/lklynet/aurral">Aurral</a> is a music server with its own discovery. You sign in to it
+        <a href="https://github.com/lklynet/aurral" target="_blank" rel="noopener noreferrer">Aurral</a> is a music server with its own discovery. You sign in to it
         as you would to any Subsonic server, and Sonor adds its mixes made for you, playlists by genre, mood and decade,
         playlists shared from other Aurral servers, and the charts for your server's region, with a chart for each genre.
         Search also finds artists and albums you don't have, and their songs play a 30-second preview. You can add songs
@@ -67,7 +67,7 @@ export default function Page() {
 
       <h3>octo-fiesta, for Navidrome</h3>
       <p>
-        <a href="https://github.com/V1ck3s/octo-fiesta">octo-fiesta</a> runs in front of Navidrome and adds a streaming
+        <a href="https://github.com/V1ck3s/octo-fiesta" target="_blank" rel="noopener noreferrer">octo-fiesta</a> runs in front of Navidrome and adds a streaming
         catalogue to search. Catalogue songs are marked, and playing one adds it to your library.
       </p>
 
