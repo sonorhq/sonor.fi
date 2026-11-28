@@ -5,7 +5,7 @@ export default function Page() {
   return (
     <article className="narrow-page policy">
       <h1>Privacy policy</h1>
-      <p className="updated">Last updated: 23 November 2026</p>
+      <p className="updated">Last updated: 28 November 2026</p>
 
       <p>
         Sonor is a music player for servers you choose. It has no accounts and no ads, and the app carries no
@@ -57,7 +57,7 @@ export default function Page() {
       </p>
       <p>
         <strong>Why:</strong> to tell you when a new version is out, since betas expire, and to count how many people
-        use each version and platform, so we know what to support. We only look at totals.{" "}
+        use each version and platform, so we know what to support. We only look at totals, and keep daily totals as described below.{" "}
         <strong>Legal basis:</strong> our legitimate interest (GDPR article 6(1)(f)). You can object at any time: turn
         off Settings › About › Check for updates, and nothing is sent.
       </p>
@@ -146,6 +146,7 @@ export default function Page() {
           Cloudflare runs this website and api.sonor.fi for us, stores the update check records and keeps the
           website's traffic statistics.
         </li>
+        <li>GitHub stores the daily totals of the update checks for us, in a private repository.</li>
         <li>
           GitHub, Apple, LRCLIB, the image services your server links to, and your server's operator receive data from
           your device directly, as described above, under their own terms. We don't share or sell anything.
@@ -155,8 +156,13 @@ export default function Page() {
       <h2>How long we keep it</h2>
       <p>
         Update check records are deleted after three months, which is how long Cloudflare Analytics Engine keeps them.
-        Each month's salt is deleted when the month ends, with backups for up to about 30 days more. We keep nothing
-        else.
+        Each month's salt is deleted when the month ends, with backups for up to about 30 days more.
+      </p>
+      <p>
+        Once a day we count the checks of the day before: how many there were, from how many different hashes, and
+        how they split by version, operating system and platform. We keep those daily totals without a time limit,
+        to see how use changes over time. They hold no hashes, no IP addresses and nothing about a single device.
+        We keep nothing else.
       </p>
 
       <h2>Your rights</h2>
