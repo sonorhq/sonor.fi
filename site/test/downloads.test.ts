@@ -80,6 +80,10 @@ describe("pickFile", () => {
     expect(pickFile(files, platform)?.name.endsWith(suffix)).toBe(true);
   });
 
+  it("offers an Intel Mac nothing, since the plain macOS file is for Apple silicon", () => {
+    expect(pickFile(files, at("macos", "x64"))).toBeUndefined();
+  });
+
   it("offers nothing for arm64 Linux when the release has no arm64 build", () => {
     expect(pickFile(files, at("linux", "arm64"))).toBeUndefined();
   });

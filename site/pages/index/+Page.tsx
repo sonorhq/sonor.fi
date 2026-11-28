@@ -79,8 +79,9 @@ export default function Page() {
           </div>
           <div className="notes">
             <p className="note">
-              Discovery needs a discovery provider on your server. Today that is Octo, which runs in front of Navidrome, or
-              Aurral, a music server with its own discovery. More are planned. On any other server, Sonor is the player above.
+              Discovery needs a discovery provider on your server. Today that is Octo or <span className="nowrap">octo-fiesta</span>,
+              which run in front of Navidrome, or Aurral, a music server with its own discovery. More are planned. On any other server, Sonor is the
+              player above.
             </p>
             <p className="note">
               Sonor never downloads music from the internet itself. Your server does, with the tools you connect to it; Sonor

@@ -71,24 +71,67 @@ describe("the feature copy", () => {
       expect(["Needs Octo", "Needs Aurral"]).toContain(note);
     }
     expect(DISCOVERY_FEATURES.find((feature) => feature.id === "family")?.needs).toBe("Needs Octo");
-    expect(DISCOVERY_FEATURES.find((feature) => feature.id === "lyrics-top")?.needs).toBeUndefined();
+    expect(DISCOVERY_FEATURES.find((feature) => feature.id === "lyric-sources")?.needs).toBe("Needs Octo");
+  });
+
+  it("has lyric sources as a text band with no picture, since top songs work on any server", () => {
+    const lyricsTop = DISCOVERY_FEATURES.find((feature) => feature.id === "lyric-sources");
+    expect(lyricsTop?.title).toBe("Lyric sources and animated covers");
+    expect(lyricsTop?.wide).toBeUndefined();
+    expect(lyricsTop?.image).toBeUndefined();
+  });
+
+  it("makes likes a flagship with its picture ready", () => {
+    const likes = CORE_FEATURES.find((feature) => feature.id === "likes");
+    expect(likes?.flagship).toBe(true);
+    expect(readyImage(likes!)?.src).toBe("/screenshots/features/lyrics-top.webp");
+  });
+
+  it("does not list ListenBrainz as coming", () => {
+    expect(COMING.join(" ")).not.toContain("ListenBrainz");
   });
 
   it("lists the other discovery providers as coming", () => {
-    expect(COMING).toContain("More discovery providers");
+    expect(COMING).toContain("Endless radio on Aurral");
+  });
+
+  it("lists exactly the things still on the way", () => {
+    expect(COMING).toEqual([
+      "Plex servers",
+      "Local music files",
+      "App Store, Google Play and Microsoft Store",
+      "Companion services, such as Lidarr",
+      "Endless radio on Aurral",
+    ]);
   });
 
   it("shows six accent icons", () => {
     expect(ACCENT_ICONS).toHaveLength(6);
   });
 
-  it("makes two flagship rows, in order, each with its picture", () => {
-    expect(CORE_FEATURES.filter(isFlagship).map((feature) => feature.id)).toEqual(["offline", "lyrics"]);
+  it("makes three flagship rows, in order, each with its picture", () => {
+    expect(CORE_FEATURES.filter(isFlagship).map((feature) => feature.id)).toEqual(["offline", "lyrics", "likes"]);
   });
 
-  it("puts the other nine features in the grid, each with a platform note", () => {
+  it("puts the devices and cast cards and then twelve short cards in the grid, each with a platform note", () => {
     const grid = CORE_FEATURES.filter((feature) => !isFlagship(feature) && !feature.visual);
-    expect(grid).toHaveLength(10);
+    expect(grid).toHaveLength(14);
+    expect(grid.map((feature) => feature.id)).toEqual([
+      "devices",
+      "cast",
+      "gapless",
+      "car",
+      "siri",
+      "scrobbling",
+      "playlists",
+      "radio",
+      "updates",
+      "phone-controls",
+      "cache",
+      "media-keys",
+      "tray",
+      "privacy",
+    ]);
     for (const feature of grid) {
       expect(feature.where, feature.id).toBeTruthy();
     }
@@ -100,7 +143,7 @@ describe("the feature copy", () => {
   });
 
   it("shows the wide discovery cards, and the family feature as a text band", () => {
-    expect(DISCOVERY_FEATURES.filter((feature) => feature.wide).map((feature) => feature.id)).toEqual(["discovery", "lyrics-top"]);
+    expect(DISCOVERY_FEATURES.filter((feature) => feature.wide).map((feature) => feature.id)).toEqual(["discovery", "search"]);
     expect(readyImage(DISCOVERY_FEATURES.find((feature) => feature.id === "family")!)).toBeUndefined();
   });
 

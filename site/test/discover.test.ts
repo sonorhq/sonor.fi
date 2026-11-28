@@ -34,6 +34,11 @@ describe("the music discovery page", () => {
     expect(html).toContain('<link rel="canonical" href="https://sonor.fi/discover"/>');
     expect(html).toContain('href="https://github.com/winters27/octo"');
     expect(html).toContain('href="https://github.com/lklynet/aurral"');
+    // Links to other projects open in a new tab, so the reader keeps this page.
+    expect(html).toContain('href="https://github.com/lklynet/aurral" target="_blank" rel="noopener noreferrer"');
+    expect(html).toContain('href="https://github.com/V1ck3s/octo-fiesta"');
+    expect(html).toContain("Three work today");
+    expect(html).not.toContain("Top songs on artist pages");
     expect(html).toContain('href="/#download"');
     expect(html).toContain("/screenshots/features/discovery.webp");
     expect(html).not.toContain("noindex");
@@ -81,6 +86,11 @@ describe("public/llms.txt", () => {
   it("starts with the site name and links to the discovery page", () => {
     expect(llms.startsWith("# Sonor")).toBe(true);
     expect(llms).toContain("https://sonor.fi/discover");
+  });
+
+  it("names octo-fiesta as a discovery provider", () => {
+    expect(llms).toContain("(Octo, octo-fiesta or Aurral today)");
+    expect(llms).toContain("https://github.com/V1ck3s/octo-fiesta");
   });
 
   it("uses no en or em dashes", () => {

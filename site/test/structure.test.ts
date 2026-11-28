@@ -39,14 +39,20 @@ describe("the home page structure", () => {
 
   it("puts the flagship rows first, then the features grid, then discovery", async () => {
     const html = await render("/");
-    // Two flagship rows alternate: the first is flipped, the second is not.
-    expect(html.match(/class="split flip"/g)).toHaveLength(1);
+    // Three flagship rows alternate: the first and third are flipped, the second is not.
+    expect(html.match(/class="split flip"/g)).toHaveLength(2);
     const offline = html.indexOf("<h3>Offline downloads</h3>");
     const gapless = html.indexOf("<h3>Gapless playback</h3>");
     const discover = html.indexOf("<h2>Discover new music</h2>");
     expect(offline).toBeGreaterThan(-1);
     expect(offline).toBeLessThan(gapless);
     expect(gapless).toBeLessThan(discover);
+  });
+
+  it("gives the grid twelve short cards after the two span cards, so the rows fill", async () => {
+    const html = await render("/");
+    expect(html.match(/<li class="card">/g)).toHaveLength(12);
+    expect(html.match(/<li class="card span-row">/g)).toHaveLength(2);
   });
 
   it("shows the family feature as a text band, with its provider note", async () => {

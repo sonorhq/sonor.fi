@@ -102,7 +102,7 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "lyrics",
     title: "Synced lyrics",
-    text: "Lyrics follow the line being sung. If your server has none, Sonor can look them up on LRCLIB, and you can switch that off.",
+    text: "Lyrics follow the line being sung. If your server has none, Sonor can look them up on LRCLIB, and you can switch that off. Under the cover, Now Playing shows the artist and the song's credits, when your server has them.",
     where: "Everywhere",
     flagship: true,
     image: {
@@ -114,6 +114,25 @@ export const CORE_FEATURES: Feature[] = [
       phone: {
         src: "/screenshots/phone/lyrics.webp",
         alt: "Synced lyrics on the phone, with the line being sung highlighted and the lines further away blurred.",
+        ready: true,
+      },
+    },
+  },
+  {
+    id: "likes",
+    title: "Likes, ratings and top songs",
+    text: "Like songs, albums and artists on your server, and rate songs from one to five on Subsonic and Navidrome servers. Artist pages show their most played songs.",
+    where: "Everywhere",
+    flagship: true,
+    image: {
+      src: "/screenshots/features/lyrics-top.webp",
+      width: 1600,
+      height: 1005,
+      alt: "An artist page in Sonor with the Popular list of top songs, most played on Last.fm.",
+      ready: true,
+      phone: {
+        src: "/screenshots/phone/lyrics-top.webp",
+        alt: "An artist page on the phone with its Popular list of most played songs from Last.fm.",
         ready: true,
       },
     },
@@ -141,6 +160,30 @@ export const CORE_FEATURES: Feature[] = [
     title: "Scrobbling, with a switch",
     text: "Plays count on your server and in the services it reports to. Switch reporting off to listen anonymously.",
     where: "Everywhere",
+  },
+  {
+    id: "playlists",
+    title: "Playlists and queue",
+    text: "Make playlists, rename them, reorder their songs and add whole albums. Play next or add to the queue, and pick up where you left off when you open Sonor again.",
+    where: "Everywhere",
+  },
+  {
+    id: "radio",
+    title: "Radio from any song",
+    text: "Start a radio from a song, album or artist, and the queue fills with similar music from your server.",
+    where: "Everywhere",
+  },
+  {
+    id: "updates",
+    title: "Updates in the app",
+    text: "Sonor tells you when a new version is out. On macOS, Windows, Android and the Linux AppImage it downloads the update, checks it and installs it for you.",
+    where: "Desktop · Android · iPhone through TestFlight",
+  },
+  {
+    id: "phone-controls",
+    title: "Lock screen and headphones",
+    text: "The lock screen, Control Centre or the notification, and your headphones control playback. Music pauses for a call and when headphones are unplugged.",
+    where: "Android · iPhone",
   },
   {
     id: "cache",
@@ -175,7 +218,7 @@ export const CORE_FEATURES: Feature[] = [
   },
 ];
 
-/** Music discovery: what Sonor shows when the server has a discovery provider (Octo or Aurral today). Nothing here shows on other servers. */
+/** Music discovery: what Sonor shows when the server has a discovery provider (Octo, octo-fiesta or Aurral today). Nothing here shows on other servers. */
 export const DISCOVERY_FEATURES: Feature[] = [
   {
     id: "discovery",
@@ -198,6 +241,7 @@ export const DISCOVERY_FEATURES: Feature[] = [
   {
     id: "search",
     title: "Search beyond your library",
+    wide: true,
     text: "Search also finds music your server doesn't have yet, marked so you can tell, and you can play it. With Aurral, search finds artists and albums, and songs you don't have play a 30-second preview.",
     image: {
       src: "/screenshots/features/search.webp",
@@ -243,28 +287,18 @@ export const DISCOVERY_FEATURES: Feature[] = [
     needs: "Needs Octo",
   },
   {
-    id: "lyrics-top",
-    title: "Lyrics and top songs",
-    wide: true,
-    text: "Artist pages show their top songs. Choosing another lyric source when the first one is wrong, and animated covers on some albums, need Octo.",
-    image: {
-      src: "/screenshots/features/lyrics-top.webp",
-      width: 1600,
-      height: 1005,
-      alt: "An artist page in Sonor with the Popular list of top songs, most played on Last.fm.",
-      ready: true,
-      phone: {
-        src: "/screenshots/phone/lyrics-top.webp",
-        alt: "An artist page on the phone with its Popular list of most played songs from Last.fm.",
-        ready: true,
-      },
-    },
+    id: "lyric-sources",
+    title: "Lyric sources and animated covers",
+    text: "Choose another lyric source when the first one is wrong. Some albums have animated covers.",
+    needs: "Needs Octo",
   },
 ];
 
 /** Things on the way. Not in the app yet. */
 export const COMING: string[] = [
   "Plex servers",
-  "Companion services, such as ListenBrainz",
-  "More discovery providers",
+  "Local music files",
+  "App Store, Google Play and Microsoft Store",
+  "Companion services, such as Lidarr",
+  "Endless radio on Aurral",
 ];
