@@ -15,8 +15,8 @@ export const OS_NAMES: Record<OS, string> = {
 
 /** The tabs, in the order of the page; the notes are what the platform adds. */
 const TABS: { os: Exclude<OS, "unknown">; note: string }[] = [
-  { os: "macos", note: "Media keys · Now Playing" },
-  { os: "windows", note: "Media keys · system media controls" },
+  { os: "macos", note: "Apple silicon · Media keys · Now Playing" },
+  { os: "windows", note: "Media keys" },
   { os: "linux", note: "x86_64 · MPRIS" },
   { os: "android", note: "Android Auto" },
   { os: "ios", note: "CarPlay" },
@@ -73,6 +73,10 @@ function primaryFor(platform: Platform, downloads: Downloads | null): Primary {
       file: false,
       meta: "Public TestFlight beta · App Store coming",
     };
+  }
+  // Only a Mac that reports Intel is ruled out; an unknown architecture still gets the file.
+  if (os === "macos" && platform.arch === "x64") {
+    return { label: `Download for ${name}`, href: "#download", file: false, meta: "Sonor for macOS needs a Mac with Apple silicon." };
   }
   if (!downloads) {
     return {

@@ -78,8 +78,10 @@ function acceptedArch(os: DownloadFile["os"], arch: Platform["arch"]): string[] 
     case "linux":
       return arch === "arm64" ? ["arm64", "any"] : ["x64", "any"];
     case "macos":
-      // Apple Silicon can run an Intel build under Rosetta, and Intel can't run an arm64 one.
-      return arch === "arm64" ? ["arm64", "universal", "x64", "any"] : ["universal", "x64", "any", "arm64"];
+      // Apple silicon can run an Intel build under Rosetta. The plain macOS file is arm64 only, so an Intel Mac gets none.
+      if (arch === "arm64") return ["arm64", "universal", "x64", "any"];
+      if (arch === "x64") return ["universal", "x64"];
+      return ["universal", "x64", "any", "arm64"];
     case "android":
       return ["any"];
   }

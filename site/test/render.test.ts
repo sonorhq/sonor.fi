@@ -84,6 +84,27 @@ describe("the rendered pages", () => {
     expect(html).toContain("Download for macOS</a>");
   });
 
+  it("offers the disk image to a Mac that reports Apple silicon, and says the Mac tab is for Apple silicon", async () => {
+    const { html } = await render("/", { "user-agent": UA.mac, "sec-ch-ua-arch": '"arm"' });
+    expect(html).toContain('sonor-0.1.0-beta.23-d265ff1-macos.dmg" download="">');
+    expect(html).toContain("Apple silicon · Media keys · Now Playing");
+  });
+
+  it("gives an Intel Mac no download, and says Sonor for macOS needs Apple silicon", async () => {
+    const { html } = await render("/", { "user-agent": UA.mac, "sec-ch-ua-arch": '"x86"' });
+    // The hero's actions row holds the primary button; the macOS tab below still lists the file.
+    const actions = html.match(/<div class="actions">([\s\S]*?)<\/div>/)?.[1] ?? "";
+    expect(actions).toContain('<a class="btn btn-primary" href="#download">');
+    expect(actions).not.toContain(' download=""');
+    expect(html).toContain("Sonor for macOS needs a Mac with Apple silicon.");
+  });
+
+  it("says Windows has media keys, not system media controls", async () => {
+    const { html } = await render("/", { "user-agent": UA.windows });
+    expect(html).toContain("<span>Media keys</span>");
+    expect(html).not.toContain("system media controls");
+  });
+
   it("says iOS has no download yet, without a link", async () => {
     const { html } = await render("/", { "user-agent": UA.iphone });
     expect(html).toContain("Join the iPhone beta");
@@ -136,6 +157,8 @@ describe("the rendered pages", () => {
     expect(html).not.toContain("/screenshots/features/devices.webp");
     expect(html).toContain("<h2>Discover new music</h2>");
     expect(html).toContain("Discovery needs a discovery provider on your server");
+    expect(html).toContain("Octo or octo-fiesta");
+    expect(html).toContain("Apple silicon");
     expect(html).toContain("<h3>Add music to your library</h3>");
     expect(html).toContain("such as Soulseek");
     expect(html).toContain('href="/discover">How music discovery works in Sonor</a>');

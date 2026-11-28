@@ -37,13 +37,12 @@ export default function Page() {
           A choice of copy when your server finds more than one: with Octo, or on Aurral for accounts allowed to manage
           downloads.
         </li>
-        <li>Top songs on artist pages, from your library and beyond it.</li>
       </ul>
 
       <h2>What you need: a discovery provider</h2>
       <p>
         Discovery comes from software on your server's side that knows about music beyond your library. Sonor calls it a
-        discovery provider. Two work today, and more are planned. Sonor checks what your server offers when you sign in,
+        discovery provider. Three work today, and more are planned. Sonor checks what your server offers when you sign in,
         and shows only what it supports. On a plain Subsonic, Navidrome, Jellyfin or Emby server none of this appears, and
         Sonor is the music player you already know.
       </p>
@@ -64,6 +63,12 @@ export default function Page() {
         Search also finds artists and albums you don't have, and their songs play a 30-second preview. You can add songs
         and albums when your account may add music, and an account allowed to manage downloads can choose another copy of
         a song. Aurral's plugin actions show in a song's menu.
+      </p>
+
+      <h3>octo-fiesta, for Navidrome</h3>
+      <p>
+        <a href="https://github.com/V1ck3s/octo-fiesta">octo-fiesta</a> runs in front of Navidrome and adds a streaming
+        catalogue to search. Catalogue songs are marked, and playing one adds it to your library.
       </p>
 
       <h2>How adding music to your library works</h2>
