@@ -8,5 +8,6 @@ overrides:
 allowBuilds:
   esbuild: false
   workerd: false
+  core-js: false
 minimumReleaseAgeExclude:
   - '@mattiasbuelens/chromecast-emulator@0.3.0'

@@ -49,6 +49,9 @@ jobs:
 
       # Vike builds the Worker and its assets into site/dist; wrangler deploys that build.
       - name: Build the website
+        # The PostHog project key is public; while the variable is unset, the site is built with no analytics.
+        env:
+          VITE_POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
         run: pnpm --filter ./site build
 
       # Static assets on Workers (the successor of Pages), with sonor.fi as custom domain.

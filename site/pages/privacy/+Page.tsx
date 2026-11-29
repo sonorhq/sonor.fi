@@ -1,16 +1,19 @@
 // The privacy policy. Every claim here is checked against the app and Worker code; change them together.
 const CONTACT = "privacy@sonor.fi";
+// TODO(owner): PostHog's event retention for the sonor.fi project (PostHog › Settings › Project). Confirm before enabling the key.
+// Also turn on Settings › Web analytics › Cookieless tracking in PostHog first, or every event is discarded.
+const POSTHOG_RETENTION = "one year";
 
 export default function Page() {
   return (
     <article className="narrow-page policy">
       <h1>Privacy policy</h1>
-      <p className="updated">Last updated: 28 November 2026</p>
+      <p className="updated">Last updated: 29 November 2026</p>
 
       <p>
         Sonor is a music player for servers you choose. It has no accounts and no ads, and the app carries no
-        third-party analytics, tracking or crash-reporting tools. This page says what leaves your device, where it goes
-        and why.
+        third-party analytics, tracking or crash-reporting tools. The website counts page views without cookies, as
+        described below. This page says what leaves your device, where it goes and why.
       </p>
 
       <h2>In short</h2>
@@ -19,7 +22,7 @@ export default function Page() {
         <li>
           From the app, only the update check reaches us. We count those checks in total, and you can turn them off.
         </li>
-        <li>The website counts visits in total through Cloudflare, without cookies or anything that runs in your browser.</li>
+        <li>The website counts page views through PostHog, and visits through Cloudflare, only in total. Nothing is stored on your device.</li>
         <li>A few optional features contact other services straight from your device. Each one has a switch.</li>
       </ul>
 
@@ -132,19 +135,44 @@ export default function Page() {
 
       <h2>This website</h2>
       <p>
-        sonor.fi runs on Cloudflare. It sets no cookies, runs no tracking scripts, and loads no outside fonts, scripts
-        or images. To suggest the right download, it reads the system details your browser sends with each visit, and
-        keeps none of them. The release list comes from GitHub through our server, not from your browser. Cloudflare
-        sees your IP address to deliver the page and protect it from attacks, and keeps its standard traffic
-        statistics for us, such as the number of visits and the countries they come from, which we only see in total.
-        That is handled under <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare's privacy policy</a>.
+        sonor.fi runs on Cloudflare. It sets no cookies and loads no fonts, scripts or images from other sites. To
+        suggest the right download, it reads the system details your browser sends with each visit, and keeps none of
+        them. The release list comes from GitHub through our server, not from your browser. Cloudflare sees your IP
+        address to deliver the page and protect it from attacks, and keeps its standard traffic statistics for us, such
+        as the number of visits and the countries they come from, which we only see in total. That is handled under{" "}
+        <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare's privacy policy</a>.
+      </p>
+      <p>
+        To see which pages are read and how people find the site, it runs PostHog's analytics script. The script is
+        part of the site's own code, served from sonor.fi, and sends what it records to sonor.fi, which passes it on to
+        PostHog. For each page you open and leave, it records the page address and title, the page you came from, how long
+        you stay on each page, your browser and operating system with their versions, your device type, your screen and
+        window size, and your language and time zone.
+      </p>
+      <p>
+        PostHog counts unique visitors with a hash it makes on its servers from your IP address and browser, mixed with
+        a random value (a salt) that changes every day and is then deleted. So your visits on different days can't be
+        linked to each other. PostHog removes your IP address and browser string from each record, and nothing is
+        stored on your device: no cookies, no local storage, no ID. We only look at totals.
+      </p>
+      <p>
+        If your browser sends Global Privacy Control or Do Not Track, the script doesn't load and nothing is sent.
+      </p>
+      <p>
+        <strong>Why:</strong> to know which pages people read and how they find the site. <strong>Legal basis:</strong>{" "}
+        our legitimate interest (GDPR article 6(1)(f)). You can object at any time: turn on Global Privacy Control or Do
+        Not Track, or block the script.
       </p>
 
       <h2>Who else handles the data</h2>
       <ul>
         <li>
-          Cloudflare runs this website and api.sonor.fi for us, stores the update check records and keeps the
-          website's traffic statistics.
+          Cloudflare runs this website and api.sonor.fi for us, passes the website's page counts on to PostHog, stores
+          the update check records and keeps the website's traffic statistics.
+        </li>
+        <li>
+          PostHog, in its EU cloud in Frankfurt, keeps the website's page counts for us. See{" "}
+          <a href="https://posthog.com/privacy" target="_blank" rel="noopener noreferrer">PostHog's privacy policy</a>.
         </li>
         <li>GitHub stores the daily totals of the update checks for us, in a private repository.</li>
         <li>
@@ -162,7 +190,10 @@ export default function Page() {
         Once a day we count the checks of the day before: how many there were, from how many different hashes, and
         how they split by version, operating system and platform. We keep those daily totals without a time limit,
         to see how use changes over time. They hold no hashes, no IP addresses and nothing about a single device.
-        We keep nothing else.
+      </p>
+      <p>
+        PostHog keeps the website's page counts for {POSTHOG_RETENTION}, then deletes them. Each day's salt is gone once
+        that day's visits are counted. We keep nothing else.
       </p>
 
       <h2>Your rights</h2>
@@ -176,11 +207,15 @@ export default function Page() {
         address. Cloudflare doesn't let us delete single records, so they end when they expire after three months. To
         stop new records, turn off Check for updates.
       </p>
+      <p>
+        The website's page counts can't be tied to you: they hold no IP address and no ID from your device, and the
+        daily hash can't be worked back to you. So there is nothing we could find to show you or delete.
+      </p>
 
       <h2>Children</h2>
       <p>
         Sonor is not aimed at children, and we don't knowingly collect data from anyone, children included, beyond the
-        update check described above.
+        update check and the website's page counts described above.
       </p>
 
       <h2>Changes</h2>
