@@ -214,13 +214,24 @@ describe("the rendered pages", () => {
   it("renders the full privacy policy, not a placeholder", async () => {
     const { html } = await render("/privacy");
     expect(html).not.toMatch(/coming soon/i);
-    expect(html).toContain("Last updated: 28 November 2026");
+    expect(html).toContain("Last updated: 29 November 2026");
     expect(html).toContain("We keep those daily totals without a time limit");
+    expect(html).toContain('href="https://posthog.com/privacy"');
     for (const heading of ["Who we are", "The update check", "How long we keep it", "Your rights", "Children", "Changes", "Contact"]) {
       expect(html).toContain(`<h2>${heading}</h2>`);
     }
     expect(html).toContain('href="mailto:privacy@sonor.fi"');
     expect(html).not.toMatch(/<meta name="description" content="[^"]*coming soon/i);
+  });
+
+  it("renders no inline script the CSP would block", async () => {
+    const { html } = await render("/");
+    const tags = html.match(/<script\b[^>]*>/g) ?? [];
+    expect(tags.length).toBeGreaterThan(0);
+    for (const tag of tags) {
+      if (/\ssrc=/.test(tag)) continue;
+      expect(tag).toMatch(/type="application\/(ld\+)?json"/);
+    }
   });
 
   it("renders the 404 page with a 404 status and no index", async () => {

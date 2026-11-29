@@ -16,10 +16,11 @@ function setup({ assetStatus = 404 }: { assetStatus?: number } = {}) {
   const render = vi.fn(
     async () => new Response("<html></html>", { status: 200, headers: { "Content-Type": "text/html;charset=utf-8" } }),
   );
-  const handler = createEdgeHandler({ assets, render });
+  const upstream = vi.fn(async (_request: Request) => new Response("posthog", { status: 200 }));
+  const handler = createEdgeHandler({ assets, render, upstream });
   // Redirects are checked without following them, so each hop is visible.
   const get = (url: string, init?: RequestInit) => handler(new Request(url, { redirect: "manual", ...init }));
-  return { get, assets, render };
+  return { get, assets, render, upstream };
 }
 
 describe("redirects", () => {
@@ -114,11 +115,85 @@ describe("assets and pages", () => {
 
   it("passes a 404 page through with the security headers", async () => {
     const render = vi.fn(async () => new Response("missing", { status: 404, headers: { "Content-Type": "text/html" } }));
-    const handler = createEdgeHandler({ assets: async () => new Response(null, { status: 404 }), render });
+    const handler = createEdgeHandler({
+      assets: async () => new Response(null, { status: 404 }),
+      render,
+      upstream: async () => new Response(null, { status: 404 }),
+    });
     const res = await handler(new Request("https://sonor.fi/does-not-exist"));
     expect(res.status).toBe(404);
     expect(res.headers.get("Strict-Transport-Security")).toBe(HSTS);
     expect(res.headers.get("Content-Security-Policy")).toContain("default-src 'self'");
+  });
+});
+
+describe("the PostHog proxy", () => {
+  it("passes an event to PostHog's API host, without the visitor's cookie or token", async () => {
+    const { get, assets, render, upstream } = setup();
+    const res = await get("https://sonor.fi/ingest/i/v0/e/?ip=0", {
+      method: "POST",
+      body: '{"event":"$pageview"}',
+      headers: {
+        Cookie: "session=abc",
+        Authorization: "Bearer xyz",
+        "CF-Connecting-IP": "203.0.113.9",
+      },
+    });
+    expect(res.status).toBe(200);
+    expect(upstream).toHaveBeenCalledTimes(1);
+    const sent = upstream.mock.calls[0][0] as Request;
+    expect(sent.url).toBe("https://eu.i.posthog.com/i/v0/e/?ip=0");
+    expect(sent.method).toBe("POST");
+    expect(await sent.text()).toBe('{"event":"$pageview"}');
+    expect(sent.headers.get("X-Forwarded-For")).toBe("203.0.113.9");
+    expect(sent.headers.get("Cookie")).toBeNull();
+    expect(sent.headers.get("Authorization")).toBeNull();
+    expect(assets).not.toHaveBeenCalled();
+    expect(render).not.toHaveBeenCalled();
+  });
+
+  it("drops an Authorization header whatever its token, including a personal key", async () => {
+    const { get, upstream } = setup();
+    for (const token of ["Bearer phc_x", "Bearer phx_personal"]) {
+      await get("https://sonor.fi/ingest/i/v0/e/", { method: "POST", body: "{}", headers: { Authorization: token } });
+      const sent = upstream.mock.calls.at(-1)?.[0] as Request;
+      expect(sent.headers.get("Authorization")).toBeNull();
+    }
+  });
+
+  it("sends the SDK files and config to PostHog's assets host", async () => {
+    const { get, upstream } = setup();
+    await get("https://sonor.fi/ingest/array/phc_x/config");
+    await get("https://sonor.fi/ingest/static/x.js");
+    expect((upstream.mock.calls[0][0] as Request).url).toBe("https://eu-assets.i.posthog.com/array/phc_x/config");
+    expect((upstream.mock.calls[1][0] as Request).url).toBe("https://eu-assets.i.posthog.com/static/x.js");
+  });
+
+  it("passes PostHog's status through without the edge headers", async () => {
+    const upstream = vi.fn(async () => new Response("down", { status: 503 }));
+    const handler = createEdgeHandler({
+      assets: async () => new Response(null, { status: 404 }),
+      render: async () => new Response("<html></html>", { status: 200 }),
+      upstream,
+    });
+    const res = await handler(new Request("https://sonor.fi/ingest/i/v0/e/", { method: "POST", body: "{}" }));
+    expect(res.status).toBe(503);
+    expect(res.headers.get("Content-Security-Policy")).toBeNull();
+  });
+
+  it("does not proxy a path that only starts with /ingest", async () => {
+    const { get, render, upstream } = setup();
+    await get("https://sonor.fi/ingestion");
+    expect(upstream).not.toHaveBeenCalled();
+    expect(render).toHaveBeenCalledTimes(1);
+  });
+
+  it("still redirects http to https before proxying", async () => {
+    const { get, upstream } = setup();
+    const res = await get("http://sonor.fi/ingest/i/v0/e/");
+    expect(res.status).toBe(301);
+    expect(res.headers.get("Location")).toBe("https://sonor.fi/ingest/i/v0/e/");
+    expect(upstream).not.toHaveBeenCalled();
   });
 });
 

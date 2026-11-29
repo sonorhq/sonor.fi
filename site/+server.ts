@@ -20,5 +20,6 @@ export default {
   fetch: createEdgeHandler({
     assets: (request) => env.ASSETS.fetch(request),
     render,
+    upstream: (request) => fetch(request),
   }),
 } satisfies Server;

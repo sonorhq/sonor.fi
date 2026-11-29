@@ -7,6 +7,10 @@ declare global {
       ASSETS: Fetcher;
     }
   }
+
+  interface ImportMetaEnv {
+    readonly VITE_POSTHOG_KEY?: string;
+  }
 }
 
 export {};
