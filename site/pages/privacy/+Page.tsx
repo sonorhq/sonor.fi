@@ -1,8 +1,7 @@
 // The privacy policy. Every claim here is checked against the app and Worker code; change them together.
 const CONTACT = "privacy@sonor.fi";
-// TODO(owner): PostHog's event retention for the sonor.fi project (PostHog › Settings › Project). Confirm before enabling the key.
-// Also turn on Settings › Web analytics › Cookieless tracking in PostHog first, or every event is discarded.
-const POSTHOG_RETENTION = "one year";
+// PostHog's event retention for the project: the free plan's 24 months (Settings › Data retention). Change it with the plan.
+const POSTHOG_RETENTION = "two years";
 
 export default function Page() {
   return (
