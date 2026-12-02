@@ -79,7 +79,7 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "devices",
     title: "Play on your other devices",
-    text: "Sonor finds your other Sonor devices on the same network. Control one from your own player: play, pause, skip, seek, volume, shuffle and repeat. Send your queue to another device and it carries on at the same song and second while this one pauses, or bring its queue here. Only your own sessions see each other, everything is encrypted with a key from your login, and nothing leaves your network. Works with Subsonic, Navidrome, Jellyfin and Emby servers.",
+    text: "Control your other Sonor devices on the same network, or move the queue between them, carrying on at the same second. Encrypted, and nothing leaves your network. Works with Subsonic, Navidrome, Jellyfin and Emby servers.",
     where: "macOS · Windows · Linux · Android · iPhone",
     flagship: true,
     // The picture waits for a retake without personal names; the entry stays so the file can drop in.
@@ -94,7 +94,7 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "cast",
     title: "Cast to speakers and TVs",
-    text: "Play your queue on a Chromecast, or on a DLNA speaker or TV, and keep controlling it from Sonor: play, pause, skip, seek and volume. On a Chromecast, the TV shows the song, the next ones and the lyrics. On iPhone, AirPlay speakers are in the same Devices list.",
+    text: "Play your queue on a Chromecast or a DLNA speaker or TV, and control it from Sonor. On a Chromecast, the TV shows the song, what's next and the lyrics.",
     where: "Chromecast everywhere · DLNA on desktop and Android · AirPlay on iPhone",
     // No picture yet, so like devices it spans a row of the grid.
     flagship: true,
@@ -102,7 +102,7 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "lyrics",
     title: "Synced lyrics",
-    text: "Lyrics follow the line being sung. If your server has none, Sonor can look them up on LRCLIB, and you can switch that off. Under the cover, Now Playing shows the artist and the song's credits, when your server has them.",
+    text: "Lyrics follow the line being sung. If your server has none, Sonor can get them from LRCLIB.",
     where: "Everywhere",
     flagship: true,
     image: {
@@ -121,7 +121,7 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "likes",
     title: "Likes, ratings and top songs",
-    text: "Like songs, albums and artists on your server, and rate songs from one to five on Subsonic and Navidrome servers. Artist pages show their most played songs.",
+    text: "Like songs, albums and artists, and rate songs one to five on Subsonic and Navidrome. Artist pages show their most played songs.",
     where: "Everywhere",
     flagship: true,
     image: {
@@ -140,79 +140,79 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "gapless",
     title: "Gapless playback",
-    text: "Albums and continuous mixes run straight through, with no silence between tracks.",
+    text: "No silence between tracks.",
     where: "Everywhere",
   },
   {
     id: "car",
     title: "CarPlay and Android Auto",
-    text: "Browse your library and play from the car's own screen.",
+    text: "Browse and play from the car's own screen.",
     where: "iPhone · Android",
   },
   {
     id: "siri",
     title: "Siri",
-    text: "Ask Siri to play an album, artist, playlist or song from your library.",
+    text: "Ask Siri for an album, artist, playlist or song.",
     where: "iPhone",
   },
   {
     id: "scrobbling",
     title: "Scrobbling, with a switch",
-    text: "Plays count on your server and in the services it reports to. Switch reporting off to listen anonymously.",
+    text: "Plays count on your server and the services it reports to. Switch it off to listen anonymously.",
     where: "Everywhere",
   },
   {
     id: "playlists",
     title: "Playlists and queue",
-    text: "Make playlists, rename them, reorder their songs and add whole albums. Play next or add to the queue, and pick up where you left off when you open Sonor again.",
+    text: "Make and reorder playlists, queue what's next, and pick up where you left off.",
     where: "Everywhere",
   },
   {
     id: "radio",
     title: "Radio from any song",
-    text: "Start a radio from a song, album or artist, and the queue fills with similar music from your server.",
+    text: "Start from a song, album or artist, and the queue fills with similar music from your server.",
     where: "Everywhere",
   },
   {
     id: "updates",
     title: "Updates in the app",
-    text: "Sonor tells you when a new version is out. On macOS, Windows, Android and the Linux AppImage it downloads the update, checks it and installs it for you.",
+    text: "Sonor tells you when a new version is out, and installs it for you on macOS, Windows, Android and the Linux AppImage.",
     where: "Desktop · Android · iPhone through TestFlight",
   },
   {
     id: "phone-controls",
     title: "Lock screen and headphones",
-    text: "The lock screen, Control Centre or the notification, and your headphones control playback. Music pauses for a call and when headphones are unplugged.",
+    text: "Control playback from the lock screen, the notification and your headphones. Music pauses for calls and when headphones are unplugged.",
     where: "Android · iPhone",
   },
   {
     id: "cache",
     title: "Songs ahead",
-    text: "The next songs in the queue are fetched in advance, so they start without a wait. You choose how many and how much space they use, and Sonor fetches fewer on mobile data.",
+    text: "The next songs load in advance and start without a wait. You set how many, and Sonor fetches fewer on mobile data.",
     where: "Everywhere",
   },
   {
     id: "media-keys",
     title: "Media keys and Now Playing",
-    text: "Your keyboard's media keys control playback on every desktop. The track also shows in Now Playing on macOS and Linux.",
+    text: "Media keys control playback. The track also shows in Now Playing on macOS and Linux.",
     where: "macOS · Windows · Linux",
   },
   {
     id: "tray",
     title: "System tray",
-    text: "Play, pause and skip from the tray. Closing the window can hide Sonor there instead of quitting.",
+    text: "Play, pause and skip from the tray. Closing the window can hide Sonor there.",
     where: "macOS · Windows · Linux",
   },
   {
     id: "privacy",
     title: "Privacy choices",
-    text: "Switch off online lyric lookups and play reporting separately. Passwords are kept in the system keychain where there is one.",
+    text: "Separate switches for online lyrics and play reporting. Passwords go in the system keychain where there is one.",
     where: "Everywhere",
   },
   {
     id: "accent",
     title: "Accent colour and app icon",
-    text: "Pick an accent colour in Settings and the app icon follows it: on the Dock (macOS), the taskbar (Windows), the window icon (Linux; the app menu keeps the original), and the home screen (Android and iPhone). Android and iPhone use the nearest preset colour.",
+    text: "Pick an accent colour and the app icon follows it. Android and iPhone use the nearest preset, and the Linux app menu keeps the original.",
     where: "macOS · Windows · Linux · Android · iPhone",
     visual: "accent-icons",
   },
@@ -224,7 +224,7 @@ export const DISCOVERY_FEATURES: Feature[] = [
     id: "discovery",
     title: "Mixes, stations and charts",
     wide: true,
-    text: "Mixes made for you appear on Home, with more on Discover, beside your library: by genre, artist, mood or decade, depending on your server. Charts have their own page, reached from Discover. Stations that keep playing and charts by country need Octo.",
+    text: "Mixes made for you, by genre, artist, mood or decade, depending on your server, and a charts page. Stations that keep playing and charts by country need Octo.",
     image: {
       src: "/screenshots/features/discovery.webp",
       width: 1600,
@@ -242,7 +242,7 @@ export const DISCOVERY_FEATURES: Feature[] = [
     id: "search",
     title: "Search beyond your library",
     wide: true,
-    text: "Search also finds music your server doesn't have yet, marked so you can tell, and you can play it. With Aurral, search finds artists and albums, and songs you don't have play a 30-second preview.",
+    text: "Search also finds music you don't have, marked so you can tell, and you can play it. With Aurral it finds artists and albums, and their songs play a 30-second preview.",
     image: {
       src: "/screenshots/features/search.webp",
       width: 1600,
@@ -259,7 +259,7 @@ export const DISCOVERY_FEATURES: Feature[] = [
   {
     id: "acquire",
     title: "Add music to your library",
-    text: "Tap Add to library on a song or album you don't have, and your server fetches it with the tools it is connected to, such as Soulseek. It is added to your library, and the acquisitions drawer shows how each request is going. On Aurral, your account needs permission to add music.",
+    text: "Tap Add to library and your server fetches the song or album with the tools connected to it, such as Soulseek. A drawer shows how each request is going. On Aurral, your account needs permission to add music.",
     image: {
       src: "/screenshots/features/acquire.webp",
       width: 1600,
@@ -271,7 +271,7 @@ export const DISCOVERY_FEATURES: Feature[] = [
   {
     id: "copies",
     title: "Choose the copy you want",
-    text: "When your server finds several copies of a song, you see what each source offers and pick the one to get. Octo shows their quality, format, size and source. On Aurral, an account allowed to manage downloads can do this for a song that failed to download, or to replace one you have.",
+    text: "When your server finds several copies of a song, pick the one to get. Octo shows quality, format, size and source. On Aurral, accounts allowed to manage downloads can do this for a failed song, or to replace one you have.",
     image: {
       src: "/screenshots/features/copies.webp",
       width: 1600,
@@ -283,7 +283,7 @@ export const DISCOVERY_FEATURES: Feature[] = [
   {
     id: "family",
     title: "Family requests",
-    text: "In a family, adding can wait for the owner's approval. Members see their requests and the weekly limit, and can cancel a pending one. Save-only members can save links, but not add copies.",
+    text: "Adding can wait for the owner's approval. Members see their requests and the weekly limit, and can cancel a pending one.",
     needs: "Needs Octo",
   },
   {

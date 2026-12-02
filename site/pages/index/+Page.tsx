@@ -45,9 +45,6 @@ export default function Page() {
           <div className="split">
             <div className="split-copy">
               <h2>Made for listening</h2>
-              <p className="lede">
-                The things a player has to get right, for libraries you host yourself on Subsonic, OpenSubsonic (Navidrome and the like), Jellyfin or Emby.
-              </p>
               <p className="lede">The same player on macOS, Windows, Linux, Android and iPhone, talking straight to your server.</p>
             </div>
             <div className="split-media">
@@ -65,10 +62,7 @@ export default function Page() {
           <div className="split">
             <div className="split-copy">
               <h2>Discover new music</h2>
-              <p className="lede">
-                Sonor can also show you music you don't have yet: mixes made for you, stations, charts and search beyond your
-                library. Play what you find, and add what you like to your library on your server.
-              </p>
+              <p className="lede">Music you don't have yet. Play what you find, and add what you like to your library.</p>
               <p className="lede">
                 <a href="/discover">How music discovery works in Sonor</a>
               </p>
@@ -79,13 +73,10 @@ export default function Page() {
           </div>
           <div className="notes">
             <p className="note">
-              Discovery needs a discovery provider on your server. Today that is Octo or <span className="nowrap">octo-fiesta</span>,
-              which run in front of Navidrome, or Aurral, a music server with its own discovery. More are planned. On any other server, Sonor is the
-              player above.
+              Discovery needs a discovery provider on your server. Today that is Aurral, or Octo or <span className="nowrap">octo-fiesta</span> in front of Navidrome.
             </p>
             <p className="note">
-              Sonor never downloads music from the internet itself. Your server does, with the tools you connect to it; Sonor
-              only shows what it finds and passes on what you pick.
+              Sonor never downloads music from the internet itself. Your server does, with the tools you connect to it.
             </p>
           </div>
           <DiscoveryFeatures />
@@ -103,7 +94,7 @@ export default function Page() {
       <section id="download">
         <div className="col">
           <h2>Get Sonor</h2>
-          <p className="lede">{version ? `Public beta ${version}. Pick your platform.` : "Pick your platform."}</p>
+          {version ? <p className="lede">{`Public beta ${version}`}</p> : null}
           <DownloadTabs platform={platform} downloads={downloads} />
         </div>
       </section>
