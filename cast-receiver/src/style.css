@@ -128,7 +128,7 @@ body { color: var(--text); font-family: Roboto, system-ui, "Helvetica Neue", Ari
 
 /* Lyrics: the box runs the full height, and the track moves so the current line sits at 40%. The band the
  * brand takes is clipped, not moved, so the lines keep their place. */
-.lyrics { position: absolute; top: 0; bottom: 0; left: 37vw; right: 0; overflow: hidden; clip-path: inset(calc(var(--safe-y) + 4.2vh) 0 0 0); }
+.lyrics { position: absolute; top: 0; bottom: 0; left: 37vw; right: 0; overflow: hidden; clip-path: inset(calc(var(--safe-y) + 5vh) 0 0 0); }
 .track {
   position: absolute;
   top: 0;
@@ -167,7 +167,7 @@ body { color: var(--text); font-family: Roboto, system-ui, "Helvetica Neue", Ari
   align-items: center;
   gap: 1.1vh;
 }
-.brand-mark { display: block; width: 5.2vh; height: 3.2vh; fill: var(--accent); }
+.brand-mark { display: block; width: 5.2vh; height: 4vh; fill: var(--accent); }
 .brand-word { display: block; width: 16.3vh; height: 3.2vh; fill: var(--text); opacity: .6; }
 
 /* No lyrics: the cover large on the left, its details and up next on the right. */
