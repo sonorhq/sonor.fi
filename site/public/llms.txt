@@ -7,6 +7,7 @@ Sonor plays the library on your server, with offline downloads, gapless playback
 ## Pages
 
 - [Home](https://sonor.fi/): features, screenshots and downloads for every platform
+- [Compare](https://sonor.fi/compare): Sonor against other music players, with measured speed and memory on one library, and the features each player has
 - [Music discovery](https://sonor.fi/discover): how discovery works, what you need, and how adding music to your library works
 - [Privacy policy](https://sonor.fi/privacy): what the app and this website send, and where
 
