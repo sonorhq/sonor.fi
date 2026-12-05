@@ -224,15 +224,17 @@ describe("the rendered pages", () => {
     expect(html).not.toMatch(/<meta name="description" content="[^"]*coming soon/i);
   });
 
-  it("renders no inline script the CSP would block", async () => {
-    const { html } = await render("/");
-    const tags = html.match(/<script\b[^>]*>/g) ?? [];
-    expect(tags.length).toBeGreaterThan(0);
-    for (const tag of tags) {
-      if (/\ssrc=/.test(tag)) continue;
-      expect(tag).toMatch(/type="application\/(ld\+)?json"/);
-    }
-  });
+  for (const url of ["/", "/compare"]) {
+    it(`renders no inline script the CSP would block on ${url}`, async () => {
+      const { html } = await render(url);
+      const tags = html.match(/<script\b[^>]*>/g) ?? [];
+      expect(tags.length).toBeGreaterThan(0);
+      for (const tag of tags) {
+        if (/\ssrc=/.test(tag)) continue;
+        expect(tag).toMatch(/type="application\/(ld\+)?json"/);
+      }
+    });
+  }
 
   it("renders the 404 page with a 404 status and no index", async () => {
     const { status, html } = await render("/does-not-exist");

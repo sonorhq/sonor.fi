@@ -1,0 +1,84 @@
+{
+ "platform": "linux",
+ "host": "Linux test host: CPU test-cpu (8 cores), OS test-os, RAM 16 GB RAM, GPU test-gpu",
+ "date": "2026-11-20",
+ "runs": 3,
+ "apps": [
+  {
+   "id": "sonor",
+   "name": "Sonor",
+   "version": "1.4.0",
+   "runs": 3
+  },
+  {
+   "id": "app-a",
+   "name": "App A",
+   "version": "2.0.1",
+   "runs": 3
+  },
+  {
+   "id": "app-b",
+   "name": "App B",
+   "version": "9.4.2-fixture",
+   "runs": 3
+  }
+ ],
+ "groups": [
+  {
+   "label": "Startup, software rendering (llvmpipe)",
+   "rows": [
+    {
+     "id": "gpu.startup.first_paint",
+     "label": "Cold start: first paint",
+     "unit": "s",
+     "lower_is_better": true,
+     "values": {
+      "sonor": 0.812,
+      "app-a": 1.06,
+      "app-b": 1.9
+     }
+    },
+    {
+     "id": "gpu.warm.settled",
+     "label": "Warm relaunch: settled",
+     "unit": "s",
+     "lower_is_better": true,
+     "values": {
+      "sonor": 2.46,
+      "app-a": {
+       "na": "does not restore the queue"
+      },
+      "app-b": null
+     }
+    }
+   ]
+  },
+  {
+   "label": "Idle, software rendering (llvmpipe)",
+   "rows": [
+    {
+     "id": "gpu.idle.rss",
+     "label": "Idle 60 s: RSS total",
+     "unit": "MB",
+     "lower_is_better": true,
+     "values": {
+      "sonor": 350,
+      "app-a": 275,
+      "app-b": 410
+     }
+    },
+    {
+     "id": "gpu.scroll.fps",
+     "label": "Frame rate scrolling a 2,000-song list",
+     "unit": "fps",
+     "lower_is_better": false,
+     "values": {
+      "sonor": 60,
+      "app-a": 58,
+      "app-b": 1234.567
+     }
+    }
+   ]
+  }
+ ]
+}

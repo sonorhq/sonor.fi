@@ -18,6 +18,9 @@ export default function Layout({ children }: { children: ReactNode }) {
           {/* Plain links, so the navigation works with no JavaScript and needs no menu button on a phone. */}
           <nav className="site-nav" aria-label="Main">
             <a href="/#features">Features</a>
+            <a href="/compare" aria-current={urlPathname === "/compare" ? "page" : undefined}>
+              Compare
+            </a>
             <a href="/discover" aria-current={urlPathname === "/discover" ? "page" : undefined}>Discover</a>
             <a className="btn btn-primary nav-cta" href="/#download">Download</a>
           </nav>
@@ -32,6 +35,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </a>
           <nav aria-label="Footer">
             <a href="https://github.com/sonorhq/sonor/releases">Releases</a>
+            <a href="/compare">Compare</a>
             <a href="/discover">Music discovery</a>
             <a href="/privacy">Privacy</a>
             <a href="/#download">Checksums</a>

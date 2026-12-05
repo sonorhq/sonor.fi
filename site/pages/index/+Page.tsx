@@ -1,12 +1,13 @@
 import { useData } from "vike-react/useData";
 import { DownloadTabs, PrimaryButton, PrimaryMeta, usePlatform } from "../../src/components/Downloads";
 import { ComingList, DiscoveryFeatures, FeatureGrid, FlagshipFeatures, VisualBands } from "../../src/components/Features";
+import { CompareTeaser } from "../../src/components/CompareTeaser";
 import { WaveMark } from "../../src/components/Logo";
 import { ScreenshotStage } from "../../src/components/Screenshots";
 import type { Data } from "./+data";
 
 export default function Page() {
-  const { platform: serverPlatform, downloads } = useData<Data>();
+  const { platform: serverPlatform, downloads, compare } = useData<Data>();
   const platform = usePlatform(serverPlatform);
   const version = downloads?.version;
 
@@ -56,6 +57,8 @@ export default function Page() {
           <VisualBands />
         </div>
       </section>
+
+      {compare ? <CompareTeaser summary={compare} /> : null}
 
       <section id="discovery">
         <div className="wrap">
