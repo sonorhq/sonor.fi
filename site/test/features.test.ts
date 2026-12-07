@@ -59,7 +59,7 @@ describe("the feature copy", () => {
     expect(devices?.title).toBe("Play on your other devices");
     expect(devices?.image?.ready).toBe(false);
     expect(readyImage(devices!)).toBeUndefined();
-    expect(devices?.text).toContain("Jellyfin and Emby");
+    expect(devices?.text).toContain("Jellyfin, Emby and Plex");
     expect(devices?.where).toContain("Android");
     expect(COMING).not.toContain("Devices on Android");
     expect(COMING).not.toContain("Casting to AirPlay, Chromecast and DLNA");
@@ -97,7 +97,6 @@ describe("the feature copy", () => {
 
   it("lists exactly the things still on the way", () => {
     expect(COMING).toEqual([
-      "Plex servers",
       "Local music files",
       "App Store, Google Play and Microsoft Store",
       "Companion services, such as Lidarr",

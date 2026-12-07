@@ -6,8 +6,40 @@ export const SITE = "https://sonor.fi";
 
 // The files outside its own folder that each page's content comes from, so lastmod moves only with that page.
 export const PAGE_CONTENT: Record<string, string[]> = {
-  "/": ["src/features.ts", "src/screenshots.ts", "src/shots.ts", "src/lightbox.ts", "src/components"],
+  "/": [
+    "src/features.ts",
+    "src/screenshots.ts",
+    "src/shots.ts",
+    "src/lightbox.ts",
+    "src/components",
+    "src/benchmarks.ts",
+    "src/benchmark-results.ts",
+    "src/benchmark-types.ts",
+    "src/features-compared.ts",
+    "src/comparison.ts",
+    "src/comparison-server.ts",
+    "src/comparison-types.ts",
+    "src/components/CompareTeaser.tsx",
+    "src/compare-hosts.ts",
+  ],
   "/discover": ["src/features.ts", "src/components/Features.tsx", "src/components/ShotPair.tsx", "src/components/Zoomable.tsx", "src/shots.ts"],
+  "/compare": [
+    "src/benchmarks.ts",
+    "src/benchmark-results.ts",
+    "src/comparison.ts",
+    "src/comparison-server.ts",
+    "src/comparison-types.ts",
+    "src/compare-hosts.ts",
+    "src/features-compared.ts",
+    "src/components/CompareOverview.tsx",
+    "src/components/HostSwitch.tsx",
+    "src/components/CompareBehind.tsx",
+    "src/components/FeatureMatrix.tsx",
+    "src/components/CompareMeasured.tsx",
+    "src/components/Scorecard.tsx",
+    "src/components/SpeedMap.tsx",
+    "src/components/compare-format.ts",
+  ],
 };
 
 // `pages/privacy/+Page.tsx` is `/privacy`; folders starting with `_` (such as `_error`) are not public pages.
