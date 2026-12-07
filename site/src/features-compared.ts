@@ -2,7 +2,7 @@ import type { FeatureData } from "./comparison-types";
 
 // The feature answers behind /compare, read on `checked`. Sonor's sources are sonor.fi pages only; code paths are not public.
 export const FEATURES_COMPARED: FeatureData = {
-  checked: "2026-12-05",
+  checked: "2026-12-07",
   apps: {
     sonor: { home: "/" },
     jellybox: { home: "https://github.com/avdept/JellyBoxPlayer" },
@@ -211,7 +211,7 @@ export const FEATURES_COMPARED: FeatureData = {
           label: "Offline downloads",
           note: "Songs kept on the device and played with no connection",
           values: {
-            sonor: { has: "yes", note: "Desktop, Android, iPhone", source: "/#features" },
+            sonor: { has: "yes", note: "Desktop, Android, iPhone; on Plex only when the server allows sync", source: "/#features" },
             jellybox: { has: "yes", source: "https://github.com/avdept/JellyBoxPlayer#readme" },
             supersonic: { has: "part", note: "Saves files to disk; offline mode is listed as planned", source: "https://github.com/supersonic-app/supersonic/blob/main/README.md" },
             finamp: { has: "yes", source: "https://github.com/finamp-app/finamp#readme" },
@@ -345,7 +345,7 @@ export const FEATURES_COMPARED: FeatureData = {
           label: "Control or hand over to another device",
           note: "Drive another copy of the player, or move the queue to it",
           values: {
-            sonor: { has: "yes", note: "On the local network, encrypted, no account", source: "/#features" },
+            sonor: { has: "yes", note: "On the local network, encrypted, no account; not on Plex", source: "/#features" },
             jellybox: { has: "yes", note: "Needs an account on the author's Link service", source: "https://jellybox.app/faq" },
             supersonic: { has: "no", note: "Jukebox control is listed as planned", source: "https://github.com/supersonic-app/supersonic/blob/main/README.md" },
             finamp: { has: "part", note: "Can be controlled by other Jellyfin clients; does not control them", source: "https://github.com/finamp-app/finamp/releases/tag/1.0.1" },
@@ -382,7 +382,7 @@ export const FEATURES_COMPARED: FeatureData = {
           id: "word-by-word-lyrics",
           label: "Word-by-word lyrics",
           values: {
-            sonor: { has: "yes", note: "When the server sends word timing" },
+            sonor: { has: "yes", note: "When the server sends word timing; not on Plex" },
             jellybox: { has: "yes", source: "https://github.com/avdept/JellyBoxPlayer/releases/tag/v2.10.0" },
             supersonic: { has: "no", note: "Lines only", source: "https://github.com/supersonic-app/supersonic/blob/main/backend/mediaprovider/model.go" },
             finamp: { has: "yes", source: "https://github.com/finamp-app/finamp/releases/tag/1.0.1" },
@@ -420,7 +420,7 @@ export const FEATURES_COMPARED: FeatureData = {
           id: "favourites-and-star-ratings",
           label: "Favourites and star ratings",
           values: {
-            sonor: { has: "yes", note: "Ratings on Subsonic servers only", source: "/#features" },
+            sonor: { has: "yes", note: "Favourites on Subsonic, Jellyfin and Emby; ratings on Subsonic and Plex", source: "/#features" },
             jellybox: { has: "yes", source: "https://github.com/avdept/JellyBoxPlayer#readme" },
             supersonic: { has: "yes", source: "https://github.com/supersonic-app/supersonic/blob/main/CHANGELOG.md" },
             finamp: { has: "part", note: "Favourites; ratings are shown only", source: "https://github.com/finamp-app/finamp/releases/tag/0.9.7-beta" },
@@ -471,7 +471,7 @@ export const FEATURES_COMPARED: FeatureData = {
           label: "Radio from a song",
           note: "A queue of similar music",
           values: {
-            sonor: { has: "yes", source: "/#features" },
+            sonor: { has: "yes", note: "Not on Plex", source: "/#features" },
             jellybox: { has: "yes", source: "https://jellybox.app" },
             supersonic: { has: "yes", source: "https://github.com/supersonic-app/supersonic/blob/main/CHANGELOG.md" },
             finamp: { has: "yes", source: "https://github.com/finamp-app/finamp/wiki/Radio-Modes" },
