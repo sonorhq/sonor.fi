@@ -142,9 +142,9 @@ describe("the rendered pages", () => {
   it("puts the page metadata in the head: title, canonical, Open Graph, Twitter and JSON-LD", async () => {
     const { html } = await render("/");
     expect(html).toContain('<html lang="en"');
-    expect(html).toContain("<title>Sonor: a music player for Navidrome, Subsonic, Jellyfin and Emby</title>");
+    expect(html).toContain("<title>Sonor: a music player for Navidrome, Subsonic, Jellyfin, Emby and Plex</title>");
     expect(html).toContain(
-      '<meta name="description" content="A music player for Navidrome, Subsonic, Jellyfin and Emby on desktop and phone',
+      '<meta name="description" content="A music player for Navidrome, Subsonic, Jellyfin, Emby and Plex on desktop and phone',
     );
     expect(html).toContain('<link rel="canonical" href="https://sonor.fi/"/>');
     expect(html).toContain('<meta property="og:image" content="https://sonor.fi/sonor-social-1200x630.png"/>');
@@ -182,7 +182,7 @@ describe("the rendered pages", () => {
     expect(html).toContain('href="/discover">How music discovery works in Sonor</a>');
     expect(html).toContain('<span class="where">Needs Octo</span>');
     expect(html).toContain("<h2>Coming</h2>");
-    expect(html).toContain("Plex servers");
+    expect(html).toContain("Local music files");
     expect(html).toContain("Sonor never downloads music from the internet itself");
     expect(html).toContain("/screenshots/features/copies.webp");
     expect(html).toContain("/screenshots/features/discovery.webp");
@@ -199,7 +199,7 @@ describe("the rendered pages", () => {
 
   it("puts the keyword line in the only h1, under the logo", async () => {
     const { html } = await render("/");
-    expect(html).toMatch(/<h1 class="hero-title">[\s\S]*A music player for your own Subsonic, Navidrome, Jellyfin or Emby server\.[\s\S]*<\/h1>/);
+    expect(html).toMatch(/<h1 class="hero-title">[\s\S]*A music player for your own Subsonic, Navidrome, Jellyfin, Emby or Plex server\.[\s\S]*<\/h1>/);
     expect(html.match(/<h1/g)).toHaveLength(1);
   });
 
@@ -214,7 +214,7 @@ describe("the rendered pages", () => {
   it("renders the full privacy policy, not a placeholder", async () => {
     const { html } = await render("/privacy");
     expect(html).not.toMatch(/coming soon/i);
-    expect(html).toContain("Last updated: 29 November 2026");
+    expect(html).toContain("Last updated: 7 December 2026");
     expect(html).toContain("We keep those daily totals without a time limit");
     expect(html).toContain('href="https://posthog.com/privacy"');
     for (const heading of ["Who we are", "The update check", "How long we keep it", "Your rights", "Children", "Changes", "Contact"]) {
@@ -224,15 +224,17 @@ describe("the rendered pages", () => {
     expect(html).not.toMatch(/<meta name="description" content="[^"]*coming soon/i);
   });
 
-  it("renders no inline script the CSP would block", async () => {
-    const { html } = await render("/");
-    const tags = html.match(/<script\b[^>]*>/g) ?? [];
-    expect(tags.length).toBeGreaterThan(0);
-    for (const tag of tags) {
-      if (/\ssrc=/.test(tag)) continue;
-      expect(tag).toMatch(/type="application\/(ld\+)?json"/);
-    }
-  });
+  for (const url of ["/", "/compare", "/compare?host=low-end"]) {
+    it(`renders no inline script the CSP would block on ${url}`, async () => {
+      const { html } = await render(url);
+      const tags = html.match(/<script\b[^>]*>/g) ?? [];
+      expect(tags.length).toBeGreaterThan(0);
+      for (const tag of tags) {
+        if (/\ssrc=/.test(tag)) continue;
+        expect(tag).toMatch(/type="application\/(ld\+)?json"/);
+      }
+    });
+  }
 
   it("renders the 404 page with a 404 status and no index", async () => {
     const { status, html } = await render("/does-not-exist");

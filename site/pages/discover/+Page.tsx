@@ -30,7 +30,7 @@ export default function Page() {
       <h2>What you need: a discovery provider</h2>
       <p>
         Discovery comes from software on your server's side, which Sonor calls a discovery provider. Three work today, and
-        more are planned. Sonor shows only what your server supports. On a plain Subsonic, Navidrome, Jellyfin or Emby server
+        more are planned. Sonor shows only what your server supports. On a plain Subsonic, Navidrome, Jellyfin, Emby or Plex server
         none of this appears.
       </p>
 

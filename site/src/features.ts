@@ -79,7 +79,7 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "devices",
     title: "Play on your other devices",
-    text: "Control your other Sonor devices on the same network, or move the queue between them, carrying on at the same second. Encrypted, and nothing leaves your network. Works with Subsonic, Navidrome, Jellyfin and Emby servers.",
+    text: "Control your other Sonor devices on the same network, or move the queue between them, carrying on at the same second. Encrypted, and nothing leaves your network. Works with Subsonic, Navidrome, Jellyfin, Emby and Plex servers.",
     where: "macOS · Windows · Linux · Android · iPhone",
     flagship: true,
     // The picture waits for a retake without personal names; the entry stays so the file can drop in.
@@ -296,7 +296,6 @@ export const DISCOVERY_FEATURES: Feature[] = [
 
 /** Things on the way. Not in the app yet. */
 export const COMING: string[] = [
-  "Plex servers",
   "Local music files",
   "App Store, Google Play and Microsoft Store",
   "Companion services, such as Lidarr",

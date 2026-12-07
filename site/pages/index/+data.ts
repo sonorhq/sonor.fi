@@ -2,6 +2,8 @@
 // Runs on the Worker for each request to /. The guess from the request headers is sent to the
 // page, which refines it in the browser; the file list is sent so both sides can pick the file.
 import { detectPlatform, hintsFromHeaders, parseOS, type Platform } from "../../src/platform";
+import { shownCompareSummary } from "../../src/comparison-server";
+import type { CompareSummary } from "../../src/comparison-types";
 import {
   RELEASES_PAGE,
   checksumsHref,
@@ -21,6 +23,7 @@ async function data(pageContext: {
   urlParsed?: { search?: Record<string, string> };
 }): Promise<{
   platform: Platform;
+  compare: CompareSummary | null;
   downloads: {
     version: string;
     releasePage: string;
@@ -34,11 +37,13 @@ async function data(pageContext: {
   const override = parseOS(pageContext.urlParsed?.search?.os);
   // An architecture belongs to the system it was read from: a Windows x64 PC asking for macOS has no arch.
   const platform: Platform = override ? { os: override, arch: override === detected.os ? detected.arch : "unknown" } : detected;
+  const compare = shownCompareSummary();
   const release = await latestRelease();
-  if (!release) return { platform, downloads: null };
+  if (!release) return { platform, compare, downloads: null };
 
   return {
     platform,
+    compare,
     downloads: {
       version: release.tag_name,
       releasePage: release.html_url || RELEASES_PAGE,

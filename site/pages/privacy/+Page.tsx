@@ -7,7 +7,7 @@ export default function Page() {
   return (
     <article className="narrow-page policy">
       <h1>Privacy policy</h1>
-      <p className="updated">Last updated: 29 November 2026</p>
+      <p className="updated">Last updated: 7 December 2026</p>
 
       <p>
         Sonor is a music player for servers you choose. It has no accounts and no ads, and the app carries no
@@ -74,9 +74,22 @@ export default function Page() {
       <p>
         Sonor talks to the Subsonic, OpenSubsonic (Navidrome and the like), Jellyfin or Emby servers you add. It sends
         your username and password or token to sign in, asks for your library, covers, lyrics and audio, and reports
-        what you play unless you turn off Settings › Listening › Report plays to the server. Jellyfin and Emby also get
-        a random ID that this install makes for itself. Whoever runs your server handles this data, including anything
-        the server passes on, such as plays it reports to other services. None of it reaches us.
+        what you play unless you turn off Settings › Listening › Report plays to the server. Jellyfin, Emby and Plex
+        also get a random ID that this install makes for itself. Whoever runs your server handles this data, including
+        anything the server passes on, such as plays it reports to other services. None of it reaches us.</p>
+      <h3>Plex</h3>
+      <p>
+        Every Plex sign-in goes through plex.tv, even when you type a server address. The address only picks the
+        server: before the sign-in, Sonor asks that server to identify itself, and that request carries the install's
+        random ID. Plex's sign-in page at app.plex.tv, which you open in your browser, gets the install's random ID and
+        the sign-in code. When you approve, plex.tv gives Sonor a token for your account. Sonor uses it to read your
+        account and your server list from plex.tv, and it may read your account name again when it connects.
+      </p>
+      <p>
+        Every request to plex.tv and to a Plex server carries the install's random ID, the app's name and version, a
+        generic platform name, and, after sign-in, your token. A server that can only be reached through Plex's relay
+        sends its traffic, library and audio included, through Plex's relay. Whoever runs the Plex server handles what
+        it receives. None of it reaches us.
       </p>
       <h3>Lyrics from LRCLIB</h3>
       <p>

@@ -123,6 +123,14 @@ describe("the head of the pages", () => {
     const { html } = await render("/privacy");
     expect(html).not.toContain("application/ld+json");
   });
+
+  it("gives the compare page a description within 160 characters and no structured data", async () => {
+    const { html } = await render("/compare");
+    const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
+    expect(description.length).toBeGreaterThan(0);
+    expect(description.length).toBeLessThanOrEqual(160);
+    expect(html).not.toContain("application/ld+json");
+  });
 });
 
 describe("the web manifest and its icons", () => {

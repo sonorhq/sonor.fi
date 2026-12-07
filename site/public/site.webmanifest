@@ -1,7 +1,7 @@
 {
   "name": "Sonor",
   "short_name": "Sonor",
-  "description": "A music player for Navidrome, Subsonic, Jellyfin and Emby servers, with music discovery.",
+  "description": "A music player for Navidrome, Subsonic, Jellyfin, Emby and Plex servers, with music discovery.",
   "start_url": "/",
   "scope": "/",
   "display": "browser",

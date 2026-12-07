@@ -27,15 +27,35 @@ describe("the home page structure", () => {
     expect(html).not.toContain("scroll-cue");
   });
 
-  it("has the heading order, one h1 and no skipped level", async () => {
+  it("puts the comparison teaser between the features and the discovery sections", async () => {
     const html = await render("/");
-    const levels = [...html.matchAll(/<h([1-6])/g)].map((match) => Number(match[1]));
-    expect(levels[0]).toBe(1);
-    expect(levels.filter((level) => level === 1)).toHaveLength(1);
-    for (let i = 1; i < levels.length; i++) {
-      expect(levels[i], `heading ${i}`).toBeLessThanOrEqual(levels[i - 1] + 1);
-    }
+    const features = html.indexOf('id="features"');
+    const teaser = html.indexOf('id="compare"');
+    const discovery = html.indexOf('id="discovery"');
+    expect(teaser).toBeGreaterThan(features);
+    expect(teaser).toBeLessThan(discovery);
+    expect(html).not.toContain('id="performance"');
+    expect(html).toContain('href="/compare"');
   });
+
+  it("names both machines in the teaser, each with its own figure and a link to its view", async () => {
+    const html = await render("/");
+    expect(html).toContain("24 of the 30 headline measurements on a fast desktop, and ");
+    expect(html).toContain('<a href="/compare?host=low-end">27 of 30 on a low-end PC</a>.');
+    expect(html).toContain("Idle on a fast desktop, Sonor uses");
+  });
+
+  for (const url of ["/", "/compare", "/compare?host=low-end"]) {
+    it(`has the heading order, one h1 and no skipped level on ${url}`, async () => {
+      const html = await render(url);
+      const levels = [...html.matchAll(/<h([1-6])/g)].map((match) => Number(match[1]));
+      expect(levels[0]).toBe(1);
+      expect(levels.filter((level) => level === 1)).toHaveLength(1);
+      for (let i = 1; i < levels.length; i++) {
+        expect(levels[i], `heading ${i}`).toBeLessThanOrEqual(levels[i - 1] + 1);
+      }
+    });
+  }
 
   it("puts the flagship rows first, then the features grid, then discovery", async () => {
     const html = await render("/");
@@ -90,11 +110,12 @@ describe("the home page structure", () => {
 });
 
 describe("the site header and skip link", () => {
-  for (const url of ["/", "/discover", "/privacy", "/does-not-exist"]) {
+  for (const url of ["/", "/compare", "/discover", "/privacy", "/does-not-exist"]) {
     it(`has the header with the three links, the skip link first, and one lightbox on ${url}`, async () => {
       const html = await render(url);
       const nav = html.match(/<header class="site-header">[\s\S]*?<nav class="site-nav" aria-label="Main">([\s\S]*?)<\/nav>/);
       expect(nav?.[1]).toContain('href="/#features"');
+      expect(nav?.[1]).toContain('href="/compare"');
       expect(nav?.[1]).toContain('href="/discover"');
       expect(nav?.[1]).toContain('href="/#download"');
       expect(html.indexOf('class="skip-link"')).toBeLessThan(html.indexOf('<header class="site-header">'));
@@ -103,8 +124,10 @@ describe("the site header and skip link", () => {
     });
   }
 
-  it("marks the Discover link as the current page on /discover only", async () => {
-    expect(await render("/discover")).toContain('aria-current="page"');
+  it("marks the current page in the header: Compare on /compare, Discover on /discover, none on the home page", async () => {
+    expect(await render("/compare")).toContain('href="/compare" aria-current="page"');
+    expect(await render("/compare?host=low-end")).toContain('href="/compare" aria-current="page"');
+    expect(await render("/discover")).toContain('href="/discover" aria-current="page"');
     expect(await render("/")).not.toContain('aria-current="page"');
   });
 });

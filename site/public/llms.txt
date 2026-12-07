@@ -1,12 +1,13 @@
 # Sonor
 
-> Sonor is a music player for your own Subsonic, Navidrome, Jellyfin or Emby server, on macOS, Windows, Linux, Android and iPhone, with music discovery when the server has a discovery provider. It is in public beta.
+> Sonor is a music player for your own Subsonic, Navidrome, Jellyfin, Emby or Plex server, on macOS, Windows, Linux, Android and iPhone, with music discovery when the server has a discovery provider. It is in public beta.
 
 Sonor plays the library on your server, with offline downloads, gapless playback, synced lyrics, CarPlay and Android Auto, playback on your other devices, and casting to Chromecast, DLNA and AirPlay speakers. With a discovery provider on the server (Octo, octo-fiesta or Aurral today), it also finds music you don't have yet. Octo and Aurral add mixes and charts, Octo endless stations, and both can ask your server to add music to your library. Sonor never downloads music from the internet itself.
 
 ## Pages
 
 - [Home](https://sonor.fi/): features, screenshots and downloads for every platform
+- [Compare](https://sonor.fi/compare): Sonor against other music players, measured on a fast desktop and a low-end PC, with the features each player has
 - [Music discovery](https://sonor.fi/discover): how discovery works, what you need, and how adding music to your library works
 - [Privacy policy](https://sonor.fi/privacy): what the app and this website send, and where
 
