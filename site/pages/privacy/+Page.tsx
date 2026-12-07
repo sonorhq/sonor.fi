@@ -17,7 +17,11 @@ export default function Page() {
 
       <h2>In short</h2>
       <ul>
-        <li>Your library, passwords and listening stay between your device and your own music server.</li>
+        <li>
+          Your library, passwords and listening stay between your device and your own music server. Plex is the
+          exception: sign-in goes through plex.tv, and a server reachable only through Plex's relay sends its traffic
+          through Plex.
+        </li>
         <li>
           From the app, only the update check reaches us. We count those checks in total, and you can turn them off.
         </li>
@@ -72,11 +76,12 @@ export default function Page() {
       <h2>What the app sends to others</h2>
       <h3>Your music server</h3>
       <p>
-        Sonor talks to the Subsonic, OpenSubsonic (Navidrome and the like), Jellyfin or Emby servers you add. It sends
-        your username and password or token to sign in, asks for your library, covers, lyrics and audio, and reports
-        what you play unless you turn off Settings › Listening › Report plays to the server. Jellyfin, Emby and Plex
-        also get a random ID that this install makes for itself. Whoever runs your server handles this data, including
-        anything the server passes on, such as plays it reports to other services. None of it reaches us.</p>
+        Sonor talks to the Subsonic, OpenSubsonic (Navidrome and the like), Jellyfin, Emby or Plex servers you add. It
+        sends your username and password or token to sign in, asks for your library, covers and audio, and lyrics where
+        the server has them, and reports what you play unless you turn off Settings › Listening › Report plays to the
+        server. Jellyfin, Emby and Plex also get a random ID that this install makes for itself. Whoever runs your
+        server handles this data, including anything the server passes on, such as plays it reports to other services.
+        None of it reaches us.</p>
       <h3>Plex</h3>
       <p>
         Every Plex sign-in goes through plex.tv, even when you type a server address. The address only picks the
@@ -86,10 +91,10 @@ export default function Page() {
         account and your server list from plex.tv, and it may read your account name again when it connects.
       </p>
       <p>
-        Every request to plex.tv and to a Plex server carries the install's random ID, the app's name and version, a
-        generic platform name, and, after sign-in, your token. A server that can only be reached through Plex's relay
-        sends its traffic, library and audio included, through Plex's relay. Whoever runs the Plex server handles what
-        it receives. None of it reaches us.
+        Every request to plex.tv and to a Plex server carries the app's name and version, a generic platform name and
+        the install's random ID (a fixed probe ID while Sonor only checks an address), and, after sign-in, your token. A
+        server that can only be reached through Plex's relay sends its traffic, library and audio included, through
+        Plex's relay. Whoever runs the Plex server handles what it receives. None of it reaches us.
       </p>
       <h3>Lyrics from LRCLIB</h3>
       <p>
@@ -129,9 +134,10 @@ export default function Page() {
       <h2>What stays on your device</h2>
       <ul>
         <li>
-          Passwords go into your system's keychain (Keychain on macOS and iPhone, Credential Manager on Windows, the
-          Secret Service on Linux, the Android keystore). If you choose file storage, or Linux has no keychain, they go
-          into a file only your user can read, which is not encrypted. You can also choose not to save them.
+          Passwords and sign-in tokens go into your system's keychain (Keychain on macOS and iPhone, Credential Manager
+          on Windows, the Secret Service on Linux, the Android keystore). If you choose file storage, or Linux has no
+          keychain, they go into a file only your user can read, which is not encrypted. You can also choose not to save
+          them.
         </li>
         <li>Your settings, server addresses and usernames, in Sonor's settings file.</li>
         <li>Caches of covers, lyrics and the next songs, and the songs you download for offline listening.</li>

@@ -59,7 +59,7 @@ describe("the feature copy", () => {
     expect(devices?.title).toBe("Play on your other devices");
     expect(devices?.image?.ready).toBe(false);
     expect(readyImage(devices!)).toBeUndefined();
-    expect(devices?.text).toContain("Jellyfin, Emby and Plex");
+    expect(devices?.text).toContain("Jellyfin and Emby servers, not Plex");
     expect(devices?.where).toContain("Android");
     expect(COMING).not.toContain("Devices on Android");
     expect(COMING).not.toContain("Casting to AirPlay, Chromecast and DLNA");

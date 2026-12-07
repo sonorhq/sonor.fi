@@ -55,12 +55,12 @@ export function isFlagship(feature: Feature): boolean {
   return Boolean(feature.flagship && readyImage(feature));
 }
 
-/** What Sonor does on any server it can connect to. */
+/** What Sonor does on the servers it connects to; each text names any server that lacks the feature. */
 export const CORE_FEATURES: Feature[] = [
   {
     id: "offline",
     title: "Offline downloads",
-    text: "Keep albums, playlists and songs on the device and play them with no connection.",
+    text: "Keep albums, playlists and songs on the device and play them with no connection. On Plex, the server must allow sync.",
     where: "Desktop · Android · iPhone",
     flagship: true,
     image: {
@@ -79,7 +79,7 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "devices",
     title: "Play on your other devices",
-    text: "Control your other Sonor devices on the same network, or move the queue between them, carrying on at the same second. Encrypted, and nothing leaves your network. Works with Subsonic, Navidrome, Jellyfin, Emby and Plex servers.",
+    text: "Control your other Sonor devices on the same network, or move the queue between them, carrying on at the same second. Encrypted, and nothing leaves your network. Works with Subsonic, Navidrome, Jellyfin and Emby servers, not Plex.",
     where: "macOS · Windows · Linux · Android · iPhone",
     flagship: true,
     // The picture waits for a retake without personal names; the entry stays so the file can drop in.
@@ -102,7 +102,7 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "lyrics",
     title: "Synced lyrics",
-    text: "Lyrics follow the line being sung. If your server has none, Sonor can get them from LRCLIB.",
+    text: "Lyrics follow the line being sung. If your server has none, as with Plex, Sonor gets them from LRCLIB.",
     where: "Everywhere",
     flagship: true,
     image: {
@@ -121,7 +121,7 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "likes",
     title: "Likes, ratings and top songs",
-    text: "Like songs, albums and artists, and rate songs one to five on Subsonic and Navidrome. Artist pages show their most played songs.",
+    text: "Like songs, albums and artists on Subsonic, Navidrome, Jellyfin and Emby, and rate songs one to five on Subsonic, Navidrome and Plex. Artist pages show their most played songs.",
     where: "Everywhere",
     flagship: true,
     image: {
@@ -170,7 +170,7 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "radio",
     title: "Radio from any song",
-    text: "Start from a song, album or artist, and the queue fills with similar music from your server.",
+    text: "Start from a song, album or artist, and the queue fills with similar music from your server. Not on Plex.",
     where: "Everywhere",
   },
   {
@@ -206,7 +206,7 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "privacy",
     title: "Privacy choices",
-    text: "Separate switches for online lyrics and play reporting. Passwords go in the system keychain where there is one.",
+    text: "Separate switches for online lyrics and play reporting. Passwords and sign-in tokens go in the system keychain where there is one.",
     where: "Everywhere",
   },
   {
