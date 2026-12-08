@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { usePageContext } from "vike-react/usePageContext";
 import { Mark, Wordmark } from "../src/components/Logo";
 import { Lightbox } from "../src/components/Zoomable";
+import { TAGLINE } from "../src/brand";
 
 export default function Layout({ children }: { children: ReactNode }) {
   const { urlPathname } = usePageContext();
@@ -33,6 +34,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             <Mark />
             <Wordmark />
           </a>
+          <p className="footer-tagline">{TAGLINE}</p>
           <nav aria-label="Footer">
             <a href="https://github.com/sonorhq/sonor/releases">Releases</a>
             <a href="/compare">Compare</a>

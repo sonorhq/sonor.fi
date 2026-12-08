@@ -1,13 +1,24 @@
 import { usePageContext } from "vike-react/usePageContext";
-import { THEME_COLOR } from "../src/brand";
+import { TAGLINE, THEME_COLOR } from "../src/brand";
 import { RELEASES_PAGE } from "../src/downloads";
+import { CORE_FEATURES, DISCOVERY_FEATURES } from "../src/features";
 import { SCREENSHOTS } from "../src/screenshots";
 import type { Data } from "./index/+data";
 
 const SITE = "https://sonor.fi";
 const IMAGE = `${SITE}/sonor-social-1200x630.png`;
-const IMAGE_ALT =
-  "The Sonor logo, the tagline Your music, from your own server, and sonor.fi on a dark brown background, beside the desktop home screen and a phone showing the same screen.";
+const IMAGE_ALT = `The Sonor logo, the tagline ${TAGLINE.replace(/\.$/, "")}, and sonor.fi on a dark brown background, beside the desktop home screen and a phone showing the same screen.`;
+
+// The feature titles the structured data lists, by id, so they follow features.ts.
+const FEATURE_IDS = [
+  "offline", "devices", "cast", "lyrics", "likes", "gapless", "car", "siri", "scrobbling", "playlists", "radio",
+  "discovery", "search", "acquire",
+];
+const FEATURE_TITLES = FEATURE_IDS.map((id) => {
+  const feature = [...CORE_FEATURES, ...DISCOVERY_FEATURES].find((f) => f.id === id);
+  if (!feature) throw new Error(`No feature with id ${id} in features.ts`);
+  return feature.title;
+});
 
 export default function Head() {
   const { urlPathname, is404, errorWhileRendering, config, data } = usePageContext();
@@ -32,20 +43,10 @@ export default function Head() {
         url: `${SITE}/`,
         description,
         applicationCategory: "MultimediaApplication",
-        operatingSystem: "macOS, Windows, Linux, Android, iOS",
+        operatingSystem: "macOS, Windows, Linux, Android, iOS, iPadOS",
         image: IMAGE,
         screenshot: SCREENSHOTS.filter((s) => s.ready).map((s) => `${SITE}${s.desktop}`),
-        featureList: [
-          "Offline downloads",
-          "Gapless playback",
-          "Synced lyrics",
-          "Playlists and queue",
-          "CarPlay and Android Auto",
-          "Play on your other devices",
-          "Cast to Chromecast, DLNA and AirPlay",
-          "Music discovery: mixes, stations and charts",
-          "Add music to your library",
-        ],
+        featureList: FEATURE_TITLES,
         offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
         downloadUrl: downloads?.releasePage ?? RELEASES_PAGE,
         ...(downloads ? { softwareVersion: downloads.version.replace(/^v/, "") } : {}),

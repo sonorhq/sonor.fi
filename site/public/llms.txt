@@ -2,7 +2,7 @@
 
 > Sonor is a music player for your own Subsonic, Navidrome, Jellyfin, Emby or Plex server, on macOS, Windows, Linux, Android, iPhone and iPad, with music discovery when the server has a discovery provider. It is in public beta.
 
-Sonor plays the library on your server, with offline downloads, gapless playback, synced lyrics, CarPlay and Android Auto, playback on your other devices (not with Plex), and casting to Chromecast, DLNA and AirPlay speakers. With a discovery provider on the server (Octo, octo-fiesta or Aurral), it also finds music you don't have yet. Octo and Aurral add mixes and charts, Octo endless stations, and all three can ask your server to add music to your library. Sonor never downloads music from the internet itself.
+Sonor plays the library on your server, with offline downloads, playback on your other devices (not with Plex), casting to Chromecast, DLNA and AirPlay speakers and TVs, synced lyrics, gapless playback, and CarPlay and Android Auto. With a discovery provider on the server (Octo, octo-fiesta or Aurral), it also finds music you don't have yet. Octo and Aurral add mixes and charts, Octo endless stations, and all three can ask your server to add music to your library. Sonor never downloads music from the internet itself.
 
 ## Pages
 

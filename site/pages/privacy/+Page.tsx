@@ -76,7 +76,7 @@ export default function Page() {
       <h2>What the app sends to others</h2>
       <h3>Your music server</h3>
       <p>
-        Sonor talks to the Subsonic, OpenSubsonic (Navidrome and the like), Jellyfin, Emby or Plex servers you add. It
+        Sonor talks to the servers you add: Navidrome and other Subsonic or OpenSubsonic servers, Jellyfin, Emby or Plex. It
         sends your username and password or token to sign in, asks for your library, covers and audio, and lyrics where
         the server has them, and reports what you play unless you turn off Settings › Listening › Report plays to the
         server. Jellyfin, Emby and Plex also get a random ID that this install makes for itself. Whoever runs your
