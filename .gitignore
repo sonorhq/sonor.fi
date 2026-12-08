@@ -6,3 +6,5 @@ dist
 .DS_Store
 workers/api/public/cast/receiver/
 workers/api/public/cast/receiver-next/
+.tmp/
+.worktrees/
