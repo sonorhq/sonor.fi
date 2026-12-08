@@ -18,7 +18,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </a>
           {/* Plain links, so the navigation works with no JavaScript and needs no menu button on a phone. */}
           <nav className="site-nav" aria-label="Main">
-            <a href="/#features">Features</a>
+            <a className="nav-optional" href="/#features">Features</a>
             <a href="/compare" aria-current={urlPathname === "/compare" ? "page" : undefined}>
               Compare
             </a>
