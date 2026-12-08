@@ -24,7 +24,7 @@ export const FEATURES_COMPARED: FeatureData = {
           label: "Linux, macOS and Windows",
           note: "A desktop app for all three",
           values: {
-            sonor: { has: "yes", note: "AppImage, deb, rpm, Arch; dmg; Windows installer", source: "/#features" },
+            sonor: { has: "yes", note: "AppImage, Arch package; dmg; Windows installer", source: "/#features" },
             jellybox: { has: "yes", source: "https://github.com/avdept/JellyBoxPlayer#readme" },
             supersonic: { has: "yes", source: "https://github.com/supersonic-app/supersonic/blob/main/README.md" },
             finamp: { has: "yes", note: "Desktop since 1.0", source: "https://github.com/finamp-app/finamp/releases/tag/1.0.1" },
@@ -56,7 +56,7 @@ export const FEATURES_COMPARED: FeatureData = {
           id: "iphone-app",
           label: "iPhone app",
           values: {
-            sonor: { has: "yes", note: "Through TestFlight", source: "/#features" },
+            sonor: { has: "yes", note: "Through TestFlight, also on iPad", source: "/#features" },
             jellybox: { has: "yes", note: "App Store", source: "https://github.com/avdept/JellyBoxPlayer#readme" },
             supersonic: { has: "no", note: "Listed as maybe planned", source: "https://github.com/supersonic-app/supersonic/blob/main/README.md" },
             finamp: { has: "yes", note: "App Store", source: "https://github.com/finamp-app/finamp#readme" },
@@ -211,7 +211,7 @@ export const FEATURES_COMPARED: FeatureData = {
           label: "Offline downloads",
           note: "Songs kept on the device and played with no connection",
           values: {
-            sonor: { has: "yes", note: "Desktop, Android, iPhone; on Plex only when the server allows sync", source: "/#features" },
+            sonor: { has: "yes", note: "Desktop, Android, iPhone and iPad; if allowed: sync on Plex, downloads on Jellyfin and Emby", source: "/#features" },
             jellybox: { has: "yes", source: "https://github.com/avdept/JellyBoxPlayer#readme" },
             supersonic: { has: "part", note: "Saves files to disk; offline mode is listed as planned", source: "https://github.com/supersonic-app/supersonic/blob/main/README.md" },
             finamp: { has: "yes", source: "https://github.com/finamp-app/finamp#readme" },
@@ -296,7 +296,7 @@ export const FEATURES_COMPARED: FeatureData = {
           id: "chromecast",
           label: "Chromecast",
           values: {
-            sonor: { has: "yes", note: "Desktop, Android and iPhone", source: "/#features" },
+            sonor: { has: "yes", note: "Desktop, Android, iPhone and iPad", source: "/#features" },
             jellybox: { has: "part", note: "Phone apps only", source: "https://jellybox.app/linux" },
             supersonic: { has: "no", note: "No Cast player in the source", source: "https://github.com/supersonic-app/supersonic/tree/main/backend/player" },
             finamp: { has: "unknown", note: "A cast button is mentioned once; not documented", source: "https://github.com/finamp-app/finamp/releases/tag/0.9.16-beta" },
@@ -328,7 +328,7 @@ export const FEATURES_COMPARED: FeatureData = {
           id: "airplay",
           label: "AirPlay",
           values: {
-            sonor: { has: "part", note: "iPhone only", source: "/#features" },
+            sonor: { has: "part", note: "iPhone and iPad only", source: "/#features" },
             jellybox: { has: "yes", note: "macOS and iPhone", source: "https://github.com/avdept/JellyBoxPlayer#readme" },
             supersonic: { has: "no", note: "Not mentioned", source: "https://github.com/supersonic-app/supersonic/blob/main/README.md" },
             finamp: { has: "part", note: "The iOS system button", source: "https://github.com/finamp-app/finamp/releases/tag/0.9.13-beta" },
@@ -382,7 +382,7 @@ export const FEATURES_COMPARED: FeatureData = {
           id: "word-by-word-lyrics",
           label: "Word-by-word lyrics",
           values: {
-            sonor: { has: "yes", note: "When the server sends word timing; not on Plex" },
+            sonor: { has: "yes", note: "When the server sends word timing; not on Plex or Emby" },
             jellybox: { has: "yes", source: "https://github.com/avdept/JellyBoxPlayer/releases/tag/v2.10.0" },
             supersonic: { has: "no", note: "Lines only", source: "https://github.com/supersonic-app/supersonic/blob/main/backend/mediaprovider/model.go" },
             finamp: { has: "yes", source: "https://github.com/finamp-app/finamp/releases/tag/1.0.1" },

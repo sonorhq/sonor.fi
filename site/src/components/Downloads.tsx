@@ -9,17 +9,17 @@ export const OS_NAMES: Record<OS, string> = {
   macos: "macOS",
   linux: "Linux",
   android: "Android",
-  ios: "iPhone",
+  ios: "iPhone and iPad",
   unknown: "your platform",
 };
 
 /** The tabs, in the order of the page; the notes are what the platform adds. */
-const TABS: { os: Exclude<OS, "unknown">; note: string }[] = [
+const TABS: { os: Exclude<OS, "unknown">; label?: string; note: string }[] = [
   { os: "macos", note: "Apple silicon · Media keys · Now Playing" },
   { os: "windows", note: "Media keys" },
   { os: "linux", note: "x86_64 · MPRIS" },
-  { os: "android", note: "Android Auto" },
-  { os: "ios", note: "CarPlay" },
+  { os: "android", note: "arm64 · Android Auto" },
+  { os: "ios", label: "iPhone, iPad", note: "CarPlay on iPhone" },
 ];
 
 /** The platform the page is for: the visitor's, refined in the browser after hydration. ?os= wins over both. */
@@ -68,7 +68,7 @@ function primaryFor(platform: Platform, downloads: Downloads | null): Primary {
   const name = OS_NAMES[os];
   if (os === "ios") {
     return {
-      label: "Join the iPhone beta",
+      label: "Join the iPhone and iPad beta",
       href: TESTFLIGHT,
       file: false,
       meta: "Public TestFlight beta · App Store coming",
@@ -155,7 +155,7 @@ export function DownloadTabs({ platform, downloads }: { platform: Platform; down
             onClick={() => select(tab.os, false)}
             onKeyDown={(event) => onKeyDown(event, index)}
           >
-            {OS_NAMES[tab.os]}
+            {tab.label ?? OS_NAMES[tab.os]}
             {tab.os === detected ? (
               <>
                 <span className="here" aria-hidden="true" />

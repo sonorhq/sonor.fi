@@ -19,7 +19,7 @@ export default function Page() {
             <WaveMark />
             <h1 className="hero-title">A music player for your own Subsonic, Navidrome, Jellyfin, Emby or Plex server.</h1>
             <p className="hero-sub">
-              On your desktop, your phone and in the car. With a discovery provider on your server, Sonor also helps you
+              On your desktop, your phone, your tablet and in the car. With a discovery provider on your server, Sonor also helps you
               discover new music.
             </p>
             <span className="pill">
@@ -46,7 +46,7 @@ export default function Page() {
           <div className="split">
             <div className="split-copy">
               <h2>Made for listening</h2>
-              <p className="lede">The same player on macOS, Windows, Linux, Android and iPhone, talking straight to your server.</p>
+              <p className="lede">The same player on macOS, Windows, Linux, Android, iPhone and iPad, talking straight to your server.</p>
             </div>
             <div className="split-media">
               <ScreenshotStage id="nowplaying" />
@@ -76,7 +76,7 @@ export default function Page() {
           </div>
           <div className="notes">
             <p className="note">
-              Discovery needs a discovery provider on your server. Today that is Aurral, or Octo or <span className="nowrap">octo-fiesta</span> in front of Navidrome.
+              Discovery needs a discovery provider on your server. Today that is Aurral, Octo in front of Navidrome, or <span className="nowrap">octo-fiesta</span> with an up-to-date build.
             </p>
             <p className="note">
               Sonor never downloads music from the internet itself. Your server does, with the tools you connect to it.
