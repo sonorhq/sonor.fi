@@ -150,9 +150,9 @@ describe("the rendered pages", () => {
   it("puts the page metadata in the head: title, canonical, Open Graph, Twitter and JSON-LD", async () => {
     const { html } = await render("/");
     expect(html).toContain('<html lang="en"');
-    expect(html).toContain("<title>Sonor: a music player for Navidrome, Subsonic, Jellyfin, Emby and Plex</title>");
+    expect(html).toContain("<title>Sonor: a music player for Subsonic, Navidrome, Jellyfin, Emby and Plex</title>");
     expect(html).toContain(
-      '<meta name="description" content="A music player for Navidrome, Subsonic, Jellyfin, Emby and Plex on desktop, phone and tablet',
+      '<meta name="description" content="A music player for your own Subsonic, Navidrome, Jellyfin, Emby or Plex server, with offline downloads',
     );
     expect(html).toContain('<link rel="canonical" href="https://sonor.fi/"/>');
     expect(html).toContain('<meta property="og:image" content="https://sonor.fi/sonor-social-1200x630.png"/>');

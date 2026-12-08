@@ -71,17 +71,19 @@ section { padding: clamp(4rem, 8vw, 6rem) 0 0; }
 .site-nav a:not(.btn) { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .75rem; border-radius: 8px; color: var(--muted); font-size: .9375rem; font-weight: 600; text-decoration: none; }
 .site-nav a:not(.btn):hover, .site-nav a[aria-current="page"] { color: var(--text); }
 .btn.nav-cta { min-height: 2.5rem; margin-left: .5rem; padding: .4rem 1rem; font-size: .9375rem; box-shadow: none; }
-@media (max-width: 480px) {
-  .site-header .wordmark { display: none; }
+@media (max-width: 600px) {
+  .site-header-inner { gap: .5rem; }
   .site-nav { gap: 0; }
   .site-nav a:not(.btn) { padding: 0 .3rem; font-size: .875rem; }
-  .btn.nav-cta { margin-left: .25rem; padding: .4rem .65rem; font-size: .875rem; }
+  .btn.nav-cta { min-height: 2.75rem; margin-left: .25rem; padding: .4rem .65rem; font-size: .875rem; }
 }
-@media (max-width: 400px) {
-  .site-header-inner { gap: .5rem; }
+@media (max-width: 520px) { .site-header .wordmark { display: none; } }
+@media (max-width: 420px) {
   .site-nav a:not(.btn) { padding: 0 .15rem; font-size: .8125rem; }
   .btn.nav-cta { min-height: 2.75rem; margin-left: .25rem; padding: .4rem .45rem; font-size: .8125rem; }
 }
+/* Four items don't fit under 380px: Features is the home page's own section, so it goes first. */
+@media (max-width: 379px) { .site-nav a.nav-optional { display: none; } }
 
 /* screenshots: one stage everywhere. The phone shot overlaps the desktop one's lower right corner. */
 .zoom { position: relative; display: block; cursor: zoom-in; border-radius: 12px; }
@@ -223,6 +225,7 @@ footer nav a { color: var(--muted); text-decoration: none; padding: .25rem 0; }
 footer nav a:hover { color: var(--text); text-decoration: underline; }
 footer p { margin: .35rem auto; max-width: 30rem; }
 footer .brand { margin-bottom: 1rem; }
+.footer-tagline { margin: 0 auto 1rem; color: var(--muted); }
 .footer-inner { text-align: center; }
 footer code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .95em; color: var(--muted); }
 

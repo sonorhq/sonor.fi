@@ -1,8 +1,10 @@
 import { readFileSync } from "node:fs";
 import { renderPage } from "vike/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import defaultConfig from "../pages/+config";
 import home from "../pages/index/+config";
-import { THEME_COLOR } from "../src/brand";
+import { TAGLINE, THEME_COLOR } from "../src/brand";
+import { CORE_FEATURES, DISCOVERY_FEATURES } from "../src/features";
 
 // One release, as the GitHub API returns it.
 const RELEASE = {
@@ -71,6 +73,21 @@ describe("the structured data on the home page", () => {
     for (const shot of app.screenshot as string[]) {
       expect(shot.startsWith("https://sonor.fi/screenshots/")).toBe(true);
     }
+  });
+
+  it("lists the features by their titles in features.ts, in the order of the home page", async () => {
+    const { html } = await render("/");
+    const app = jsonLdOf(html)["@graph"].find((node) => node["@type"] === "SoftwareApplication") as Record<string, unknown>;
+    const list = app.featureList as string[];
+    const titles = [...CORE_FEATURES, ...DISCOVERY_FEATURES].map((feature) => feature.title);
+    // Each listed title is in features.ts, and they come in the same order there.
+    const positions = list.map((title) => titles.indexOf(title));
+    expect(positions.every((position) => position >= 0)).toBe(true);
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+    expect(list).toHaveLength(14);
+    expect(list).toContain("Offline downloads");
+    expect(list).toContain("Add music to your library");
+    expect(app.operatingSystem).toBe("macOS, Windows, Linux, Android, iOS, iPadOS");
   });
 
   it("escapes < in the JSON-LD so a tag name can't close the script element", async () => {
@@ -149,5 +166,39 @@ describe("the web manifest and its icons", () => {
     const width = png.readUInt32BE(16);
     const height = png.readUInt32BE(20);
     expect(`${width}x${height}`).toBe(sizes);
+  });
+});
+
+describe("the tagline and the server names in the copy", () => {
+  beforeEach(() => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify([RELEASE]), { status: 200 })));
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it.each(["/", "/privacy"])("shows the tagline in the footer of %s", async (url) => {
+    const { html } = await render(url);
+    const footer = html.match(/<footer>([\s\S]*?)<\/footer>/)?.[1] ?? "";
+    expect(footer).toContain(TAGLINE);
+  });
+
+  it("gives the social card's alt text the tagline without its full stop", async () => {
+    const { html } = await render("/");
+    expect(html).toContain(`og:image:alt" content="The Sonor logo, the tagline ${TAGLINE.replace(/\.$/, "")}, `);
+  });
+
+  it("names the servers in the same order on the title, the descriptions, the manifest and llms.txt", () => {
+    const servers = /Subsonic, Navidrome, Jellyfin, Emby (and|or) Plex/;
+    const manifest = JSON.parse(readFileSync(new URL("../public/site.webmanifest", import.meta.url), "utf8")) as {
+      description: string;
+    };
+    const llms = readFileSync(new URL("../public/llms.txt", import.meta.url), "utf8");
+    const summary = llms.split("\n").find((line) => line.startsWith("> "));
+    expect(home.title).toMatch(servers);
+    expect(home.description).toMatch(servers);
+    expect(defaultConfig.description).toMatch(servers);
+    expect(manifest.description).toMatch(servers);
+    expect(summary).toMatch(servers);
   });
 });
