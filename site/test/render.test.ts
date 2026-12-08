@@ -36,6 +36,7 @@ const UA = {
   windows: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36",
   mac: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15",
   iphone: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  ipad: "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
 };
 
 /** Renders a page the way the Worker does, with GitHub answering from RELEASES. */
@@ -125,8 +126,15 @@ describe("the rendered pages", () => {
 
   it("says iOS has no download yet, without a link", async () => {
     const { html } = await render("/", { "user-agent": UA.iphone });
-    expect(html).toContain("Join the iPhone beta");
+    expect(html).toContain("Join the iPhone and iPad beta");
     expect(html).toContain("Public TestFlight beta · App Store coming");
+    expect(html).not.toContain("Download for iPhone");
+  });
+
+  it("names iPhone and iPad for an iPad, on the selected tab and the button", async () => {
+    const { html } = await render("/", { "user-agent": UA.ipad });
+    expect(html).toMatch(/<button[^>]*id="tab-ios"[^>]*aria-selected="true"[^>]*>iPhone, iPad/);
+    expect(html).toContain("Join the iPhone and iPad beta");
     expect(html).not.toContain("Download for iPhone");
   });
 
@@ -144,7 +152,7 @@ describe("the rendered pages", () => {
     expect(html).toContain('<html lang="en"');
     expect(html).toContain("<title>Sonor: a music player for Navidrome, Subsonic, Jellyfin, Emby and Plex</title>");
     expect(html).toContain(
-      '<meta name="description" content="A music player for Navidrome, Subsonic, Jellyfin, Emby and Plex on desktop and phone',
+      '<meta name="description" content="A music player for Navidrome, Subsonic, Jellyfin, Emby and Plex on desktop, phone and tablet',
     );
     expect(html).toContain('<link rel="canonical" href="https://sonor.fi/"/>');
     expect(html).toContain('<meta property="og:image" content="https://sonor.fi/sonor-social-1200x630.png"/>');
@@ -175,7 +183,7 @@ describe("the rendered pages", () => {
     expect(html).not.toContain("/screenshots/features/devices.webp");
     expect(html).toContain("<h2>Discover new music</h2>");
     expect(html).toContain("Discovery needs a discovery provider on your server");
-    expect(html).toContain('Octo or <span class="nowrap">octo-fiesta</span>');
+    expect(html).toContain('Octo in front of Navidrome, or <span class="nowrap">octo-fiesta</span> with an up-to-date build.');
     expect(html).toContain("Apple silicon");
     expect(html).toContain("<h3>Add music to your library</h3>");
     expect(html).toContain("such as Soulseek");
@@ -194,7 +202,7 @@ describe("the rendered pages", () => {
       "/screenshots/phone/discovery.webp", "/screenshots/phone/lyrics-top.webp", "/screenshots/phone/search.webp",
       "/screenshots/features/lyrics-top.webp", "/screenshots/features/search.webp", "/screenshots/features/acquire.webp",
     ]) expect(html).toContain(`src="${file}"`);
-    expect(html).toContain("The same player on macOS, Windows, Linux, Android and iPhone, talking straight to your server.");
+    expect(html).toContain("The same player on macOS, Windows, Linux, Android, iPhone and iPad, talking straight to your server.");
   });
 
   it("puts the keyword line in the only h1, under the logo", async () => {
@@ -214,7 +222,7 @@ describe("the rendered pages", () => {
   it("renders the full privacy policy, not a placeholder", async () => {
     const { html } = await render("/privacy");
     expect(html).not.toMatch(/coming soon/i);
-    expect(html).toContain("Last updated: 7 December 2026");
+    expect(html).toContain("Last updated: 8 December 2026");
     expect(html).toContain("We keep those daily totals without a time limit");
     expect(html).toContain('href="https://posthog.com/privacy"');
     for (const heading of ["Who we are", "The update check", "How long we keep it", "Your rights", "Children", "Changes", "Contact"]) {

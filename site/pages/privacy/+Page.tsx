@@ -7,7 +7,7 @@ export default function Page() {
   return (
     <article className="narrow-page policy">
       <h1>Privacy policy</h1>
-      <p className="updated">Last updated: 7 December 2026</p>
+      <p className="updated">Last updated: 8 December 2026</p>
 
       <p>
         Sonor is a music player for servers you choose. It has no accounts and no ads, and the app carries no
@@ -37,14 +37,14 @@ export default function Page() {
 
       <h2>The update check</h2>
       <p>
-        The desktop (macOS, Windows, Linux), Android and iPhone builds we publish ask <code>api.sonor.fi</code> for the
-        latest release a minute after they start, then once a day while they run, and when you press Check. iPhone
+        The desktop (macOS, Windows, Linux), Android, iPhone and iPad builds we publish ask <code>api.sonor.fi</code> for the
+        latest release a minute after they start, then once a day while they run, and when you press Check. iPhone and iPad
         builds are told about the latest TestFlight build, which TestFlight installs, and never fall back to GitHub.
       </p>
       <p>Each check sends:</p>
       <ul>
         <li>the app version and the commit it was built from;</li>
-        <li>the operating system, the processor type, and whether it's desktop, Android or iPhone;</li>
+        <li>the operating system, the processor type, and whether it's desktop, Android, or an iPhone or iPad;</li>
         <li>the build's expiry date, for betas;</li>
         <li>
           your language, as a short tag such as <code>ca-ES</code>.
@@ -106,8 +106,13 @@ export default function Page() {
       <p>
         Some servers link to artist pictures held by other image services. Sonor loads those pictures directly, so
         those services see your IP address and which artists you look at. This is on by default; turn it off with
-        Settings › Privacy › Show artist pictures from the web, and only your server is asked. Album covers always come
-        from your server.
+        Settings › Privacy › Show pictures from the web, and only your server is asked. Album covers come from your
+        server; other pictures may come from those services.
+      </p>
+      <h3>Song previews</h3>
+      <p>
+        Some servers offer short previews that stream from other services, such as Deezer, straight to your device.
+        Those services see your IP address and which previews you play.
       </p>
       <h3>Octo</h3>
       <p>
@@ -115,6 +120,14 @@ export default function Page() {
         and animated covers. If your server runs it, Sonor uses those features through your server. Octo may look
         things up on other services on its side, and may point Sonor to pictures or video hosted elsewhere, which Sonor
         then loads directly. Whoever runs that server decides how Octo handles your data.
+      </p>
+      <h3>Speakers and TVs</h3>
+      <p>
+        When you cast, the speaker or TV gets the song's title, artist, album and length, and its cover and the song
+        itself, served from your phone or computer over your local network, never from your server. It never sees your
+        server's address, your login or your token. A Chromecast showing Sonor's screen also gets the next songs, with
+        their titles, artists, albums and covers, and the lyrics of the current and next songs. That screen loads from
+        api.sonor.fi, which records nothing, and the Cast library loads from Google.
       </p>
       <h3>Your device</h3>
       <p>
@@ -125,19 +138,20 @@ export default function Page() {
       <h2>Other Sonor devices on your network</h2>
       <p>
         Sonor only looks for your other devices, and announces itself to them on your local network, once you choose
-        to use Devices; your system may ask for permission to use the local network first. The announcement carries only a random-looking
-        ID, a group code and a format number, never your name or the device's name. Every message between your devices
-        is encrypted and signed with a key each device works out from your server address, username and saved
-        password, so only your own sessions can read them. Nothing of this leaves your local network or reaches us.
+        to use Devices; your system may ask for permission to use the local network first. The announcement carries only
+        a random-looking ID, a group code and a format number, never your name or the device's name. Every message
+        between your devices is encrypted and signed with a key each device works out from your server address,
+        username and saved password or API key, so only your own sessions can read them. Nothing of this leaves your
+        local network or reaches us.
       </p>
 
       <h2>What stays on your device</h2>
       <ul>
         <li>
-          Passwords and sign-in tokens go into your system's keychain (Keychain on macOS and iPhone, Credential Manager
-          on Windows, the Secret Service on Linux, the Android keystore). If you choose file storage, or Linux has no
-          keychain, they go into a file only your user can read, which is not encrypted. You can also choose not to save
-          them.
+          Passwords and sign-in tokens go into your system's keychain (Keychain on macOS, iPhone and iPad, Credential
+          Manager on Windows, the Secret Service on Linux, the Android keystore). If you choose file storage, or Linux has
+          no keychain, they go into a file only your user can read, which is not encrypted. You can also choose not to
+          save them.
         </li>
         <li>Your settings, server addresses and usernames, in Sonor's settings file.</li>
         <li>Caches of covers, lyrics and the next songs, and the songs you download for offline listening.</li>
@@ -147,7 +161,7 @@ export default function Page() {
       <h2>Where to get Sonor</h2>
       <p>
         Desktop and Android builds are downloaded from <a href="https://github.com/sonorhq/sonor/releases">GitHub</a>,
-        and the Android app is installed from that file, not from a store. iPhone builds come through Apple's
+        and the Android app is installed from that file, not from a store. iPhone and iPad builds come through Apple's
         TestFlight. GitHub and Apple handle the data of those downloads under their own privacy policies.
       </p>
 
@@ -194,8 +208,9 @@ export default function Page() {
         </li>
         <li>GitHub stores the daily totals of the update checks for us, in a private repository.</li>
         <li>
-          GitHub, Apple, LRCLIB, the image services your server links to, and your server's operator receive data from
-          your device directly, as described above, under their own terms. We don't share or sell anything.
+          GitHub, Apple, Google, LRCLIB, the image services your server links to, the services that stream song
+          previews, and your server's operator receive data from your device directly, as described above, under their
+          own terms. We don't share or sell anything.
         </li>
       </ul>
 

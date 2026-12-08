@@ -233,7 +233,7 @@ footer code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; 
   .panel { padding: 1.25rem; }
   .file { grid-template-columns: 1fr; }
   .file a { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .5rem; }
-  .tabs { display: grid; grid-template-columns: repeat(5, 1fr); width: 100%; }
+  .tabs { display: grid; grid-template-columns: repeat(5, auto); justify-content: stretch; width: 100%; }
   .tabs button { padding: .5rem .2rem; font-size: .8125rem; }
   .tabs button { position: relative; }
   .tabs button .here { position: absolute; left: 50%; bottom: 5px; margin: 0; translate: -50% 0; }

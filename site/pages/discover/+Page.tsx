@@ -23,15 +23,15 @@ export default function Page() {
         <li>Stations that keep playing, with Octo.</li>
         <li>Charts: by country with Octo, or for your server's region and by genre with Aurral.</li>
         <li>Search beyond your library, with the music you don't have marked.</li>
-        <li>Add to library, with a drawer that shows how each request is going.</li>
-        <li>A choice of copy: with Octo, or on Aurral for accounts allowed to manage downloads.</li>
+        <li>Add to library, with a drawer that shows how each request is going, except on octo-fiesta.</li>
+        <li>A choice of copy: with Octo, or on Aurral for admins and accounts allowed to access playlists.</li>
       </ul>
 
       <h2>What you need: a discovery provider</h2>
       <p>
-        Discovery comes from software on your server's side, which Sonor calls a discovery provider. Three work today, and
-        more are planned. Sonor shows only what your server supports. On a plain Subsonic, Navidrome, Jellyfin, Emby or Plex server
-        none of this appears.
+        Discovery comes from software on your server's side, which Sonor calls a discovery provider. Octo and Aurral work
+        today, octo-fiesta does with an up-to-date build, and more are planned. Sonor shows only what your server
+        supports. On a plain Subsonic, Navidrome, Jellyfin, Emby or Plex server none of this appears.
       </p>
 
       <h3>Octo, for Navidrome</h3>
@@ -46,22 +46,24 @@ export default function Page() {
       <p>
         <a href="https://github.com/lklynet/aurral" target="_blank" rel="noopener noreferrer">Aurral</a> is a music server
         with its own discovery. You sign in as you would to any Subsonic server, and Sonor adds its mixes made for you,
-        playlists by genre, mood and decade, playlists shared from other Aurral servers, and charts for your server's region
-        and for each genre. Search finds artists and albums you don't have, with 30-second song previews. Adding music needs
-        an account that may add it, and choosing another copy needs one that may manage downloads. Aurral's plugin actions
-        show in a song's menu.
+        playlists by genre, mood and decade, playlists shared from other Aurral servers, and charts for your server's
+        region and for each genre. Search finds artists and albums you don't have, with 30-second song previews. Adding
+        music needs an account that may add it, and choosing another copy needs an admin or an account allowed to access
+        playlists. Aurral's plugin actions show in a song's menu.
       </p>
 
       <h3>octo-fiesta, for Navidrome</h3>
       <p>
-        <a href="https://github.com/V1ck3s/octo-fiesta" target="_blank" rel="noopener noreferrer">octo-fiesta</a> runs in front of Navidrome and adds a streaming
-        catalogue to search. Catalogue songs are marked, and playing one adds it to your library.
+        <a href="https://github.com/V1ck3s/octo-fiesta" target="_blank" rel="noopener noreferrer">octo-fiesta</a> runs in front
+        of Navidrome and adds a streaming catalogue to search. Catalogue songs are marked, and playing one, or tapping
+        Add to library, adds it to your library.
       </p>
 
       <h2>How adding music to your library works</h2>
       <p>
-        When you tap Add to library, Sonor passes the request to your server, which looks for a copy with the tools its owner
-        connected to it, such as Soulseek. The acquisitions drawer shows each request from queued to done, or why it failed.
+        When you tap Add to library, Sonor passes the request to your server, which looks for a copy with the tools its
+        owner connected to it, such as Soulseek. The acquisitions drawer shows each request from queued to done, or why
+        it failed (not on octo-fiesta).
       </p>
 
       <FeatureImage feature={copies} />
@@ -73,7 +75,7 @@ export default function Page() {
 
       <h2>Get Sonor</h2>
       <p>
-        Sonor is in public beta for macOS, Windows, Linux, Android and iPhone. <a href="/#download">Download Sonor for your
+        Sonor is in public beta for macOS, Windows, Linux, Android, iPhone and iPad. <a href="/#download">Download Sonor for your
         platform</a>, or see <a href="/#features">the music player's features</a>.
       </p>
     </article>

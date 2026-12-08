@@ -60,8 +60,8 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "offline",
     title: "Offline downloads",
-    text: "Keep albums, playlists and songs on the device and play them with no connection. On Plex, the server must allow sync.",
-    where: "Desktop · Android · iPhone",
+    text: "Keep albums, playlists and songs on the device and play them with no connection. On Plex, the server must allow sync; on Jellyfin and Emby, your account must be allowed to download.",
+    where: "Desktop · Android · iPhone · iPad",
     flagship: true,
     image: {
       src: "/screenshots/features/offline.webp",
@@ -79,8 +79,8 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "devices",
     title: "Play on your other devices",
-    text: "Control your other Sonor devices on the same network, or move the queue between them, carrying on at the same second. Encrypted, and nothing leaves your network. Works with Subsonic, Navidrome, Jellyfin and Emby servers, not Plex.",
-    where: "macOS · Windows · Linux · Android · iPhone",
+    text: "Control your other Sonor devices on the same network, or move the queue between them, carrying on at the same second. Each device signs in to the same server and account, with the password or API key saved. Encrypted, and nothing leaves your network. Works with Subsonic, Navidrome, Jellyfin and Emby servers, not Plex.",
+    where: "macOS · Windows · Linux · Android · iPhone · iPad",
     flagship: true,
     // The picture waits for a retake without personal names; the entry stays so the file can drop in.
     image: {
@@ -95,14 +95,14 @@ export const CORE_FEATURES: Feature[] = [
     id: "cast",
     title: "Cast to speakers and TVs",
     text: "Play your queue on a Chromecast or a DLNA speaker or TV, and control it from Sonor. On a Chromecast, the TV shows the song, what's next and the lyrics.",
-    where: "Chromecast everywhere · DLNA on desktop and Android · AirPlay on iPhone",
+    where: "Chromecast everywhere · DLNA on desktop and Android · AirPlay on iPhone and iPad",
     // No picture yet, so like devices it spans a row of the grid.
     flagship: true,
   },
   {
     id: "lyrics",
     title: "Synced lyrics",
-    text: "Lyrics follow the line being sung. If your server has none, as with Plex, Sonor gets them from LRCLIB.",
+    text: "Lyrics follow the line being sung. If your server has none, as with Plex and Emby, Sonor gets them from LRCLIB.",
     where: "Everywhere",
     flagship: true,
     image: {
@@ -146,14 +146,14 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "car",
     title: "CarPlay and Android Auto",
-    text: "Browse and play from the car's own screen.",
+    text: "Browse and play from the car's own screen, or ask by voice.",
     where: "iPhone · Android",
   },
   {
     id: "siri",
     title: "Siri",
     text: "Ask Siri for an album, artist, playlist or song.",
-    where: "iPhone",
+    where: "iPhone · iPad",
   },
   {
     id: "scrobbling",
@@ -177,13 +177,13 @@ export const CORE_FEATURES: Feature[] = [
     id: "updates",
     title: "Updates in the app",
     text: "Sonor tells you when a new version is out, and installs it for you on macOS, Windows, Android and the Linux AppImage.",
-    where: "Desktop · Android · iPhone through TestFlight",
+    where: "Desktop · Android · iPhone and iPad through TestFlight",
   },
   {
     id: "phone-controls",
     title: "Lock screen and headphones",
     text: "Control playback from the lock screen, the notification and your headphones. Music pauses for calls and when headphones are unplugged.",
-    where: "Android · iPhone",
+    where: "Android · iPhone · iPad",
   },
   {
     id: "cache",
@@ -212,13 +212,13 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "accent",
     title: "Accent colour and app icon",
-    text: "Pick an accent colour and the app icon follows it. Android and iPhone use the nearest preset, and the Linux app menu keeps the original.",
-    where: "macOS · Windows · Linux · Android · iPhone",
+    text: "Pick an accent colour and the app icon follows it. Android, iPhone and iPad use the nearest preset, and the Linux app menu keeps the original.",
+    where: "macOS · Windows · Linux · Android · iPhone · iPad",
     visual: "accent-icons",
   },
 ];
 
-/** Music discovery: what Sonor shows when the server has a discovery provider (Octo, octo-fiesta or Aurral today). Nothing here shows on other servers. */
+/** Music discovery: what Sonor shows when the server has a discovery provider (Octo, octo-fiesta or Aurral). Nothing here shows on other servers. */
 export const DISCOVERY_FEATURES: Feature[] = [
   {
     id: "discovery",
@@ -259,7 +259,7 @@ export const DISCOVERY_FEATURES: Feature[] = [
   {
     id: "acquire",
     title: "Add music to your library",
-    text: "Tap Add to library and your server fetches the song or album with the tools connected to it, such as Soulseek. A drawer shows how each request is going. On Aurral, your account needs permission to add music.",
+    text: "Tap Add to library and your server fetches the song or album with the tools connected to it, such as Soulseek. A drawer shows how each request is going, except on octo-fiesta. On Aurral, your account needs permission to add music.",
     image: {
       src: "/screenshots/features/acquire.webp",
       width: 1600,
@@ -271,7 +271,7 @@ export const DISCOVERY_FEATURES: Feature[] = [
   {
     id: "copies",
     title: "Choose the copy you want",
-    text: "When your server finds several copies of a song, pick the one to get. Octo shows quality, format, size and source. On Aurral, accounts allowed to manage downloads can do this for a failed song, or to replace one you have.",
+    text: "When your server finds several copies of a song, pick the one to get. Octo shows quality, format, size and source. On Aurral, admins and accounts allowed to access playlists can do this for a failed song, or to replace one you have.",
     image: {
       src: "/screenshots/features/copies.webp",
       width: 1600,
