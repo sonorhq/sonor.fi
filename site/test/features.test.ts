@@ -112,13 +112,14 @@ describe("the feature copy", () => {
     expect(CORE_FEATURES.filter(isFlagship).map((feature) => feature.id)).toEqual(["offline", "lyrics", "likes"]);
   });
 
-  it("puts the devices and cast cards and then twelve short cards in the grid, each with a platform note", () => {
+  it("puts the devices and cast cards and then fourteen short cards in the grid, each with a platform note", () => {
     const grid = CORE_FEATURES.filter((feature) => !isFlagship(feature) && !feature.visual);
-    expect(grid).toHaveLength(14);
+    expect(grid).toHaveLength(16);
     expect(grid.map((feature) => feature.id)).toEqual([
       "devices",
       "cast",
       "gapless",
+      "volume-normalisation",
       "car",
       "siri",
       "scrobbling",
@@ -130,6 +131,7 @@ describe("the feature copy", () => {
       "media-keys",
       "tray",
       "privacy",
+      "discord",
     ]);
     for (const feature of grid) {
       expect(feature.where, feature.id).toBeTruthy();

@@ -144,6 +144,12 @@ export const CORE_FEATURES: Feature[] = [
     where: "Everywhere",
   },
   {
+    id: "volume-normalisation",
+    title: "Volume normalisation",
+    text: "Even out the loudness from song to song with their ReplayGain tags, by track or by album, with a pre-amp. Set it in Settings, under Listening.",
+    where: "macOS · Windows · Linux",
+  },
+  {
     id: "car",
     title: "CarPlay and Android Auto",
     text: "Browse and play from the car's own screen, or ask by voice.",
@@ -208,6 +214,12 @@ export const CORE_FEATURES: Feature[] = [
     title: "Privacy choices",
     text: "Separate switches for online lyrics and play reporting. Passwords and sign-in tokens go in the system keychain where there is one.",
     where: "Everywhere",
+  },
+  {
+    id: "discord",
+    title: "Discord presence",
+    text: "Off until you turn it on under Privacy in Settings. Your Discord profile then shows the song you're playing, with its progress. It talks only to the Discord app on the same computer.",
+    where: "macOS · Windows · Linux",
   },
   {
     id: "accent",

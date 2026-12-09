@@ -227,7 +227,7 @@ export const FEATURES_COMPARED: FeatureData = {
           id: "replaygain-or-volume-normalisation",
           label: "ReplayGain or volume normalisation",
           values: {
-            sonor: { has: "no", note: "The engine supports it, but it is off by default and Settings has no switch" },
+            sonor: { has: "part", note: "Desktop only: by track or album, with a pre-amp", source: "/#features" },
             jellybox: { has: "unknown", note: "Not documented", source: "https://github.com/avdept/JellyBoxPlayer/tree/v2.12.0/lib" },
             supersonic: { has: "yes", source: "https://github.com/supersonic-app/supersonic/blob/main/README.md" },
             finamp: { has: "yes", source: "https://github.com/finamp-app/finamp#readme" },
@@ -658,7 +658,7 @@ export const FEATURES_COMPARED: FeatureData = {
           id: "discord-rich-presence",
           label: "Discord Rich Presence",
           values: {
-            sonor: { has: "no" },
+            sonor: { has: "part", note: "Desktop only, opt-in", source: "/#features" },
             jellybox: { has: "yes", source: "https://github.com/avdept/JellyBoxPlayer/releases/tag/v2.12.0" },
             supersonic: { has: "no", note: "Not mentioned", source: "https://github.com/supersonic-app/supersonic/blob/main/README.md" },
             finamp: { has: "yes", source: "https://github.com/finamp-app/finamp/releases/tag/1.0.1" },

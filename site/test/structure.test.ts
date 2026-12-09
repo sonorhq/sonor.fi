@@ -69,9 +69,9 @@ describe("the home page structure", () => {
     expect(gapless).toBeLessThan(discover);
   });
 
-  it("gives the grid twelve short cards after the two span cards, so the rows fill", async () => {
+  it("gives the grid fourteen short cards after the two span cards, so the rows fill", async () => {
     const html = await render("/");
-    expect(html.match(/<li class="card">/g)).toHaveLength(12);
+    expect(html.match(/<li class="card">/g)).toHaveLength(14);
     expect(html.match(/<li class="card span-row">/g)).toHaveLength(2);
   });
 
