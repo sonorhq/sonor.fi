@@ -7,7 +7,7 @@ export default function Page() {
   return (
     <article className="narrow-page policy">
       <h1>Privacy policy</h1>
-      <p className="updated">Last updated: 8 December 2026</p>
+      <p className="updated">Last updated: 9 December 2026</p>
 
       <p>
         Sonor is a music player for servers you choose. It has no accounts and no ads, and the app carries no
@@ -133,6 +133,14 @@ export default function Page() {
       <p>
         Media controls, the lock screen, CarPlay, Android Auto and Siri get the details of what is playing so they can
         show and control it. Your operating system handles them; Siri requests are handled by Apple under its terms.
+      </p>
+      <h3>Discord</h3>
+      <p>
+        Discord presence is off by default. With Settings › Privacy › Show what I play on Discord on, Sonor gives the Discord
+        app running on the same computer the title, artist, album and progress of the song you're playing, and Discord
+        shows them on your profile. It shows nothing while paused or when plays aren't reported to the server. Nothing
+        goes to Sonor or sonor.fi, and Sonor sends no covers, server names or links.
+        Discord handles what it shows under its own privacy policy.
       </p>
 
       <h2>Other Sonor devices on your network</h2>

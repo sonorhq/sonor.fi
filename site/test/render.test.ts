@@ -222,7 +222,7 @@ describe("the rendered pages", () => {
   it("renders the full privacy policy, not a placeholder", async () => {
     const { html } = await render("/privacy");
     expect(html).not.toMatch(/coming soon/i);
-    expect(html).toContain("Last updated: 8 December 2026");
+    expect(html).toContain("Last updated: 9 December 2026");
     expect(html).toContain("We keep those daily totals without a time limit");
     expect(html).toContain('href="https://posthog.com/privacy"');
     for (const heading of ["Who we are", "The update check", "How long we keep it", "Your rights", "Children", "Changes", "Contact"]) {
