@@ -44,9 +44,7 @@ export function CompareOverview({ comparison, host, hosts }: { comparison: Compa
   const more = others.filter((player) => player.features > sonor.features).sort((a, b) => b.features - a.features);
   const mostFeatures = others.every((player) => player.features < sonor.features);
   const fastestAverage = others.every((player) => player.average > sonor.average);
-  // The memory fact is null when Sonor is the lightest, or when the memory row is missing.
-  const lightest = comparison.memory === null;
-  const motto = mostFeatures && fastestAverage && lightest;
+  const motto = mostFeatures && fastestAverage && comparison.lightest;
   const dominatorNames = dominators.map((dominator) => players.find((player) => player.id === dominator)?.name ?? dominator);
   const otherPlayers = others.length === 1 ? "1 other player" : `${others.length} other players`;
   const withScore = (player: PlayerScore) => `${player.short} (${points(player.features)})`;

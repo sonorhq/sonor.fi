@@ -88,6 +88,20 @@ describe("the overview's headline", () => {
     expect(html).toContain('<h1 class="cmp-title">Faster than the players that do more. Does more than the players that keep up.</h1>');
   });
 
+  it("keeps the current headline when there is no idle-memory row", () => {
+    const speedOnly: Benchmark = {
+      ...bench,
+      groups: [{ label: "Group", rows: [{ id: "gpu.a", label: "A", unit: "s", lower_is_better: true, values: { sonor: 1, alpha: 2 } }] }],
+    };
+    const html = render(features("yes", "no"), speedOnly);
+    expect(html).not.toContain(MOTTO);
+  });
+
+  it("keeps the current headline when Sonor ties for the lightest on idle memory", () => {
+    const html = render(features("yes", "no"), withRows([1, 2], [1, 1]));
+    expect(html).not.toContain(MOTTO);
+  });
+
   it("keeps the current headline when another player is lighter on idle memory", () => {
     const html = render(features("yes", "no"), withRows([1, 2], [2, 1]));
     expect(html).not.toContain(MOTTO);

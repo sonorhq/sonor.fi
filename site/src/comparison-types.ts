@@ -162,6 +162,8 @@ export interface Comparison {
   measured: RowResult[];
   /** Sonor's idle memory against the lighter players, or null when Sonor is the lightest. */
   memory: MemoryFact | null;
+  /** True when the idle-memory row exists and Sonor is strictly the lightest; a tie for first is false. */
+  lightest: boolean;
   /** Every feature row, by group, answered by the compared players only. */
   matrix: MatrixGroup[];
 }

@@ -315,6 +315,7 @@ export function comparisonView(
     lossCards,
     measured: measuredRows,
     memory: memoryResult ? memoryOf(memoryResult) : null,
+    lightest: memoryResult?.sonor?.rank === 1 && !memoryResult.sonor.tied,
     matrix: features.groups.map((group) => ({
       label: group.label,
       rows: group.rows.map((row) => ({
