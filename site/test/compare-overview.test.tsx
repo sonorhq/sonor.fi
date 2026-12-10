@@ -63,7 +63,7 @@ describe("the overview's headline", () => {
   it("shows the motto when Sonor has the most features, the best average place and the least idle memory", () => {
     const html = render(features("yes", "no"), withRows([1, 2], [1, 2]));
     expect(html).toContain(MOTTO);
-    expect(html).toContain("More features than any other player here, 1 of 1, the best average place for speed, 1.00, and the least memory when idle.");
+    expect(html).toContain("More features than any other player here, 1 of 1, the best average place for speed, 1.00, and the least memory when idle, 1 MB.");
   });
 
   it("keeps the current headline when Sonor is tied on features", () => {
@@ -94,6 +94,23 @@ describe("the overview's headline", () => {
       groups: [{ label: "Group", rows: [{ id: "gpu.a", label: "A", unit: "s", lower_is_better: true, values: { sonor: 1, alpha: 2 } }] }],
     };
     const html = render(features("yes", "no"), speedOnly);
+    expect(html).not.toContain(MOTTO);
+  });
+
+  it("keeps the current headline when a rival has no idle-memory value", () => {
+    const noRivalMemory: Benchmark = {
+      ...bench,
+      groups: [
+        {
+          label: "Group",
+          rows: [
+            { id: "gpu.a", label: "A", unit: "s", lower_is_better: true, values: { sonor: 1, alpha: 2 } },
+            { id: "gpu.idle.pss_total", label: "Idle memory", unit: "MB", lower_is_better: true, values: { sonor: 1 } },
+          ],
+        },
+      ],
+    };
+    const html = render(features("yes", "no"), noRivalMemory);
     expect(html).not.toContain(MOTTO);
   });
 
