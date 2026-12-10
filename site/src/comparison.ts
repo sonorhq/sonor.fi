@@ -293,6 +293,11 @@ export function comparisonView(
   });
 
   const memoryResult = ranked.get(MEMORY_ROW);
+  const memorySonor = memoryResult?.sonor;
+  const lightest =
+    memoryResult && memorySonor?.rank === 1 && !memorySonor.tied && ids.every((id) => memoryResult.ranked.some((entry) => entry.app.id === id))
+      ? { value: Math.round(memorySonor.value), unit: memoryResult.row.unit }
+      : null;
   const measuredRows: RowResult[] = MEASURED_ROWS.flatMap((id) => {
     const result = ranked.get(id);
     return result ? [result] : [];
@@ -315,6 +320,7 @@ export function comparisonView(
     lossCards,
     measured: measuredRows,
     memory: memoryResult ? memoryOf(memoryResult) : null,
+    lightest,
     matrix: features.groups.map((group) => ({
       label: group.label,
       rows: group.rows.map((row) => ({

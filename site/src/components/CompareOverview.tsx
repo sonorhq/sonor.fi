@@ -42,6 +42,10 @@ export function CompareOverview({ comparison, host, hosts }: { comparison: Compa
   const fastest = others.slice(0, 2);
   const fewer = fastest.filter((player) => player.features < sonor.features);
   const more = others.filter((player) => player.features > sonor.features).sort((a, b) => b.features - a.features);
+  const mostFeatures = others.every((player) => player.features < sonor.features);
+  const fastestAverage = others.every((player) => player.average > sonor.average);
+  const lightest = comparison.lightest;
+  const motto = mostFeatures && fastestAverage && lightest !== null;
   const dominatorNames = dominators.map((dominator) => players.find((player) => player.id === dominator)?.name ?? dominator);
   const otherPlayers = others.length === 1 ? "1 other player" : `${others.length} other players`;
   const withScore = (player: PlayerScore) => `${player.short} (${points(player.features)})`;
@@ -56,10 +60,17 @@ export function CompareOverview({ comparison, host, hosts }: { comparison: Compa
     <section id="speed-and-features" className="cmp-overview">
       <div className="col">
         <h1 className="cmp-title">
-          {dominators.length === 0
-            ? "Faster than the players that do more. Does more than the players that keep up."
-            : `Sonor's speed and features, against ${otherPlayers}`}
+          {motto
+            ? "Way more, for far less."
+            : dominators.length === 0
+              ? "Faster than the players that do more. Does more than the players that keep up."
+              : `Sonor's speed and features, against ${otherPlayers}`}
         </h1>
+        {motto && lightest ? (
+          <p className="lede">
+            {`More features than any other player here, ${points(sonor.features)} of ${featureRows}, the best average place for speed, ${sonor.average.toFixed(2)}, and the least memory when idle, ${lightest.value} ${lightest.unit}.`}
+          </p>
+        ) : null}
         <p className="lede">
           {`We ran Sonor and ${otherPlayers} through the same ${headlineRows} measurements on ${phrase}, then went through what each of them can do, from its own documentation.`}
         </p>
