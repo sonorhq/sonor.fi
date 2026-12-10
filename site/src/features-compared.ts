@@ -476,7 +476,7 @@ export const FEATURES_COMPARED: FeatureData = {
             supersonic: { has: "yes", source: "https://github.com/supersonic-app/supersonic/blob/main/CHANGELOG.md" },
             finamp: { has: "yes", source: "https://github.com/finamp-app/finamp/wiki/Radio-Modes" },
             jellyfindesktop: { has: "yes", note: "Instant Mix, from the web client", source: "https://github.com/jellyfin/jellyfin-web/blob/release-10.11.z/src/strings/en-us.json" },
-            strawberry: { has: "no", note: "No action starts a radio from a song", source: "https://github.com/strawberrymusicplayer/strawberry/blob/1.2.31/src/playlist/playlisttabbar.cpp#L87" },
+            strawberry: { has: "part", note: "Dynamic playlists only", source: "https://github.com/strawberrymusicplayer/strawberry/blob/master/README.md" },
             tauon: { has: "no", note: "Not in the manual", source: "https://github.com/Taiko2k/Tauon/blob/master/CHANGELOG.md" },
             octoplayer: { has: "yes", source: "https://github.com/winters27/octo-player#readme" },
             feishin: { has: "yes", source: "https://github.com/jeffvli/feishin/releases/tag/v1.7.0" },

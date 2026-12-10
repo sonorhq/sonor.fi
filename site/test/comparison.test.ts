@@ -153,7 +153,7 @@ describe("the benchmark ranks on the real data", () => {
     expect(totals).toEqual({
       sonor: 27,
       supersonic: 18.5,
-      strawberry: 21,
+      strawberry: 21.5,
       tauon: 27.5,
       feishin: 25.5,
       finamp: 18,
