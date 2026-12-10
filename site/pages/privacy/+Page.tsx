@@ -136,11 +136,13 @@ export default function Page() {
       </p>
       <h3>Scrobbling to ListenBrainz</h3>
       <p>
-        This is off until you connect a <a href="https://listenbrainz.org" target="_blank" rel="noopener noreferrer">ListenBrainz</a> account
-        in Settings with your token. Sonor then sends ListenBrainz the songs you play, from your device: the title, artist,
-        album, length and track number, the song's identifiers when your server has them, when you played it, and the app's
-        name and version. ListenBrainz sees your IP address. Plays that can't be sent wait on the device. The token is
-        kept with your passwords. Disconnecting deletes the token and the plays still waiting. Internet radio and song
+        This is off until you connect a{" "}
+        <a href="https://listenbrainz.org" target="_blank" rel="noopener noreferrer">ListenBrainz</a> account in Settings
+        with your token. Sonor then tells ListenBrainz, from your device, each song when it starts, and again once it
+        counts as played: the title, artist, album, length and track number, the song's identifiers when your server has
+        them, when you played it, and the app's name and version. ListenBrainz sees your IP address. It doesn't follow
+        Report plays to the server: disconnect to stop it. Plays that can't be sent wait on the device. The token is kept
+        with your passwords. Disconnecting deletes the token and the plays still waiting. Internet radio and song
         previews are never sent.
       </p>
       <h3>Internet radio</h3>
@@ -231,8 +233,8 @@ export default function Page() {
         <li>GitHub stores the daily totals of the update checks for us, in a private repository.</li>
         <li>
           GitHub, Apple, Google, LRCLIB, ListenBrainz when you connect it, the image services your server links to,
-          the services that stream song previews, the radio stations you play, and your server's operator receive data from your device directly, as described above, under their
-          own terms. We don't share or sell anything.
+          the services that stream song previews, the radio stations you play, and your server's operator receive data
+          from your device directly, as described above, under their own terms. We don't share or sell anything.
         </li>
       </ul>
 
