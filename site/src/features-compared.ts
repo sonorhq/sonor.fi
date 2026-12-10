@@ -259,7 +259,7 @@ export const FEATURES_COMPARED: FeatureData = {
           id: "equalizer",
           label: "Equalizer",
           values: {
-            sonor: { has: "no" },
+            sonor: { has: "part", note: "Desktop only: 10 bands, with presets", source: "/#features" },
             jellybox: { has: "no", note: "Not in 2.13.0", source: "https://github.com/avdept/JellyBoxPlayer/tree/v2.13.0/lib" },
             supersonic: { has: "yes", note: "15 or 10 bands, AutoEQ headphone profiles, presets", source: "https://github.com/supersonic-app/supersonic/blob/v0.22.1/CHANGELOG.md" },
             finamp: { has: "no", note: "No such setting at 1.0.2", source: "https://github.com/finamp-app/finamp/blob/1.0.2/lib/l10n/app_en.arb" },
@@ -487,7 +487,7 @@ export const FEATURES_COMPARED: FeatureData = {
           id: "internet-radio-stations",
           label: "Internet radio stations",
           values: {
-            sonor: { has: "no" },
+            sonor: { has: "yes", note: "The stations on a Subsonic or Navidrome server", source: "/#features" },
             jellybox: { has: "part", note: "Plays stream items in the server library; no station list", source: "https://github.com/avdept/JellyBoxPlayer/blob/v2.13.0/lib/src/domain/models/library_item/library_item.dart#L45-L57" },
             supersonic: { has: "yes", source: "https://github.com/supersonic-app/supersonic/blob/main/README.md" },
             finamp: { has: "no", source: "https://github.com/finamp-app/finamp/blob/1.0.2/lib/l10n/app_en.arb" },
@@ -519,7 +519,7 @@ export const FEATURES_COMPARED: FeatureData = {
           id: "scrobbles-straight-to-last-fm-or-listenbrainz",
           label: "Scrobbles straight to Last.fm or ListenBrainz",
           values: {
-            sonor: { has: "no", note: "Through the server only" },
+            sonor: { has: "yes", note: "ListenBrainz, with a queue for offline plays; Last.fm through the server only", source: "/#features" },
             jellybox: { has: "yes", source: "https://github.com/avdept/JellyBoxPlayer/releases/tag/v2.12.0" },
             supersonic: { has: "no", note: "Through the server only", source: "https://github.com/supersonic-app/supersonic/blob/main/README.md" },
             finamp: { has: "no", note: "Through the server only", source: "https://github.com/finamp-app/finamp#readme" },
