@@ -153,13 +153,13 @@ describe("the benchmark ranks on the real data", () => {
     expect(totals).toEqual({
       sonor: 27,
       supersonic: 18.5,
-      strawberry: 21.5,
+      strawberry: 21,
       tauon: 27.5,
-      feishin: 25,
+      feishin: 25.5,
       finamp: 18,
-      jellybox: 24.5,
-      octoplayer: 29,
-      jellyfindesktop: 12.5,
+      jellybox: 25,
+      octoplayer: 29.5,
+      jellyfindesktop: 13,
       aonsoku: 15.5,
     });
     expect(view.featureRows).toBe(40);
