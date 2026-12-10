@@ -42,6 +42,9 @@ export function CompareOverview({ comparison, host, hosts }: { comparison: Compa
   const fastest = others.slice(0, 2);
   const fewer = fastest.filter((player) => player.features < sonor.features);
   const more = others.filter((player) => player.features > sonor.features).sort((a, b) => b.features - a.features);
+  // `more` alone lets a tie through; the strict check rules it out.
+  const mostFeatures = more.length === 0 && others.every((player) => player.features < sonor.features);
+  const motto = mostFeatures && bestAverage;
   const dominatorNames = dominators.map((dominator) => players.find((player) => player.id === dominator)?.name ?? dominator);
   const otherPlayers = others.length === 1 ? "1 other player" : `${others.length} other players`;
   const withScore = (player: PlayerScore) => `${player.short} (${points(player.features)})`;
@@ -56,10 +59,17 @@ export function CompareOverview({ comparison, host, hosts }: { comparison: Compa
     <section id="speed-and-features" className="cmp-overview">
       <div className="col">
         <h1 className="cmp-title">
-          {dominators.length === 0
-            ? "Faster than the players that do more. Does more than the players that keep up."
-            : `Sonor's speed and features, against ${otherPlayers}`}
+          {motto
+            ? "Way more, for far less."
+            : dominators.length === 0
+              ? "Faster than the players that do more. Does more than the players that keep up."
+              : `Sonor's speed and features, against ${otherPlayers}`}
         </h1>
+        {motto ? (
+          <p className="lede">
+            {`Sonor has the most features of the ${count} players, ${points(sonor.features)} of ${featureRows}, and the best average place for speed.`}
+          </p>
+        ) : null}
         <p className="lede">
           {`We ran Sonor and ${otherPlayers} through the same ${headlineRows} measurements on ${phrase}, then went through what each of them can do, from its own documentation.`}
         </p>
