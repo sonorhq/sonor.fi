@@ -112,9 +112,9 @@ describe("the feature copy", () => {
     expect(CORE_FEATURES.filter(isFlagship).map((feature) => feature.id)).toEqual(["offline", "lyrics", "likes"]);
   });
 
-  it("puts the devices and cast cards and then fourteen short cards in the grid, each with a platform note", () => {
+  it("puts the devices and cast cards and then sixteen short cards in the grid, each with a platform note", () => {
     const grid = CORE_FEATURES.filter((feature) => !isFlagship(feature) && !feature.visual);
-    expect(grid).toHaveLength(16);
+    expect(grid).toHaveLength(18);
     expect(grid.map((feature) => feature.id)).toEqual([
       "devices",
       "cast",
@@ -124,6 +124,8 @@ describe("the feature copy", () => {
       "siri",
       "scrobbling",
       "playlists",
+      "queue",
+      "share",
       "radio",
       "updates",
       "phone-controls",
