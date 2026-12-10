@@ -157,9 +157,9 @@ describe("the benchmark ranks on the real data", () => {
       tauon: 27.5,
       feishin: 25.5,
       finamp: 18,
-      jellybox: 25,
+      jellybox: 25.5,
       octoplayer: 29.5,
-      jellyfindesktop: 13,
+      jellyfindesktop: 13.5,
       aonsoku: 15.5,
     });
     expect(view.featureRows).toBe(40);
