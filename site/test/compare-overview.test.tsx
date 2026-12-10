@@ -77,8 +77,27 @@ describe("the overview's headline", () => {
     expect(html).not.toContain(MOTTO);
   });
 
-  it("keeps the current headline when Sonor's average place is tied for the best", () => {
-    const html = render(features("yes", "no"), withRows([1, 1], [1, 1]));
+  it("keeps the current headline when Sonor's average place is tied with a rival", () => {
+    // Sonor and Alpha both average 1.5 over the speed and memory rows; Beta is behind both, and Sonor is strictly lightest.
+    const trio: Benchmark = {
+      ...bench,
+      apps: [...APPS, { id: "beta", name: "Beta", version: "1.0.0", runs: 3 }],
+      groups: [
+        {
+          label: "Group",
+          rows: [
+            { id: "gpu.a", label: "A", unit: "s", lower_is_better: true, values: { sonor: 2, alpha: 1, beta: 3 } },
+            { id: "gpu.idle.pss_total", label: "Idle memory", unit: "MB", lower_is_better: true, values: { sonor: 1, alpha: 2, beta: 3 } },
+          ],
+        },
+      ],
+    };
+    const trioFeatures: FeatureData = {
+      checked: "2026-12-05",
+      apps: { sonor: { home: "/" }, alpha: { home: "https://example.com/alpha" }, beta: { home: "https://example.com/beta" } },
+      groups: [{ label: "Group", rows: [{ id: "r1", label: "R1", values: { sonor: { has: "yes" }, alpha: { has: "no" }, beta: { has: "no" } } }] }],
+    };
+    const html = render(trioFeatures, trio);
     expect(html).not.toContain(MOTTO);
   });
 
