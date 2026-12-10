@@ -151,7 +151,7 @@ describe("the benchmark ranks on the real data", () => {
   it("scores the features as the notes do, with a part as half and not confirmed as none", () => {
     const totals = Object.fromEntries(view.players.map((entry) => [entry.id, entry.features]));
     expect(totals).toEqual({
-      sonor: 27,
+      sonor: 29.5,
       supersonic: 18.5,
       strawberry: 21.5,
       tauon: 27.5,
@@ -165,16 +165,13 @@ describe("the benchmark ranks on the real data", () => {
     expect(view.featureRows).toBe(40);
   });
 
-  it("lists the 11 features Sonor lacks, and no feature only Sonor has", () => {
+  it("lists the 8 features Sonor lacks, and no feature only Sonor has", () => {
     expect(view.sonorLacks.map((entry) => entry.label)).toEqual([
       "Local music folders",
       "Crossfade",
-      "Equalizer",
       "Visualizer",
       "Smart playlists",
-      "Internet radio stations",
       "Podcasts",
-      "Scrobbles straight to Last.fm or ListenBrainz",
       "Edits tags",
       "Mini player window",
       "Translated interface",

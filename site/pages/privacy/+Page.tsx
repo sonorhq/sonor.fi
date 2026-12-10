@@ -7,7 +7,7 @@ export default function Page() {
   return (
     <article className="narrow-page policy">
       <h1>Privacy policy</h1>
-      <p className="updated">Last updated: 9 December 2026</p>
+      <p className="updated">Last updated: 11 December 2026</p>
 
       <p>
         Sonor is a music player for servers you choose. It has no accounts and no ads, and the app carries no
@@ -134,6 +134,20 @@ export default function Page() {
         Media controls, the lock screen, CarPlay, Android Auto and Siri get the details of what is playing so they can
         show and control it. Your operating system handles them; Siri requests are handled by Apple under its terms.
       </p>
+      <h3>Scrobbling to ListenBrainz</h3>
+      <p>
+        This is off until you connect a <a href="https://listenbrainz.org" target="_blank" rel="noopener noreferrer">ListenBrainz</a> account
+        in Settings with your token. Sonor then sends ListenBrainz the songs you play, from your device: the title, artist,
+        album, length and track number, the song's identifiers when your server has them, when you played it, and the app's
+        name and version. ListenBrainz sees your IP address. Plays that can't be sent wait on the device. The token is
+        kept with your passwords. Disconnecting deletes the token and the plays still waiting. Internet radio and song
+        previews are never sent.
+      </p>
+      <h3>Internet radio</h3>
+      <p>
+        A radio station saved on your server plays straight from the station's own address, so the station sees your IP
+        address. Sonor sends it no sign-in details.
+      </p>
       <h3>Discord</h3>
       <p>
         Discord presence is off by default. With Settings › Privacy › Show what I play on Discord on, Sonor gives the Discord
@@ -216,8 +230,8 @@ export default function Page() {
         </li>
         <li>GitHub stores the daily totals of the update checks for us, in a private repository.</li>
         <li>
-          GitHub, Apple, Google, LRCLIB, the image services your server links to, the services that stream song
-          previews, and your server's operator receive data from your device directly, as described above, under their
+          GitHub, Apple, Google, LRCLIB, ListenBrainz when you connect it, the image services your server links to,
+          the services that stream song previews, the radio stations you play, and your server's operator receive data from your device directly, as described above, under their
           own terms. We don't share or sell anything.
         </li>
       </ul>

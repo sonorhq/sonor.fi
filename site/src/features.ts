@@ -145,8 +145,8 @@ export const CORE_FEATURES: Feature[] = [
   },
   {
     id: "volume-normalisation",
-    title: "Volume normalisation",
-    text: "Even out the loudness from song to song with their ReplayGain tags, by track or by album, with a pre-amp. Set it in Settings, under Listening.",
+    title: "Equaliser and volume normalisation",
+    text: "Shape the sound with a ten-band equaliser, from a preset or your own curve. Even out the loudness from song to song with their ReplayGain tags, by track or by album, with a pre-amp. Both are in Settings.",
     where: "macOS · Windows · Linux",
   },
   {
@@ -164,7 +164,7 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "scrobbling",
     title: "Scrobbling, with a switch",
-    text: "Plays count on your server and the services it reports to. Switch it off to listen anonymously.",
+    text: "Plays count on your server and the services it reports to; switch that off to listen anonymously. Or connect ListenBrainz in Settings, and Sonor sends your plays straight to it, whatever that switch says, and keeps them for later when you're offline.",
     where: "Everywhere",
   },
   {
@@ -187,8 +187,8 @@ export const CORE_FEATURES: Feature[] = [
   },
   {
     id: "radio",
-    title: "Radio from any song",
-    text: "Start from a song, album or artist, and the queue fills with similar music from your server. Not on Plex.",
+    title: "Radio from any song, and radio stations",
+    text: "Start from a song, album or artist, and the queue fills with similar music from your server; not on Plex. Sonor also plays the internet radio stations saved on a Subsonic or Navidrome server.",
     where: "Everywhere",
   },
   {
