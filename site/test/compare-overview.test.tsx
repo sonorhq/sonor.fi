@@ -26,11 +26,19 @@ const features = (sonor: "yes" | "no", alpha: "yes" | "no"): FeatureData => ({
   groups: [{ label: "Group", rows: [{ id: "r1", label: "R1", values: { sonor: { has: sonor }, alpha: { has: alpha } } }] }],
 });
 
-/** The same two players with Sonor the faster one, so it can lead on speed. */
-const fastBench: Benchmark = {
+/** Two players on the speed row and on idle memory: Sonor's values first, then Alpha's. */
+const withRows = (speed: [number, number], memory: [number, number]): Benchmark => ({
   ...bench,
-  groups: [{ label: "Group", rows: [{ id: "gpu.a", label: "A", unit: "s", lower_is_better: true, values: { sonor: 1, alpha: 2 } }] }],
-};
+  groups: [
+    {
+      label: "Group",
+      rows: [
+        { id: "gpu.a", label: "A", unit: "s", lower_is_better: true, values: { sonor: speed[0], alpha: speed[1] } },
+        { id: "gpu.idle.pss_total", label: "Idle memory", unit: "MB", lower_is_better: true, values: { sonor: memory[0], alpha: memory[1] } },
+      ],
+    },
+  ],
+});
 
 function render(featureData: FeatureData, source: Benchmark = bench) {
   const view = comparisonView(source, featureData, "all", "all");
@@ -52,27 +60,37 @@ describe("the overview's headline", () => {
     expect(html).not.toContain("Faster than the players that do more");
   });
 
-  it("shows the motto when Sonor has the most features and the best average place", () => {
-    const html = render(features("yes", "no"), fastBench);
+  it("shows the motto when Sonor has the most features, the best average place and the least idle memory", () => {
+    const html = render(features("yes", "no"), withRows([1, 2], [1, 2]));
     expect(html).toContain(MOTTO);
-    expect(html).toContain("Sonor has the most features of the 2 players, 1 of 1, and the best average place for speed.");
+    expect(html).toContain("More features than any other player here, 1 of 1, the best average place for speed, 1.00, and the least memory when idle.");
   });
 
   it("keeps the current headline when Sonor is tied on features", () => {
-    const html = render(features("yes", "yes"), fastBench);
+    const html = render(features("yes", "yes"), withRows([1, 2], [1, 2]));
     expect(html).not.toContain(MOTTO);
     expect(html).toContain('<h1 class="cmp-title">Faster than the players that do more. Does more than the players that keep up.</h1>');
   });
 
   it("keeps the current headline when Sonor is behind on features", () => {
-    const html = render(features("no", "yes"), fastBench);
+    const html = render(features("no", "yes"), withRows([1, 2], [1, 2]));
+    expect(html).not.toContain(MOTTO);
+  });
+
+  it("keeps the current headline when Sonor's average place is tied for the best", () => {
+    const html = render(features("yes", "no"), withRows([1, 1], [1, 1]));
     expect(html).not.toContain(MOTTO);
   });
 
   it("keeps the current headline when Sonor is not the best on speed", () => {
-    const html = render(features("yes", "no"));
+    const html = render(features("yes", "no"), withRows([2, 1], [1, 2]));
     expect(html).not.toContain(MOTTO);
     expect(html).toContain('<h1 class="cmp-title">Faster than the players that do more. Does more than the players that keep up.</h1>');
+  });
+
+  it("keeps the current headline when another player is lighter on idle memory", () => {
+    const html = render(features("yes", "no"), withRows([1, 2], [2, 1]));
+    expect(html).not.toContain(MOTTO);
   });
 
   it("pluralises the other players in the headline and the lede", () => {
