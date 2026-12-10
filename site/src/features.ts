@@ -169,8 +169,20 @@ export const CORE_FEATURES: Feature[] = [
   },
   {
     id: "playlists",
-    title: "Playlists and queue",
-    text: "Make and reorder playlists, queue what's next, and pick up where you left off.",
+    title: "Playlists",
+    text: "Make, copy, sort and reorder playlists, and clear out repeated songs. Add a whole album, artist or playlist at once, or a song to the last playlist you used. Sonor asks before adding a song a playlist already has.",
+    where: "Everywhere",
+  },
+  {
+    id: "queue",
+    title: "Queue",
+    text: "Queue songs, albums and artists next or last, keep the whole queue as a playlist, and pick up where you left off.",
+    where: "Everywhere",
+  },
+  {
+    id: "share",
+    title: "Share links",
+    text: "Copy a link to a song, album or playlist, or send it from the phone's share menu. On Subsonic and Navidrome servers that allow sharing, and on Octo and octo-fiesta.",
     where: "Everywhere",
   },
   {
