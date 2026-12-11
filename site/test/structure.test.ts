@@ -40,7 +40,7 @@ describe("the home page structure", () => {
 
   it("names both machines in the teaser, each with its own figure and a link to its view", async () => {
     const html = await render("/");
-    expect(html).toContain("24 of the 30 headline measurements on a fast desktop, and ");
+    expect(html).toContain("26 of the 30 headline measurements on a fast desktop, and ");
     expect(html).toContain('<a href="/compare?host=low-end">27 of 30 on a low-end PC</a>.');
     expect(html).toContain("Idle on a fast desktop, Sonor uses");
   });

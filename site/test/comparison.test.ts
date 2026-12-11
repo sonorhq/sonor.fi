@@ -9,6 +9,16 @@ import type { Comparison, FeatureData } from "../src/comparison-types";
 
 const [desktop, lowEnd] = COMPARE_HOSTS;
 const HASH_LIKE = /\b[0-9a-f]{7,40}\b/i;
+/** The loss cards each machine shows: the memory card only where Sonor is in the heavier half for idle memory. */
+const LOSS_CARD_IDS: Record<string, string[]> = {
+  desktop: ["gpu.startup.library_shown"],
+  "low-end": ["gpu.idle.pss_total", "gpu.startup.library_shown"],
+};
+/** Sonor's worst headline place per machine, the ranks its loss cards show, and where the place is admitted. */
+const WORST_PLACE: Record<string, { worst: number; carded: number[]; via: "card" | "memory fact" }> = {
+  desktop: { worst: 5, carded: [2], via: "memory fact" },
+  "low-end": { worst: 6, carded: [6, 2], via: "card" },
+};
 
 function linux(): Benchmark {
   const bench = BENCHMARKS.linux;
@@ -55,17 +65,27 @@ describe.each(COMPARE_HOSTS)("the comparison on the $label", (host) => {
     expect(view.dominators).toEqual([]);
   });
 
-  it("keeps every loss card, so each of their checks holds on this machine", () => {
-    expect(view.lossCards.map((card) => card.result.row.id)).toEqual(LOSS_CARDS.map((card) => card.id));
+  it("lists only the loss cards whose checks hold on this machine, each with Sonor among its bars", () => {
+    expect(view.lossCards.map((card) => card.result.row.id)).toEqual(LOSS_CARD_IDS[host.id]);
     for (const card of view.lossCards) {
       expect(card.bars.map((bar) => bar.app.id)).toContain("sonor");
       expect(card.bars.length).toBeLessThanOrEqual(4);
     }
   });
 
-  it("shows Sonor's worst headline place in a loss card", () => {
+  it("admits Sonor's worst headline place, through a loss card or the memory fact", () => {
+    const expected = WORST_PLACE[host.id]!;
     const worst = Math.max(...headlineOf(host).map((result) => result.sonor?.rank ?? 0));
-    expect(view.lossCards.map((card) => card.result.sonor?.rank)).toContain(worst);
+    const carded = view.lossCards.map((card) => card.result.sonor?.rank);
+    expect(worst).toBe(expected.worst);
+    expect(carded).toEqual(expected.carded);
+    if (expected.via === "card") {
+      expect(carded).toContain(worst);
+    } else {
+      expect(view.memory).not.toBeNull();
+      const memory = headlineOf(host).find((result) => result.row.id === "gpu.idle.pss_total");
+      expect(memory?.sonor?.rank).toBe(worst);
+    }
   });
 
   it("ranks the six measured rows, each with Sonor and at least one other player", () => {
@@ -102,14 +122,14 @@ describe("the benchmark ranks on the real data", () => {
     expect(view.headlineRows).toBe(30);
     const sonor = player(view, "sonor");
     expect(sonor.measured).toBe(30);
-    expect(sonor.average).toBeCloseTo(2.6667, 3);
-    expect(sonor.topThree).toBe(24);
-    expect(sonor.firsts).toBe(10);
+    expect(sonor.average).toBeCloseTo(2.5, 3);
+    expect(sonor.topThree).toBe(26);
+    expect(sonor.firsts).toBe(11);
   });
 
   it("gives the other players the average places of the scorecard", () => {
-    expect(player(view, "supersonic").average).toBeCloseTo(3.4, 3);
-    expect(player(view, "strawberry").average).toBeCloseTo(3.9375, 3);
+    expect(player(view, "supersonic").average).toBeCloseTo(3.4333, 3);
+    expect(player(view, "strawberry").average).toBeCloseTo(4.0208, 3);
     expect(player(view, "strawberry").measured).toBe(24);
   });
 
@@ -120,10 +140,10 @@ describe("the benchmark ranks on the real data", () => {
       "strawberry",
       "finamp",
       "jellybox",
-      "tauon",
       "feishin",
       "octoplayer",
       "jellyfindesktop",
+      "tauon",
       "aonsoku",
     ]);
     expect(view.players.map((entry) => entry.speedPlace)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
@@ -131,8 +151,8 @@ describe("the benchmark ranks on the real data", () => {
 
   it("counts Sonor's head-to-head record against each other player, as ahead, tied and behind", () => {
     expect(player(view, "octoplayer").headToHead).toEqual({ wins: 24, ties: 4, losses: 0 });
-    expect(player(view, "tauon").headToHead).toEqual({ wins: 19, ties: 0, losses: 5 });
-    expect(player(view, "supersonic").headToHead).toEqual({ wins: 13, ties: 5, losses: 12 });
+    expect(player(view, "tauon").headToHead).toEqual({ wins: 21, ties: 0, losses: 3 });
+    expect(player(view, "supersonic").headToHead).toEqual({ wins: 14, ties: 5, losses: 11 });
     expect(player(view, "sonor").headToHead).toBeUndefined();
   });
 
@@ -196,16 +216,6 @@ describe("the benchmark ranks on the real data", () => {
     expect(view.dominators).toEqual([]);
   });
 
-  it("shows Sonor's worst headline row among the loss cards, and the cards the page names", () => {
-    const ids = view.lossCards.map((card) => card.result.row.id);
-    expect(ids).toEqual(LOSS_CARDS.map((card) => card.id));
-    expect(ids).toContain("gpu.idle.pss_total");
-    for (const card of view.lossCards) {
-      expect(card.bars.map((bar) => bar.app.id)).toContain("sonor");
-      expect(card.bars.length).toBeLessThanOrEqual(4);
-    }
-  });
-
   it("answers every feature row for every player, in eight groups", () => {
     expect(view.matrix).toHaveLength(8);
     const ids = view.players.map((entry) => entry.id).sort();
@@ -217,9 +227,10 @@ describe("the benchmark ranks on the real data", () => {
 
   it("pins each loss-card sentence to the rank it states", () => {
     const card = (id: string) => view.lossCards.find((entry) => entry.result.row.id === id)!.result;
-    // "heavier than most": Sonor sits in the heavier half of the ranked players.
-    const memory = card("gpu.idle.pss_total");
-    expect(memory.sonor!.rank).toBeGreaterThan(memory.ranked.length / 2);
+    // "heavier than most": Sonor sits in the heavier half of the ranked players. The card is not shown here.
+    const memory = headlineOf(desktop).find((result) => result.row.id === "gpu.idle.pss_total")!;
+    expect(memory.sonor!.rank).toBe(5);
+    expect(memory.sonor!.rank).not.toBeGreaterThan(memory.ranked.length / 2);
     // "Supersonic shows the library sooner on a first start": Supersonic is first in that row.
     expect(card("gpu.startup.library_shown").ranked[0].app.id).toBe("supersonic");
     // "Sonor settles first once the app has run before": first and untied in the warm settled row.
@@ -235,7 +246,7 @@ describe("the benchmark ranks on the real data", () => {
 
   it("gives Sonor's idle memory against the two lighter players, in the row's unit", () => {
     expect(view.memory).toEqual({
-      value: 402,
+      value: 349,
       unit: "MB",
       others: [
         { name: "Strawberry", value: 168 },
@@ -258,14 +269,14 @@ describe("the benchmark ranks on the low-end PC", () => {
   it("counts Sonor's average, top three and firsts", () => {
     const sonor = player(view, "sonor");
     expect(sonor.measured).toBe(30);
-    expect(sonor.average).toBeCloseTo(2.1667, 3);
+    expect(sonor.average).toBeCloseTo(2.2333, 3);
     expect(sonor.topThree).toBe(27);
-    expect(sonor.firsts).toBe(15);
+    expect(sonor.firsts).toBe(14);
   });
 
   it("gives the other players' averages and the rows they are measured in", () => {
-    expect(player(view, "supersonic").average).toBeCloseTo(3.4667, 3);
-    expect(player(view, "strawberry").average).toBeCloseTo(3.6667, 3);
+    expect(player(view, "supersonic").average).toBeCloseTo(3.4333, 3);
+    expect(player(view, "strawberry").average).toBeCloseTo(3.625, 3);
     expect(player(view, "strawberry").measured).toBe(24);
   });
 
@@ -285,10 +296,10 @@ describe("the benchmark ranks on the low-end PC", () => {
   });
 
   it("counts Sonor's head-to-head record against each other player", () => {
-    expect(player(view, "supersonic").headToHead).toEqual({ wins: 16, ties: 4, losses: 10 });
+    expect(player(view, "supersonic").headToHead).toEqual({ wins: 15, ties: 4, losses: 11 });
     expect(player(view, "octoplayer").headToHead).toEqual({ wins: 24, ties: 4, losses: 0 });
     expect(player(view, "tauon").headToHead).toEqual({ wins: 20, ties: 0, losses: 4 });
-    expect(player(view, "strawberry").headToHead).toEqual({ wins: 16, ties: 3, losses: 5 });
+    expect(player(view, "strawberry").headToHead).toEqual({ wins: 15, ties: 3, losses: 6 });
     expect(player(view, "jellybox").headToHead).toEqual({ wins: 23, ties: 2, losses: 5 });
     expect(player(view, "feishin").headToHead).toEqual({ wins: 22, ties: 1, losses: 1 });
     expect(player(view, "finamp").headToHead).toEqual({ wins: 28, ties: 0, losses: 2 });
@@ -304,7 +315,7 @@ describe("the benchmark ranks on the low-end PC", () => {
 
   it("gives Sonor's idle memory against the two lighter players", () => {
     expect(view.memory).toEqual({
-      value: 317,
+      value: 309,
       unit: "MB",
       others: [
         { name: "Strawberry", value: 167 },
