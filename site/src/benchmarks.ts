@@ -67,7 +67,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 0.096,
+              sonor: 0.097,
               jellybox: 0.238,
               supersonic: 0.143,
               finamp: 0.191,
@@ -85,7 +85,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 0.369,
+              sonor: 0.353,
               jellybox: 0.546,
               supersonic: 0.171,
               finamp: 0.466,
@@ -103,7 +103,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 0.369,
+              sonor: 0.353,
               jellybox: 0.594,
               supersonic: 0.177,
               finamp: 0.466,
@@ -121,7 +121,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 0.323,
+              sonor: 0.339,
               jellybox: 0.612,
               supersonic: 0.178,
               finamp: 1.188,
@@ -139,7 +139,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 0.338,
+              sonor: 0.354,
               jellybox: 0.882,
               supersonic: 1.266,
               finamp: 1.188,
@@ -162,7 +162,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 585.113,
+              sonor: 534.57,
               jellybox: 345.363,
               supersonic: 253.32,
               finamp: 415.27,
@@ -180,7 +180,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 401.851,
+              sonor: 349.115,
               jellybox: 310.561,
               supersonic: 211.401,
               finamp: 374.582,
@@ -198,7 +198,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 212.398,
+              sonor: 160.637,
               jellybox: 191.621,
               supersonic: 117.969,
               finamp: 250.52,
@@ -216,7 +216,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 188.636,
+              sonor: 189.326,
               jellybox: 118.218,
               supersonic: 92.546,
               finamp: 123.644,
@@ -252,7 +252,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 6.163,
+              sonor: 9.881,
               jellybox: 0.399,
               supersonic: 493.013,
               finamp: 9.636,
@@ -324,7 +324,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 401.851,
+              sonor: 349.115,
               jellybox: 310.561,
               supersonic: 211.401,
               finamp: 374.582,
@@ -347,7 +347,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 622.25,
+              sonor: 563.965,
               jellybox: 417.613,
               supersonic: 285.887,
               finamp: 488.059,
@@ -365,7 +365,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 439.316,
+              sonor: 378.171,
               jellybox: 383.138,
               supersonic: 243.844,
               finamp: 445.143,
@@ -383,7 +383,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 245.594,
+              sonor: 182.68,
               jellybox: 255.484,
               supersonic: 143.91,
               finamp: 311.934,
@@ -401,7 +401,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 195.032,
+              sonor: 195.945,
               jellybox: 127.327,
               supersonic: 99.015,
               finamp: 133.689,
@@ -437,7 +437,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 439.316,
+              sonor: 378.171,
               jellybox: 383.138,
               supersonic: 243.844,
               finamp: 445.143,
@@ -460,7 +460,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 1.209,
+              sonor: 1.242,
               jellybox: 5.001,
               supersonic: 0.615,
               finamp: 9.731,
@@ -478,7 +478,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 0.099,
+              sonor: 0.066,
               jellybox: 0.083,
               supersonic: 0.066,
               finamp: 0.066,
@@ -496,7 +496,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 0.05,
+              sonor: 0.033,
               jellybox: 0.066,
               supersonic: 0.199,
               finamp: 0.465,
@@ -514,7 +514,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 419.23,
+              sonor: 411.59,
               jellybox: 337.02,
               supersonic: 658.375,
               finamp: 1391.787,
@@ -532,7 +532,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 68.573,
+              sonor: 68.615,
               jellybox: 68.586,
               supersonic: 68.57,
               finamp: 68.231,
@@ -550,7 +550,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 12.103,
+              sonor: 12.078,
               jellybox: 17.014,
               supersonic: 67.639,
               finamp: 239.528,
@@ -586,7 +586,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 1.209,
+              sonor: 1.242,
               jellybox: 5.001,
               supersonic: 0.615,
               finamp: 9.731,
@@ -609,7 +609,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 0.514,
+              sonor: 0.331,
               jellybox: 5.333,
               supersonic: 0.515,
               finamp: 9.631,
@@ -627,7 +627,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 0.116,
+              sonor: 0.066,
               jellybox: 0.1,
               supersonic: 0.083,
               finamp: 0.066,
@@ -645,7 +645,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 254.233,
+              sonor: 249.771,
               jellybox: 345.341,
               supersonic: 670.641,
               finamp: 1375.706,
@@ -663,7 +663,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 68.589,
+              sonor: 68.654,
               jellybox: 68.587,
               supersonic: 68.652,
               finamp: 67.748,
@@ -699,7 +699,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 0.514,
+              sonor: 0.331,
               jellybox: 5.333,
               supersonic: 0.515,
               finamp: 9.631,
@@ -722,7 +722,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 0.275,
+              sonor: 0.274,
               jellybox: 0.6,
               supersonic: 0.203,
               finamp: 0.838,
@@ -742,7 +742,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 0.066,
+              sonor: 0.065,
               jellybox: 0.084,
               supersonic: 0.05,
               finamp: 0.078,
@@ -762,7 +762,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 0.07,
+              sonor: 0.072,
               jellybox: 0.962,
               supersonic: 0.106,
               finamp: 0.05,
@@ -780,7 +780,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 36.42,
+              sonor: 43.277,
               jellybox: 45.674,
               supersonic: 21.64,
               finamp: 39.865,
@@ -798,7 +798,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 43.743,
+              sonor: 51.688,
               jellybox: 60.786,
               supersonic: 26.93,
               finamp: 45.827,
@@ -816,7 +816,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 12.019,
+              sonor: 14.281,
               jellybox: 26.491,
               supersonic: 9.305,
               finamp: 24.318,
@@ -870,7 +870,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 36.42,
+              sonor: 43.277,
               jellybox: 45.674,
               supersonic: 21.64,
               finamp: 39.865,
@@ -888,7 +888,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 674.02,
+              sonor: 592.5,
               jellybox: 441.301,
               supersonic: 396.059,
               finamp: 473.289,
@@ -906,7 +906,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "fps",
             lower_is_better: false,
             values: {
-              sonor: 53.3,
+              sonor: 53.35,
               jellybox: 55.4,
               supersonic: 40.2,
               finamp: 57.45,
@@ -1052,7 +1052,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 0.311,
+              sonor: 0.31,
               jellybox: 0.79,
               supersonic: 0.227,
               finamp: 0.539,
@@ -1070,7 +1070,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 0.311,
+              sonor: 0.327,
               jellybox: 0.79,
               supersonic: 0.227,
               finamp: 0.539,
@@ -1088,7 +1088,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 0.278,
+              sonor: 0.293,
               jellybox: 0.941,
               supersonic: 0.195,
               finamp: 1.298,
@@ -1106,7 +1106,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 0.278,
+              sonor: 0.293,
               jellybox: 0.975,
               supersonic: 1.285,
               finamp: 1.298,
@@ -1129,7 +1129,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 486.305,
+              sonor: 450.242,
               jellybox: 683.27,
               supersonic: 281.512,
               finamp: 642.906,
@@ -1147,7 +1147,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 347.361,
+              sonor: 312.924,
               jellybox: 675.766,
               supersonic: 269.741,
               finamp: 631.257,
@@ -1165,7 +1165,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 157.582,
+              sonor: 115.934,
               jellybox: 520.699,
               supersonic: 140.93,
               finamp: 472.762,
@@ -1183,7 +1183,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 185.662,
+              sonor: 194.415,
               jellybox: 149.665,
               supersonic: 121.372,
               finamp: 154.589,
@@ -1219,7 +1219,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 7.642,
+              sonor: 1.064,
               jellybox: 0.399,
               supersonic: 496.647,
               finamp: 16.165,
@@ -1291,7 +1291,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 347.361,
+              sonor: 312.924,
               jellybox: 675.766,
               supersonic: 269.741,
               finamp: 631.257,
@@ -1314,7 +1314,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 522.438,
+              sonor: 476.656,
               jellybox: 837.016,
               supersonic: 315.504,
               finamp: 716.57,
@@ -1332,7 +1332,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 378.931,
+              sonor: 338.515,
               jellybox: 829.401,
               supersonic: 304.776,
               finamp: 702.733,
@@ -1350,7 +1350,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 184.77,
+              sonor: 135.41,
               jellybox: 665.16,
               supersonic: 174.797,
               finamp: 533.832,
@@ -1368,7 +1368,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 191.737,
+              sonor: 200.542,
               jellybox: 158.781,
               supersonic: 128.382,
               finamp: 165.674,
@@ -1404,7 +1404,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 378.931,
+              sonor: 338.515,
               jellybox: 829.401,
               supersonic: 304.776,
               finamp: 702.733,
@@ -1427,7 +1427,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 1.295,
+              sonor: 0.947,
               jellybox: 53.656,
               supersonic: 1.381,
               finamp: 278.663,
@@ -1445,7 +1445,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 0.149,
+              sonor: 0.066,
               jellybox: 0.116,
               supersonic: 0.083,
               finamp: 0.15,
@@ -1463,7 +1463,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 0.266,
+              sonor: 0.249,
               jellybox: 0.166,
               supersonic: 0.1,
               finamp: 3.621,
@@ -1481,7 +1481,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 322.076,
+              sonor: 345.949,
               jellybox: 1239.923,
               supersonic: 676.676,
               finamp: 9073.333,
@@ -1499,7 +1499,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 68.566,
+              sonor: 68.618,
               jellybox: 68.574,
               supersonic: 68.596,
               finamp: 73.011,
@@ -1517,7 +1517,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 6.155,
+              sonor: 6.025,
               jellybox: 8.547,
               supersonic: 33.75,
               finamp: 118.476,
@@ -1553,7 +1553,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 1.295,
+              sonor: 0.947,
               jellybox: 53.656,
               supersonic: 1.381,
               finamp: 278.663,
@@ -1576,7 +1576,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 0.597,
+              sonor: 0.349,
               jellybox: 54.526,
               supersonic: 0.549,
               finamp: 274.706,
@@ -1594,7 +1594,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 0.166,
+              sonor: 0.066,
               jellybox: 0.1,
               supersonic: 0.083,
               finamp: 0.15,
@@ -1612,7 +1612,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 252.165,
+              sonor: 243.908,
               jellybox: 1252.939,
               supersonic: 638.292,
               finamp: 8735.763,
@@ -1630,7 +1630,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 68.634,
+              sonor: 68.685,
               jellybox: 68.529,
               supersonic: 68.613,
               finamp: 72.231,
@@ -1666,7 +1666,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 0.597,
+              sonor: 0.349,
               jellybox: 54.526,
               supersonic: 0.549,
               finamp: 274.706,
@@ -1747,7 +1747,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 45.665,
+              sonor: 46.215,
               jellybox: 315.08,
               supersonic: 52.869,
               finamp: 296.424,
@@ -1765,7 +1765,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 54.793,
+              sonor: 54.784,
               jellybox: 338.914,
               supersonic: 64.862,
               finamp: 310.646,
@@ -1783,7 +1783,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 15.069,
+              sonor: 15.251,
               jellybox: 182.747,
               supersonic: 22.733,
               finamp: 180.819,
@@ -1801,7 +1801,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 6.937,
+              sonor: 6.943,
               jellybox: 1.22,
               supersonic: 1.578,
               finamp: 2.564,
@@ -1837,7 +1837,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 45.665,
+              sonor: 46.215,
               jellybox: 315.08,
               supersonic: 52.869,
               finamp: 296.424,
@@ -1855,7 +1855,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 638.508,
+              sonor: 581.094,
               jellybox: 956.266,
               supersonic: 498.48,
               finamp: 753.746,
@@ -2023,7 +2023,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 0.278,
+              sonor: 0.274,
               jellybox: 1.062,
               supersonic: 0.601,
               finamp: 0.582,
@@ -2041,7 +2041,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 1.115,
+              sonor: 1.109,
               jellybox: 1.586,
               supersonic: 0.766,
               finamp: 1.701,
@@ -2059,7 +2059,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 1.115,
+              sonor: 1.109,
               jellybox: 1.62,
               supersonic: 0.766,
               finamp: 1.701,
@@ -2077,7 +2077,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 1,
+              sonor: 1.055,
               jellybox: 1.709,
               supersonic: 0.511,
               finamp: 3.687,
@@ -2095,7 +2095,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 1,
+              sonor: 1.055,
               jellybox: 1.709,
               supersonic: 5.506,
               finamp: 3.687,
@@ -2118,7 +2118,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 478.602,
+              sonor: 476.965,
               jellybox: 264.711,
               supersonic: 216.031,
               finamp: 336.305,
@@ -2136,7 +2136,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 316.896,
+              sonor: 308.992,
               jellybox: 236.175,
               supersonic: 188.034,
               finamp: 307.804,
@@ -2154,7 +2154,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 146.895,
+              sonor: 135.062,
               jellybox: 127.25,
               supersonic: 100.613,
               finamp: 190.129,
@@ -2172,7 +2172,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 169.897,
+              sonor: 173.641,
               jellybox: 108.71,
               supersonic: 86.868,
               finamp: 117.437,
@@ -2190,7 +2190,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 0.065,
+              sonor: 0.129,
               jellybox: 0,
               supersonic: 1.055,
               finamp: 0.197,
@@ -2208,7 +2208,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 9.551,
+              sonor: 9.687,
               jellybox: 0.394,
               supersonic: 456.869,
               finamp: 9.695,
@@ -2244,7 +2244,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 0.065,
+              sonor: 0.129,
               jellybox: 0,
               supersonic: 1.055,
               finamp: 0.197,
@@ -2280,7 +2280,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 316.896,
+              sonor: 308.992,
               jellybox: 236.175,
               supersonic: 188.034,
               finamp: 307.804,
@@ -2303,7 +2303,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 514.887,
+              sonor: 510.5,
               jellybox: 326.477,
               supersonic: 253.992,
               finamp: 406.977,
@@ -2321,7 +2321,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 353.244,
+              sonor: 341.743,
               jellybox: 297.867,
               supersonic: 225.645,
               finamp: 378.267,
@@ -2339,7 +2339,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 176.418,
+              sonor: 160.844,
               jellybox: 183.824,
               supersonic: 131.734,
               finamp: 251.879,
@@ -2357,7 +2357,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 176.486,
+              sonor: 180.004,
               jellybox: 117.266,
               supersonic: 92.701,
               finamp: 126.067,
@@ -2393,7 +2393,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 353.244,
+              sonor: 341.743,
               jellybox: 297.867,
               supersonic: 225.645,
               finamp: 378.267,
@@ -2416,7 +2416,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 4.462,
+              sonor: 5.418,
               jellybox: 16.102,
               supersonic: 2.533,
               finamp: 47.937,
@@ -2434,7 +2434,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 0.371,
+              sonor: 0.37,
               jellybox: 0.377,
               supersonic: 0.362,
               finamp: 0.359,
@@ -2470,7 +2470,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 407.324,
+              sonor: 407.943,
               jellybox: 334.92,
               supersonic: 642.529,
               finamp: 1337.557,
@@ -2488,7 +2488,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 68.453,
+              sonor: 68.425,
               jellybox: 69.823,
               supersonic: 68.506,
               finamp: 68.124,
@@ -2506,7 +2506,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 12.233,
+              sonor: 12.202,
               jellybox: 16.796,
               supersonic: 70.27,
               finamp: 229.788,
@@ -2542,7 +2542,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 4.462,
+              sonor: 5.418,
               jellybox: 16.102,
               supersonic: 2.533,
               finamp: 47.937,
@@ -2565,7 +2565,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 1.724,
+              sonor: 1.649,
               jellybox: 16.639,
               supersonic: 2.154,
               finamp: 48.054,
@@ -2583,7 +2583,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 0.355,
+              sonor: 0.387,
               jellybox: 0.393,
               supersonic: 0.362,
               finamp: 0.359,
@@ -2601,7 +2601,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 260.373,
+              sonor: 259.918,
               jellybox: 339.762,
               supersonic: 615.493,
               finamp: 1340.564,
@@ -2619,7 +2619,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 68.358,
+              sonor: 68.41,
               jellybox: 71.16,
               supersonic: 68.527,
               finamp: 67.782,
@@ -2655,7 +2655,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 1.724,
+              sonor: 1.649,
               jellybox: 16.639,
               supersonic: 2.154,
               finamp: 48.054,
@@ -2678,7 +2678,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 0.667,
+              sonor: 0.658,
               jellybox: 1.013,
               supersonic: 0.561,
               finamp: 2.29,
@@ -2698,7 +2698,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 0.086,
+              sonor: 0.05,
               jellybox: 0.085,
               supersonic: 0.05,
               finamp: 0.088,
@@ -2736,7 +2736,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 129.201,
+              sonor: 140.066,
               jellybox: 155.911,
               supersonic: 81.288,
               finamp: 137.025,
@@ -2754,7 +2754,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 155.325,
+              sonor: 167.446,
               jellybox: 184.3,
               supersonic: 100.445,
               finamp: 158.213,
@@ -2772,7 +2772,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 42.636,
+              sonor: 46.222,
               jellybox: 90.428,
               supersonic: 34.954,
               finamp: 83.585,
@@ -2790,7 +2790,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 2.579,
+              sonor: 2.512,
               jellybox: 2.21,
               supersonic: 2.165,
               finamp: 2.904,
@@ -2826,7 +2826,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 129.201,
+              sonor: 140.066,
               jellybox: 155.911,
               supersonic: 81.288,
               finamp: 137.025,
@@ -2844,7 +2844,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 552.461,
+              sonor: 570.984,
               jellybox: 349.582,
               supersonic: 369.316,
               finamp: 400.566,
@@ -2862,7 +2862,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "fps",
             lower_is_better: false,
             values: {
-              sonor: 53.35,
+              sonor: 53.15,
               jellybox: 47,
               supersonic: 45.45,
               finamp: 47.6,
@@ -2887,7 +2887,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 0.067,
+              sonor: 0.077,
               jellybox: 3.929,
               supersonic: 0.076,
               finamp: 0.531,
@@ -2990,7 +2990,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 0.291,
+              sonor: 0.29,
               jellybox: 0.695,
               supersonic: 0.49,
               finamp: 0.559,
@@ -3008,7 +3008,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 0.927,
+              sonor: 0.933,
               jellybox: 2.125,
               supersonic: 0.713,
               finamp: 1.828,
@@ -3026,7 +3026,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 0.927,
+              sonor: 0.939,
               jellybox: 2.249,
               supersonic: 0.713,
               finamp: 1.87,
@@ -3044,7 +3044,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 0.907,
+              sonor: 0.895,
               jellybox: 2.762,
               supersonic: 0.66,
               finamp: 4.146,
@@ -3062,7 +3062,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 0.907,
+              sonor: 0.915,
               jellybox: 2.762,
               supersonic: 5.951,
               finamp: 4.146,
@@ -3085,7 +3085,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 435.242,
+              sonor: 442.184,
               jellybox: 421.035,
               supersonic: 265.344,
               finamp: 400.512,
@@ -3103,7 +3103,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 299.602,
+              sonor: 305.105,
               jellybox: 413.719,
               supersonic: 254.798,
               finamp: 387.274,
@@ -3121,7 +3121,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 118.223,
+              sonor: 116.266,
               jellybox: 266.707,
               supersonic: 136.281,
               finamp: 231.961,
@@ -3139,7 +3139,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 178.126,
+              sonor: 186.592,
               jellybox: 141.788,
               supersonic: 115.993,
               finamp: 149.606,
@@ -3157,7 +3157,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 0.131,
+              sonor: 0.195,
               jellybox: 0,
               supersonic: 1.057,
               finamp: 2.503,
@@ -3175,7 +3175,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 8.634,
+              sonor: 7.924,
               jellybox: 0.396,
               supersonic: 455.443,
               finamp: 15.88,
@@ -3211,7 +3211,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 0.131,
+              sonor: 0.195,
               jellybox: 0,
               supersonic: 1.057,
               finamp: 2.503,
@@ -3247,7 +3247,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 299.602,
+              sonor: 305.105,
               jellybox: 413.719,
               supersonic: 254.798,
               finamp: 387.274,
@@ -3270,7 +3270,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 466.16,
+              sonor: 469.59,
               jellybox: 559.301,
               supersonic: 312.828,
               finamp: 480.363,
@@ -3288,7 +3288,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 329.421,
+              sonor: 332.311,
               jellybox: 551.818,
               supersonic: 301.312,
               finamp: 466.823,
@@ -3306,7 +3306,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 142.668,
+              sonor: 136.527,
               jellybox: 395.969,
               supersonic: 172.852,
               finamp: 301.598,
@@ -3324,7 +3324,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 184.388,
+              sonor: 192.814,
               jellybox: 150.354,
               supersonic: 123.66,
               finamp: 159.374,
@@ -3360,7 +3360,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 329.421,
+              sonor: 332.311,
               jellybox: 551.818,
               supersonic: 301.312,
               finamp: 466.823,
@@ -3383,7 +3383,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 3.982,
+              sonor: 4.024,
               jellybox: 235.121,
               supersonic: 7.687,
               finamp: 335.825,
@@ -3401,7 +3401,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 0.359,
+              sonor: 0.374,
               jellybox: 0.33,
               supersonic: 0.363,
               finamp: 0.264,
@@ -3419,7 +3419,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 1.126,
+              sonor: 1.249,
               jellybox: 0.611,
               supersonic: 0.462,
               finamp: 2.569,
@@ -3437,7 +3437,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 316.468,
+              sonor: 323.729,
               jellybox: 1242.537,
               supersonic: 647.994,
               finamp: 2637.928,
@@ -3455,7 +3455,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 68.349,
+              sonor: 68.442,
               jellybox: 70.598,
               supersonic: 68.45,
               finamp: 71.367,
@@ -3473,7 +3473,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 6.169,
+              sonor: 6.261,
               jellybox: 8.376,
               supersonic: 34.887,
               finamp: 32.097,
@@ -3509,7 +3509,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 3.982,
+              sonor: 4.024,
               jellybox: 235.121,
               supersonic: 7.687,
               finamp: 335.825,
@@ -3532,7 +3532,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 1.681,
+              sonor: 1.686,
               jellybox: 235.001,
               supersonic: 2.177,
               finamp: 336.783,
@@ -3550,7 +3550,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 0.375,
+              sonor: 0.373,
               jellybox: 0.33,
               supersonic: 0.379,
               finamp: 0.263,
@@ -3568,7 +3568,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 256.006,
+              sonor: 255.41,
               jellybox: 1245.73,
               supersonic: 623.011,
               finamp: 2659.019,
@@ -3586,7 +3586,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "/s",
             lower_is_better: true,
             values: {
-              sonor: 68.344,
+              sonor: 68.364,
               jellybox: 72.606,
               supersonic: 68.489,
               finamp: 71.222,
@@ -3622,7 +3622,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 1.681,
+              sonor: 1.686,
               jellybox: 235.001,
               supersonic: 2.177,
               finamp: 336.783,
@@ -3645,7 +3645,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 0.604,
+              sonor: 0.592,
               jellybox: 1.97,
               supersonic: 0.533,
               finamp: 2.517,
@@ -3703,7 +3703,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 134.903,
+              sonor: 132.536,
               jellybox: 340.576,
               supersonic: 154.312,
               finamp: 336.081,
@@ -3721,7 +3721,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 161.891,
+              sonor: 156.485,
               jellybox: 357.812,
               supersonic: 186.61,
               finamp: 342.979,
@@ -3739,7 +3739,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 44.518,
+              sonor: 43.737,
               jellybox: 197.534,
               supersonic: 66.354,
               finamp: 205.009,
@@ -3757,7 +3757,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 20.777,
+              sonor: 20.518,
               jellybox: 1.068,
               supersonic: 5.216,
               finamp: 2.735,
@@ -3793,7 +3793,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "% core",
             lower_is_better: true,
             values: {
-              sonor: 134.903,
+              sonor: 132.536,
               jellybox: 340.576,
               supersonic: 154.312,
               finamp: 336.081,
@@ -3811,7 +3811,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "MB",
             lower_is_better: true,
             values: {
-              sonor: 496.309,
+              sonor: 495.113,
               jellybox: 709.852,
               supersonic: 489.176,
               finamp: 513.703,
@@ -3829,7 +3829,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "fps",
             lower_is_better: false,
             values: {
-              sonor: 46,
+              sonor: 45.95,
               jellybox: 5.15,
               supersonic: 31.3,
               finamp: 31.9,
@@ -3854,7 +3854,7 @@ export const BENCHMARKS: Partial<Record<BenchBlock, Benchmark>> = {
             unit: "s",
             lower_is_better: true,
             values: {
-              sonor: 0.065,
+              sonor: 0.068,
               jellybox: 4.762,
               supersonic: 0.078,
               finamp: 0.605,
