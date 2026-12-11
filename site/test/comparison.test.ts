@@ -14,6 +14,11 @@ const LOSS_CARD_IDS: Record<string, string[]> = {
   desktop: ["gpu.startup.library_shown"],
   "low-end": ["gpu.idle.pss_total", "gpu.startup.library_shown"],
 };
+/** Sonor's worst headline place per machine, the ranks its loss cards show, and where the place is admitted. */
+const WORST_PLACE: Record<string, { worst: number; carded: number[]; via: "card" | "memory fact" }> = {
+  desktop: { worst: 5, carded: [2], via: "memory fact" },
+  "low-end": { worst: 6, carded: [6, 2], via: "card" },
+};
 
 function linux(): Benchmark {
   const bench = BENCHMARKS.linux;
@@ -68,10 +73,19 @@ describe.each(COMPARE_HOSTS)("the comparison on the $label", (host) => {
     }
   });
 
-  it("shows Sonor's worst headline place in a loss card only when the memory card holds", () => {
+  it("admits Sonor's worst headline place, through a loss card or the memory fact", () => {
+    const expected = WORST_PLACE[host.id]!;
     const worst = Math.max(...headlineOf(host).map((result) => result.sonor?.rank ?? 0));
     const carded = view.lossCards.map((card) => card.result.sonor?.rank);
-    expect(carded.includes(worst)).toBe(LOSS_CARD_IDS[host.id].includes("gpu.idle.pss_total"));
+    expect(worst).toBe(expected.worst);
+    expect(carded).toEqual(expected.carded);
+    if (expected.via === "card") {
+      expect(carded).toContain(worst);
+    } else {
+      expect(view.memory).not.toBeNull();
+      const memory = headlineOf(host).find((result) => result.row.id === "gpu.idle.pss_total");
+      expect(memory?.sonor?.rank).toBe(worst);
+    }
   });
 
   it("ranks the six measured rows, each with Sonor and at least one other player", () => {
@@ -202,17 +216,6 @@ describe("the benchmark ranks on the real data", () => {
     expect(view.dominators).toEqual([]);
   });
 
-  it("shows only the loss cards the desktop's numbers carry, with Sonor in each card's bars", () => {
-    const ids = view.lossCards.map((card) => card.result.row.id);
-    expect(ids).toEqual(LOSS_CARD_IDS.desktop);
-    // Sonor is fifth of ten for idle memory, which is not the heavier half, so that card is dropped here.
-    expect(ids).not.toContain("gpu.idle.pss_total");
-    for (const card of view.lossCards) {
-      expect(card.bars.map((bar) => bar.app.id)).toContain("sonor");
-      expect(card.bars.length).toBeLessThanOrEqual(4);
-    }
-  });
-
   it("answers every feature row for every player, in eight groups", () => {
     expect(view.matrix).toHaveLength(8);
     const ids = view.players.map((entry) => entry.id).sort();
@@ -224,7 +227,7 @@ describe("the benchmark ranks on the real data", () => {
 
   it("pins each loss-card sentence to the rank it states", () => {
     const card = (id: string) => view.lossCards.find((entry) => entry.result.row.id === id)!.result;
-    // "heavier than most": Sonor sits in the heavier half of the ranked players. Here it is fifth of ten, so the card is not shown.
+    // "heavier than most": Sonor sits in the heavier half of the ranked players. The card is not shown here.
     const memory = headlineOf(desktop).find((result) => result.row.id === "gpu.idle.pss_total")!;
     expect(memory.sonor!.rank).toBe(5);
     expect(memory.sonor!.rank).not.toBeGreaterThan(memory.ranked.length / 2);
