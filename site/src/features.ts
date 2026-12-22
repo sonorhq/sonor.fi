@@ -197,7 +197,7 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "updates",
     title: "Auto-updates",
-    text: "Sonor tells you when a new version is out, and installs it for you on macOS, Windows, Android and the Linux AppImage.",
+    text: "Sonor tells you when a new version is out, and installs it for you on macOS, Windows, Android and the Linux AppImage. On iPhone and iPad it takes you to the update.",
     where: "Everywhere",
   },
   {
