@@ -17,14 +17,14 @@ type Nudge = [number, number, "start" | "middle" | "end"];
 /** Label offsets [dx, dy, anchor] for the players whose dots sit close together; each machine's dots sit differently. */
 const NUDGE: Record<CompareHostId, Record<string, Nudge>> = {
   desktop: {
-    [SONOR_ID]: [12, 5, "start"],
+    [SONOR_ID]: [-14, 5, "end"],
     octoplayer: [0, 22, "middle"],
     feishin: [-10, 16, "end"],
     jellybox: [0, -12, "middle"],
     tauon: [0, -12, "middle"],
   },
   "low-end": {
-    [SONOR_ID]: [12, 5, "start"],
+    [SONOR_ID]: [-14, 5, "end"],
     jellybox: [0, 24, "middle"],
     feishin: [-12, 7, "end"],
     octoplayer: [0, -14, "middle"],
