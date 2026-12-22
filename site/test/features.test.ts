@@ -60,7 +60,7 @@ describe("the feature copy", () => {
     expect(devices?.image?.ready).toBe(false);
     expect(readyImage(devices!)).toBeUndefined();
     expect(devices?.text).toContain("Jellyfin and Emby servers, not Plex");
-    expect(devices?.where).toContain("Android");
+    expect(devices?.where).toBe("Everywhere");
     expect(COMING).not.toContain("Devices on Android");
     expect(COMING).not.toContain("Casting to AirPlay, Chromecast and DLNA");
   });
@@ -91,16 +91,11 @@ describe("the feature copy", () => {
     expect(COMING.join(" ")).not.toContain("ListenBrainz");
   });
 
-  it("lists the other discovery providers as coming", () => {
-    expect(COMING).toContain("Endless radio on Aurral");
-  });
-
   it("lists exactly the things still on the way", () => {
     expect(COMING).toEqual([
       "Local music files",
       "App Store, Google Play and Microsoft Store",
-      "Companion services, such as Lidarr",
-      "Endless radio on Aurral",
+      "Scrobbling to Libre.fm, Maloja and Koito",
     ]);
   });
 
@@ -138,6 +133,24 @@ describe("the feature copy", () => {
     for (const feature of grid) {
       expect(feature.where, feature.id).toBeTruthy();
     }
+  });
+
+  it("names the platforms with the two short words, and lists them in one order", () => {
+    const order = ["Desktop", "macOS", "Windows", "Linux", "Android", "iPhone", "iPad"];
+    for (const feature of CORE_FEATURES) {
+      const where = feature.where ?? "";
+      // All three desktop systems are "Desktop".
+      expect(["macOS", "Windows", "Linux"].every((name) => where.includes(name)), feature.id).toBe(false);
+      const names = where.split(" · ");
+      if (!names.every((name) => order.includes(name))) continue;
+      // A plain list of every platform is "Everywhere".
+      expect(["Desktop", "Android", "iPhone", "iPad"].every((name) => names.includes(name)), feature.id).toBe(false);
+      expect(names, feature.id).toEqual(order.filter((name) => names.includes(name)));
+    }
+    const labels = (ids: string[]) => ids.map((id) => CORE_FEATURES.find((feature) => feature.id === id)?.where);
+    expect(new Set(labels(["offline", "devices", "updates", "accent"]))).toEqual(new Set(["Everywhere"]));
+    expect(new Set(labels(["volume-normalisation", "media-keys", "tray", "discord"]))).toEqual(new Set(["Desktop"]));
+    expect(labels(["car", "siri", "phone-controls"])).toEqual(["Android · iPhone", "iPhone · iPad", "Android · iPhone · iPad"]);
   });
 
   it("draws exactly one core feature, the accent band", () => {

@@ -22,7 +22,10 @@ export interface Feature {
   id: string;
   title: string;
   text: string;
-  /** Where it works: a platform list, or "Everywhere". Only the core list shows it. */
+  /**
+   * Where it works: "Everywhere" (desktop, Android, iPhone and iPad), "Desktop" (macOS, Windows and Linux),
+   * or the exact platforms when it works on only some of them. Only the core list shows it.
+   */
   where?: string;
   image?: FeatureImage;
   /** A built-in picture drawn in the page instead of a screenshot. */
@@ -61,7 +64,7 @@ export const CORE_FEATURES: Feature[] = [
     id: "offline",
     title: "Offline downloads",
     text: "Keep albums, playlists and songs on the device and play them with no connection. On Plex, the server must allow sync; on Jellyfin and Emby, your account must be allowed to download.",
-    where: "Desktop · Android · iPhone · iPad",
+    where: "Everywhere",
     flagship: true,
     image: {
       src: "/screenshots/features/offline.webp",
@@ -80,7 +83,7 @@ export const CORE_FEATURES: Feature[] = [
     id: "devices",
     title: "Play on your other devices",
     text: "Control your other Sonor devices on the same network, or move the queue between them, carrying on at the same second. Each device signs in to the same server and account, with the password or API key saved. Encrypted, and nothing leaves your network. Works with Subsonic, Navidrome, Jellyfin and Emby servers, not Plex.",
-    where: "macOS · Windows · Linux · Android · iPhone · iPad",
+    where: "Everywhere",
     flagship: true,
     // The picture waits for a retake without personal names; the entry stays so the file can drop in.
     image: {
@@ -147,13 +150,13 @@ export const CORE_FEATURES: Feature[] = [
     id: "volume-normalisation",
     title: "Equaliser and volume normalisation",
     text: "Shape the sound with a ten-band equaliser, from a preset or your own curve. Even out the loudness from song to song with their ReplayGain tags, by track or by album, with a pre-amp. Both are in Settings, under Listening.",
-    where: "macOS · Windows · Linux",
+    where: "Desktop",
   },
   {
     id: "car",
     title: "CarPlay and Android Auto",
-    text: "Browse and play from the car's own screen, or ask by voice.",
-    where: "iPhone · Android",
+    text: "Browse and play from the car's own screen, or ask by voice. Downloaded albums and playlists play there too, with no connection.",
+    where: "Android · iPhone",
   },
   {
     id: "siri",
@@ -193,9 +196,9 @@ export const CORE_FEATURES: Feature[] = [
   },
   {
     id: "updates",
-    title: "Updates in the app",
+    title: "Auto-updates",
     text: "Sonor tells you when a new version is out, and installs it for you on macOS, Windows, Android and the Linux AppImage.",
-    where: "Desktop · Android · iPhone and iPad through TestFlight",
+    where: "Everywhere",
   },
   {
     id: "phone-controls",
@@ -213,13 +216,13 @@ export const CORE_FEATURES: Feature[] = [
     id: "media-keys",
     title: "Media keys and Now Playing",
     text: "Media keys control playback. The track also shows in Now Playing on macOS and Linux.",
-    where: "macOS · Windows · Linux",
+    where: "Desktop",
   },
   {
     id: "tray",
     title: "System tray",
     text: "Play, pause and skip from the tray. Closing the window can hide Sonor there.",
-    where: "macOS · Windows · Linux",
+    where: "Desktop",
   },
   {
     id: "privacy",
@@ -231,13 +234,13 @@ export const CORE_FEATURES: Feature[] = [
     id: "discord",
     title: "Discord presence",
     text: "Off until you turn it on under Privacy in Settings. Your Discord profile then shows the song you're playing, with its progress. It talks only to the Discord app on the same computer.",
-    where: "macOS · Windows · Linux",
+    where: "Desktop",
   },
   {
     id: "accent",
     title: "Accent colour and app icon",
     text: "Pick an accent colour and the app icon follows it. Android, iPhone and iPad use the nearest preset, and the Linux app menu keeps the original.",
-    where: "macOS · Windows · Linux · Android · iPhone · iPad",
+    where: "Everywhere",
     visual: "accent-icons",
   },
 ];
@@ -322,6 +325,5 @@ export const DISCOVERY_FEATURES: Feature[] = [
 export const COMING: string[] = [
   "Local music files",
   "App Store, Google Play and Microsoft Store",
-  "Companion services, such as Lidarr",
-  "Endless radio on Aurral",
+  "Scrobbling to Libre.fm, Maloja and Koito",
 ];
