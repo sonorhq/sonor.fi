@@ -146,7 +146,7 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "volume-normalisation",
     title: "Equaliser and volume normalisation",
-    text: "Shape the sound with a ten-band equaliser, from a preset or your own curve. Even out the loudness from song to song with their ReplayGain tags, by track or by album, with a pre-amp. Both are in Settings.",
+    text: "Shape the sound with a ten-band equaliser, from a preset or your own curve. Even out the loudness from song to song with their ReplayGain tags, by track or by album, with a pre-amp. Both are in Settings, under Listening.",
     where: "macOS · Windows · Linux",
   },
   {

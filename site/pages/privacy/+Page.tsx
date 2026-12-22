@@ -7,7 +7,7 @@ export default function Page() {
   return (
     <article className="narrow-page policy">
       <h1>Privacy policy</h1>
-      <p className="updated">Last updated: 11 December 2026</p>
+      <p className="updated">Last updated: 22 December 2026</p>
 
       <p>
         Sonor is a music player for servers you choose. It has no accounts and no ads, and the app carries no
@@ -139,9 +139,9 @@ export default function Page() {
         This is off until you connect a{" "}
         <a href="https://listenbrainz.org" target="_blank" rel="noopener noreferrer">ListenBrainz</a> account in Settings
         with your token. Sonor then tells ListenBrainz, from your device, each song when it starts, and again once it
-        counts as played: the title, artist, album, length and track number, the song's identifiers when your server has
-        them, when you played it, and the app's name and version. ListenBrainz sees your IP address. It doesn't follow
-        Report plays to the server: disconnect to stop it. Plays that can't be sent wait on the device. The token is kept
+        counts as played: the title, artist, album, length and track number, the song's MusicBrainz identifier when your
+        server has it, when you played it, and the app's name and version. ListenBrainz sees your IP address. This works
+        apart from Settings › Listening › Report plays to the server: disconnect to stop it. Plays that can't be sent wait on the device. The token is kept
         with your passwords. Disconnecting deletes the token and the plays still waiting. Internet radio and song
         previews are never sent.
       </p>
