@@ -112,6 +112,7 @@ section { padding: clamp(4rem, 8vw, 6rem) 0 0; }
 .split-copy .lede { max-width: none; }
 .split-copy .lede + .lede { margin-top: .75rem; }
 .where { display: block; margin-top: .75rem; font-size: .75rem; color: var(--note); letter-spacing: .02em; }
+.where-key { display: block; margin-top: .75rem; font-size: .75rem; color: var(--faint); letter-spacing: .02em; }
 @media (max-width: 960px) {
   .split { grid-template-columns: minmax(15rem, 1fr) minmax(0, 1.55fr); gap: 1.5rem; }
   .split.flip { grid-template-columns: minmax(0, 1.55fr) minmax(15rem, 1fr); }

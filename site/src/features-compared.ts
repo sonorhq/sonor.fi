@@ -211,7 +211,7 @@ export const FEATURES_COMPARED: FeatureData = {
           label: "Offline downloads",
           note: "Songs kept on the device and played with no connection",
           values: {
-            sonor: { has: "yes", note: "Desktop, Android, iPhone and iPad; if allowed: sync on Plex, downloads on Jellyfin and Emby", source: "/#features" },
+            sonor: { has: "yes", note: "Everywhere; if allowed: sync on Plex, downloads on Jellyfin and Emby", source: "/#features" },
             jellybox: { has: "yes", source: "https://github.com/avdept/JellyBoxPlayer#readme" },
             supersonic: { has: "part", note: "Saves files to disk; offline mode is listed as planned", source: "https://github.com/supersonic-app/supersonic/blob/main/README.md" },
             finamp: { has: "yes", source: "https://github.com/finamp-app/finamp#readme" },
@@ -296,7 +296,7 @@ export const FEATURES_COMPARED: FeatureData = {
           id: "chromecast",
           label: "Chromecast",
           values: {
-            sonor: { has: "yes", note: "Desktop, Android, iPhone and iPad", source: "/#features" },
+            sonor: { has: "yes", note: "Everywhere", source: "/#features" },
             jellybox: { has: "part", note: "Phone apps only", source: "https://github.com/avdept/JellyBoxPlayer/tree/v2.13.0/lib" },
             supersonic: { has: "no", note: "No Cast player in the source", source: "https://github.com/supersonic-app/supersonic/tree/main/backend/player" },
             finamp: { has: "no", note: "Cast icon only opens the system output picker", source: "https://github.com/finamp-app/finamp/blob/1.0.2/lib/menus/output_menu.dart" },
@@ -594,7 +594,7 @@ export const FEATURES_COMPARED: FeatureData = {
           id: "media-keys-and-the-system-s-now-playing",
           label: "Media keys and the system's Now Playing",
           values: {
-            sonor: { has: "yes", note: "Media keys on all three; Now Playing on macOS and Linux", source: "/#features" },
+            sonor: { has: "yes", note: "Media keys on desktop; Now Playing on macOS and Linux", source: "/#features" },
             jellybox: { has: "yes", source: "https://github.com/avdept/JellyBoxPlayer#readme" },
             supersonic: { has: "yes", source: "https://github.com/supersonic-app/supersonic/blob/main/README.md" },
             finamp: { has: "yes", note: "MPRIS and SMTC packages", source: "https://github.com/finamp-app/finamp/blob/1.0.2/pubspec.yaml" },

@@ -47,6 +47,7 @@ export default function Page() {
             <div className="split-copy">
               <h2>Made for listening</h2>
               <p className="lede">The same player on macOS, Windows, Linux, Android, iPhone and iPad, talking straight to your server.</p>
+              <span className="where-key">Everywhere: all six · Desktop: macOS, Windows and Linux</span>
             </div>
             <div className="split-media">
               <ScreenshotStage id="nowplaying" />

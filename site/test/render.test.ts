@@ -203,6 +203,7 @@ describe("the rendered pages", () => {
       "/screenshots/features/lyrics-top.webp", "/screenshots/features/search.webp", "/screenshots/features/acquire.webp",
     ]) expect(html).toContain(`src="${file}"`);
     expect(html).toContain("The same player on macOS, Windows, Linux, Android, iPhone and iPad, talking straight to your server.");
+    expect(html).toContain('<span class="where-key">Everywhere: all six · Desktop: macOS, Windows and Linux</span>');
   });
 
   it("puts the keyword line in the only h1, under the logo", async () => {
