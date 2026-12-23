@@ -55,7 +55,7 @@ function CompareMethod({ comparison, host, hosts }: { comparison: Comparison; ho
             ) : null}
           </dd>
           <dt>Run</dt>
-          <dd>{`${runsCopy}, on ${date}. Same music library on the same machine for every app, each on the server type it supports.`}</dd>
+          <dd>{`${runsCopy}, on ${date}; Sonor was measured again later, ${compareHost(host).sonorRun}. Same music library on the same machine for every app, each on the server type it supports.`}</dd>
           <dt>Rendering</dt>
           <dd>The measurements come in two rendering profiles, one with a GPU and one with software rendering. The page leads with rows from both.</dd>
           <dt>Versions</dt>
