@@ -266,14 +266,14 @@ describe("the benchmark ranks on the low-end PC", () => {
   it("counts Sonor's average, top three and firsts", () => {
     const sonor = player(view, "sonor");
     expect(sonor.measured).toBe(30);
-    expect(sonor.average).toBeCloseTo(2.2333, 3);
-    expect(sonor.topThree).toBe(27);
-    expect(sonor.firsts).toBe(14);
+    expect(sonor.average).toBeCloseTo(2.3333, 3);
+    expect(sonor.topThree).toBe(28);
+    expect(sonor.firsts).toBe(13);
   });
 
   it("gives the other players' averages and the rows they are measured in", () => {
-    expect(player(view, "supersonic").average).toBeCloseTo(3.4333, 3);
-    expect(player(view, "strawberry").average).toBeCloseTo(3.625, 3);
+    expect(player(view, "supersonic").average).toBeCloseTo(3.4167, 3);
+    expect(player(view, "strawberry").average).toBeCloseTo(3.5417, 3);
     expect(player(view, "strawberry").measured).toBe(24);
   });
 
@@ -293,13 +293,13 @@ describe("the benchmark ranks on the low-end PC", () => {
   });
 
   it("counts Sonor's head-to-head record against each other player", () => {
-    expect(player(view, "supersonic").headToHead).toEqual({ wins: 15, ties: 4, losses: 11 });
+    expect(player(view, "supersonic").headToHead).toEqual({ wins: 14, ties: 5, losses: 11 });
     expect(player(view, "octoplayer").headToHead).toEqual({ wins: 24, ties: 4, losses: 0 });
     expect(player(view, "tauon").headToHead).toEqual({ wins: 20, ties: 0, losses: 4 });
-    expect(player(view, "strawberry").headToHead).toEqual({ wins: 15, ties: 3, losses: 6 });
+    expect(player(view, "strawberry").headToHead).toEqual({ wins: 13, ties: 3, losses: 8 });
     expect(player(view, "jellybox").headToHead).toEqual({ wins: 23, ties: 2, losses: 5 });
     expect(player(view, "feishin").headToHead).toEqual({ wins: 22, ties: 1, losses: 1 });
-    expect(player(view, "finamp").headToHead).toEqual({ wins: 28, ties: 0, losses: 2 });
+    expect(player(view, "finamp").headToHead).toEqual({ wins: 27, ties: 1, losses: 2 });
     expect(player(view, "jellyfindesktop").headToHead).toEqual({ wins: 27, ties: 0, losses: 1 });
     expect(player(view, "aonsoku").headToHead).toEqual({ wins: 28, ties: 0, losses: 0 });
   });
@@ -312,7 +312,7 @@ describe("the benchmark ranks on the low-end PC", () => {
 
   it("gives Sonor's idle memory against the two lighter players", () => {
     expect(view.memory).toEqual({
-      value: 309,
+      value: 313,
       unit: "MB",
       others: [
         { name: "Strawberry", value: 167 },
@@ -340,7 +340,7 @@ describe("the benchmark ranks on the low-end PC", () => {
       "cpu.scroll.cpu_seconds": 1,
       "cpu.visible.cpu_total": 1,
       "gpu.gapless.flac.silences": 1,
-      "gpu.idle.wakeups": 2,
+      "gpu.idle.wakeups": 3,
       "gpu.open.settled": 2,
     });
   });
