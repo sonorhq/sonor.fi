@@ -18,10 +18,10 @@ type Nudge = [number, number, "start" | "middle" | "end"];
 const NUDGE: Record<CompareHostId, Record<string, Nudge>> = {
   desktop: {
     [SONOR_ID]: [-14, 5, "end"],
-    octoplayer: [0, 22, "middle"],
+    octoplayer: [0, -12, "middle"],
     feishin: [-10, 16, "end"],
     jellybox: [0, -12, "middle"],
-    tauon: [0, -12, "middle"],
+    tauon: [0, 22, "middle"],
   },
   "low-end": {
     [SONOR_ID]: [-14, 5, "end"],

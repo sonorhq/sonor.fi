@@ -1,6 +1,7 @@
 import { renderPage } from "vike/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { BENCHMARKS } from "../src/benchmarks";
+import { COMPARE_HOSTS } from "../src/compare-hosts";
 import type { Benchmark } from "../src/benchmark-types";
 
 // The compare page reads the built output (the test script runs `vike build` first) and never calls the network.
@@ -39,6 +40,7 @@ describe.each(PAGES)("the compare page at %s", (url, bench) => {
     const html = await render(url);
     expect(html).toContain(bench.host);
     expect(html).toContain(bench.date);
+    expect(html).toContain(`Sonor was measured again later, ${COMPARE_HOSTS.find((host) => bench === BENCHMARKS[host.block])!.sonorRun}.`);
     for (const app of bench.apps) {
       expect(html).toContain(app.name);
       expect(html).toContain(app.version);
