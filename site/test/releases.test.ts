@@ -38,6 +38,10 @@ const down = () =>
     throw new TypeError("network down");
   });
 
+/** How many times a fetcher was asked for GitHub's list; a refusal also asks api.sonor.fi. */
+const askedGitHub = (fetcher: { mock: { calls: unknown[][] } }) =>
+  fetcher.mock.calls.filter(([url]) => String(url).startsWith("https://api.github.com/")).length;
+
 describe("pickLatest", () => {
   it("skips drafts and takes the newest prerelease", () => {
     expect(pickLatest([beta22, draft, beta23])?.tag_name).toBe("v0.1.0-beta.23");
@@ -64,6 +68,29 @@ describe("latestRelease", () => {
     const [url, init] = fetcher.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe("https://api.github.com/repos/sonorhq/sonor/releases?per_page=5");
     expect(init.headers).toEqual({ Accept: "application/vnd.github+json", "User-Agent": "sonor.fi-site" });
+  });
+
+  it("asks api.sonor.fi when GitHub refuses, and keeps its answer", async () => {
+    const { store, cache } = memoryCache();
+    const fetcher = vi.fn(async (url: string) =>
+      url.startsWith("https://api.github.com/") ? json({ message: "rate limited" }, 403) : json(beta23),
+    );
+    expect((await latestRelease(fetcher as unknown as typeof fetch, cache))?.tag_name).toBe("v0.1.0-beta.23");
+    expect(fetcher.mock.calls.map(([url]) => new URL(url).host)).toEqual(["api.github.com", "api.sonor.fi"]);
+    expect(store.size).toBe(1);
+  });
+
+  it("keeps the stored release when api.sonor.fi has an older copy or refuses too", async () => {
+    const old = new Response(JSON.stringify(beta22), { headers: { "X-Sonor-Release-Age": "1800" } });
+    for (const answer of [old, json({ error: "Release too old to serve" }, 503)]) {
+      const { cache } = memoryCache();
+      await latestRelease(ok([beta23]) as unknown as typeof fetch, cache, () => HOUR);
+      const fetcher = vi.fn(async (url: string) => (url.startsWith("https://api.github.com/") ? json({}, 403) : answer.clone()));
+      const at = (ms: number) => latestRelease(fetcher as unknown as typeof fetch, cache, () => HOUR + 11 * MIN + ms);
+      expect((await at(0))?.tag_name).toBe("v0.1.0-beta.23");
+      expect((await at(30 * 1000))?.tag_name).toBe("v0.1.0-beta.23");
+      expect(fetcher).toHaveBeenCalledTimes(2);
+    }
   });
 
   it("returns null when GitHub answers with an error and nothing is stored", async () => {
@@ -106,7 +133,7 @@ describe("latestRelease", () => {
     const failing = down();
     const found = await latestRelease(failing as unknown as typeof fetch, cache, () => 2 * HOUR);
     expect(found?.tag_name).toBe("v0.1.0-beta.23");
-    expect(failing).toHaveBeenCalledTimes(1);
+    expect(askedGitHub(failing)).toBe(1);
   });
 
   it("serves the copy when GitHub answers with an error, and keeps it for the next visit", async () => {
@@ -125,10 +152,10 @@ describe("latestRelease", () => {
 
     expect((await at(0))?.tag_name).toBe("v0.1.0-beta.23");
     expect((await at(30 * 1000))?.tag_name).toBe("v0.1.0-beta.23");
-    expect(failing).toHaveBeenCalledTimes(1);
+    expect(askedGitHub(failing)).toBe(1);
 
     expect((await at(61 * 1000))?.tag_name).toBe("v0.1.0-beta.23");
-    expect(failing).toHaveBeenCalledTimes(2);
+    expect(askedGitHub(failing)).toBe(2);
   });
 
   it("replaces the stale copy when GitHub answers with a newer release", async () => {
