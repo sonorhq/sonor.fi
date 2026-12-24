@@ -24,7 +24,7 @@ export default function Page() {
         <li>Charts: by country with Octo, or for your server's region and by genre with Aurral.</li>
         <li>Search beyond your library, with the music you don't have marked.</li>
         <li>Add to library, with a drawer that shows how each request is going, except on octo-fiesta.</li>
-        <li>A choice of copy: with Octo, or on Aurral for admins and accounts allowed to access playlists.</li>
+        <li>A choice of copy: with Octo, or on Aurral for admins and accounts allowed to add music.</li>
       </ul>
 
       <h2>What you need: a discovery provider</h2>
@@ -47,9 +47,9 @@ export default function Page() {
         <a href="https://github.com/lklynet/aurral" target="_blank" rel="noopener noreferrer">Aurral</a> is a music server
         with its own discovery. You sign in as you would to any Subsonic server, and Sonor adds its mixes made for you,
         playlists by genre, mood and decade, playlists shared from other Aurral servers, and charts for your server's
-        region and for each genre. Search finds artists and albums you don't have, with 30-second song previews. Adding
-        music needs an account that may add it, and choosing another copy needs an admin or an account allowed to access
-        playlists. Aurral's plugin actions show in a song's menu.
+        region and for each genre. Search finds artists and albums you don't have. Their songs play whole when Aurral
+        (3.5 or later) can provide them, and a 30-second preview otherwise. Adding music and choosing another copy need an admin or
+        an account that may add music; before Aurral 3.5, choosing a copy needs access to playlists. Aurral's plugin actions show in a song's menu.
       </p>
 
       <h3>octo-fiesta, for Navidrome</h3>

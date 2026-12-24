@@ -63,7 +63,7 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "offline",
     title: "Offline downloads",
-    text: "Keep albums, playlists and songs on the device and play them with no connection. On Plex, the server must allow sync; on Jellyfin and Emby, your account must be allowed to download.",
+    text: "Keep albums, playlists, songs and everything you like on the device and play them with no connection. On Plex, the server must allow sync; on Jellyfin and Emby, your account must be allowed to download.",
     where: "Everywhere",
     flagship: true,
     image: {
@@ -167,7 +167,7 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "scrobbling",
     title: "Scrobbling, with a switch",
-    text: "Plays count on your server and the services it reports to; switch that off to listen anonymously. Or connect ListenBrainz in Settings, and Sonor sends your plays straight to it, whatever that switch says, and keeps them for later when you're offline.",
+    text: "Plays count on your server and the services it reports to; switch that off to listen anonymously. Or connect ListenBrainz, or a server that speaks its API such as Maloja or Koito, in Settings. Sonor then sends your plays straight to it, whatever that switch says, and keeps them for later when you're offline.",
     where: "Everywhere",
   },
   {
@@ -269,7 +269,7 @@ export const DISCOVERY_FEATURES: Feature[] = [
     id: "search",
     title: "Search beyond your library",
     wide: true,
-    text: "Search also finds music you don't have, marked so you can tell, and you can play it. With Aurral it finds artists and albums, and their songs play a 30-second preview.",
+    text: "Search also finds music you don't have, marked so you can tell, and you can play it. With Aurral it finds artists and albums; their songs play whole when Aurral (3.5 or later) can provide them, and a 30-second preview otherwise.",
     image: {
       src: "/screenshots/features/search.webp",
       width: 1600,
@@ -298,7 +298,7 @@ export const DISCOVERY_FEATURES: Feature[] = [
   {
     id: "copies",
     title: "Choose the copy you want",
-    text: "When your server finds several copies of a song, pick the one to get. Octo shows quality, format, size and source. On Aurral, admins and accounts allowed to access playlists can do this for a failed song, or to replace one you have.",
+    text: "When your server finds several copies of a song, pick the one to get. Octo shows quality, format, size and source. On Aurral, admins and accounts allowed to add music (to access playlists, before Aurral 3.5) can do this for a failed song, or to replace one you have.",
     image: {
       src: "/screenshots/features/copies.webp",
       width: 1600,
@@ -325,5 +325,4 @@ export const DISCOVERY_FEATURES: Feature[] = [
 export const COMING: string[] = [
   "Local music files",
   "App Store, Google Play and Microsoft Store",
-  "Scrobbling to Libre.fm, Maloja and Koito",
 ];

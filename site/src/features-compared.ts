@@ -519,7 +519,7 @@ export const FEATURES_COMPARED: FeatureData = {
           id: "scrobbles-straight-to-last-fm-or-listenbrainz",
           label: "Scrobbles straight to Last.fm or ListenBrainz",
           values: {
-            sonor: { has: "yes", note: "ListenBrainz, queued offline; Last.fm through the server only", source: "/#features" },
+            sonor: { has: "yes", note: "ListenBrainz and servers that speak its API, queued offline; Last.fm through the server only", source: "/#features" },
             jellybox: { has: "yes", source: "https://github.com/avdept/JellyBoxPlayer/releases/tag/v2.12.0" },
             supersonic: { has: "no", note: "Through the server only", source: "https://github.com/supersonic-app/supersonic/blob/main/README.md" },
             finamp: { has: "no", note: "Through the server only", source: "https://github.com/finamp-app/finamp#readme" },
