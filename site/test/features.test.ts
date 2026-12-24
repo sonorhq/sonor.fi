@@ -95,7 +95,6 @@ describe("the feature copy", () => {
     expect(COMING).toEqual([
       "Local music files",
       "App Store, Google Play and Microsoft Store",
-      "Scrobbling to Libre.fm, Maloja and Koito",
     ]);
   });
 
