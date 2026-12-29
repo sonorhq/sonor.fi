@@ -68,10 +68,10 @@ describe.each(PAGES)("the compare page at %s", (url, bench) => {
     expect(html).toContain('class="cmp-rank"');
   });
 
-  it("holds the scorecard in a dialog, and lists the 45 features in the matrix", async () => {
+  it("holds the scorecard in a dialog, and lists the 46 features in the matrix", async () => {
     const html = await render(url);
     expect(html).toContain('<dialog class="compare-modal"');
-    expect(count(html, /<th scope="row" class="cmp-feat-col">/g)).toBe(45);
+    expect(count(html, /<th scope="row" class="cmp-feat-col">/g)).toBe(46);
   });
 
   it("gives every player its sources list", async () => {

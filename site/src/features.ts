@@ -105,7 +105,7 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "lyrics",
     title: "Synced lyrics",
-    text: "Lyrics follow the line being sung. If your server has none, as with Plex and Emby, Sonor gets them from LRCLIB.",
+    text: "Lyrics follow the line being sung. If your server has none, as with Plex and Emby, Sonor gets them from LRCLIB. For lyrics in Japanese, Chinese, Korean, Cyrillic, Greek and Indian scripts, Sonor adds a line in Latin letters under each one, made on your device; Japanese kanji need a one-time dictionary download.",
     where: "Everywhere",
     flagship: true,
     image: {
@@ -191,7 +191,7 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "radio",
     title: "Radio from any song, and radio stations",
-    text: "Start from a song, album or artist, and the queue fills with similar music from your server; not on Plex. Sonor also plays the internet radio stations saved on a Subsonic or Navidrome server.",
+    text: "Start from a song, album or artist, and the queue fills with similar music from your server; not on Plex. Sonor also plays the internet radio stations saved on a Subsonic or Navidrome server, and shows the song a station sends.",
     where: "Everywhere",
   },
   {

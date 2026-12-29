@@ -477,6 +477,23 @@ export const FEATURES_COMPARED: FeatureData = {
             aonsoku: { has: "yes", note: "LRCLIB", source: "https://github.com/victoralvesf/aonsoku#readme" },
           },
         },
+        {
+          id: "romanised-lyrics",
+          label: "Romanised lyrics",
+          note: "A line in Latin letters under lyrics in other scripts",
+          values: {
+            sonor: { has: "yes", note: "Made on the device: Japanese, Chinese, Korean, Cyrillic, Greek and Indian scripts; kanji after a dictionary download", source: "/#features" },
+            jellybox: { has: "no", note: "Not in 2.14.0", source: "https://github.com/avdept/JellyBoxPlayer/tree/v2.14.0/lib" },
+            supersonic: { has: "no", note: "Not in source", source: "https://github.com/supersonic-app/supersonic/tree/v0.22.1/ui" },
+            finamp: { has: "no", note: "No such setting at 1.1.0", source: "https://github.com/finamp-app/finamp/blob/1.1.0/lib/l10n/app_en.arb" },
+            jellyfindesktop: { has: "no", note: "No setting found", source: "https://github.com/jellyfin/jellyfin-web/blob/v12.4/src/strings/en-us.json" },
+            strawberry: { has: "no", note: "Not in source", source: "https://github.com/strawberrymusicplayer/strawberry/blob/1.2.31/src/context/contextview.cpp" },
+            tauon: { has: "part", note: "Japanese only", source: "https://github.com/Taiko2k/Tauon/blob/v15.2.0/src/tauon/t_modules/t_romaji.py#L1-L9" },
+            octoplayer: { has: "part", note: "Only when the server sends one", source: "https://github.com/winters27/octo-player/blob/v1.18.0/ios/docs/parity/lyrics.md?plain=1#L124" },
+            feishin: { has: "part", note: "Makes it for Japanese; shows the server's for others", source: "https://github.com/jeffvli/feishin/blob/v1.17.0/src/renderer/features/lyrics/lyrics.tsx#L225-L266" },
+            aonsoku: { has: "no", note: "Not in source", source: "https://github.com/victoralvesf/aonsoku/tree/v0.15.0/src" },
+          },
+        },
       ],
     },
     {
@@ -553,7 +570,7 @@ export const FEATURES_COMPARED: FeatureData = {
           id: "internet-radio-stations",
           label: "Internet radio stations",
           values: {
-            sonor: { has: "yes", note: "The stations on a Subsonic or Navidrome server", source: "/#features" },
+            sonor: { has: "yes", note: "The stations on a Subsonic or Navidrome server, with the song the station sends; an admin can add and edit them", source: "/#features" },
             jellybox: { has: "part", note: "Plays stream items in the server library; no station list", source: "https://github.com/avdept/JellyBoxPlayer/blob/v2.14.0/lib/src/domain/models/library_item/library_item.dart#L50-L62" },
             supersonic: { has: "yes", source: "https://github.com/supersonic-app/supersonic/blob/main/README.md" },
             finamp: { has: "no", source: "https://github.com/finamp-app/finamp/blob/1.1.0/lib/l10n/app_en.arb" },

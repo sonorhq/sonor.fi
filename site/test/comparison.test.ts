@@ -93,13 +93,13 @@ describe.each(COMPARE_HOSTS)("the comparison on the $label", (host) => {
     expect(view.measured.every((result) => result.sonor !== undefined && result.ranked.length > 1)).toBe(true);
   });
 
-  it("answers every feature row for every player, in eight groups of 45 rows", () => {
+  it("answers every feature row for every player, in eight groups of 46 rows", () => {
     expect(view.matrix).toHaveLength(8);
     const ids = view.players.map((entry) => entry.id).sort();
     for (const group of view.matrix) {
       for (const row of group.rows) expect(Object.keys(row.answers).sort()).toEqual(ids);
     }
-    expect(view.matrix.flatMap((group) => group.rows)).toHaveLength(45);
+    expect(view.matrix.flatMap((group) => group.rows)).toHaveLength(46);
   });
 });
 
@@ -171,18 +171,18 @@ describe("the benchmark ranks on the real data", () => {
   it("scores the features as the notes do, with a part as half and not confirmed as none", () => {
     const totals = Object.fromEntries(view.players.map((entry) => [entry.id, entry.features]));
     expect(totals).toEqual({
-      sonor: 33.5,
+      sonor: 34.5,
       supersonic: 19.5,
       strawberry: 22.5,
-      tauon: 31,
-      feishin: 28.5,
+      tauon: 31.5,
+      feishin: 29,
       finamp: 22.5,
       jellybox: 31,
-      octoplayer: 34,
+      octoplayer: 34.5,
       jellyfindesktop: 14.5,
       aonsoku: 16,
     });
-    expect(view.featureRows).toBe(45);
+    expect(view.featureRows).toBe(46);
   });
 
   it("lists the 9 features Sonor lacks, and no feature only Sonor has", () => {
@@ -220,7 +220,7 @@ describe("the benchmark ranks on the real data", () => {
     for (const group of view.matrix) {
       for (const row of group.rows) expect(Object.keys(row.answers).sort()).toEqual(ids);
     }
-    expect(view.matrix.flatMap((group) => group.rows)).toHaveLength(45);
+    expect(view.matrix.flatMap((group) => group.rows)).toHaveLength(46);
   });
 
   it("pins each loss-card sentence to the rank it states", () => {
