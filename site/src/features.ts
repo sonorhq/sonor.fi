@@ -63,7 +63,7 @@ export const CORE_FEATURES: Feature[] = [
   {
     id: "offline",
     title: "Offline downloads",
-    text: "Keep albums, playlists, songs and everything you like on the device and play them with no connection. On Plex, the server must allow sync; on Jellyfin and Emby, your account must be allowed to download.",
+    text: "Keep albums, playlists, songs and everything you like on the device and play them with no connection. A downloaded playlist follows the one on your server. On Plex, the server must allow sync; on Jellyfin and Emby, your account must be allowed to download.",
     where: "Everywhere",
     flagship: true,
     image: {
@@ -142,14 +142,14 @@ export const CORE_FEATURES: Feature[] = [
   },
   {
     id: "gapless",
-    title: "Gapless playback",
-    text: "No silence between tracks.",
+    title: "Gapless, speed and sleep timer",
+    text: "No silence between tracks. Play from half to double speed with the pitch kept, except for radio stations and while casting. Set a sleep timer by minutes or by songs.",
     where: "Everywhere",
   },
   {
     id: "volume-normalisation",
     title: "Equaliser and volume normalisation",
-    text: "Shape the sound with a ten-band equaliser, from a preset or your own curve. Even out the loudness from song to song with their ReplayGain tags, by track or by album, with a pre-amp. Both are in Settings, under Listening.",
+    text: "Shape the sound with a ten-band equaliser, from a preset or your own curve. Even out the loudness from song to song with their ReplayGain tags, by track or by album, with a pre-amp, or with the loudness Jellyfin measured. Both are in Settings, under Listening.",
     where: "Desktop",
   },
   {

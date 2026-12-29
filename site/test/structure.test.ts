@@ -62,7 +62,7 @@ describe("the home page structure", () => {
     // Three flagship rows alternate: the first and third are flipped, the second is not.
     expect(html.match(/class="split flip"/g)).toHaveLength(2);
     const offline = html.indexOf("<h3>Offline downloads</h3>");
-    const gapless = html.indexOf("<h3>Gapless playback</h3>");
+    const gapless = html.indexOf("<h3>Gapless, speed and sleep timer</h3>");
     const discover = html.indexOf("<h2>Discover new music</h2>");
     expect(offline).toBeGreaterThan(-1);
     expect(offline).toBeLessThan(gapless);

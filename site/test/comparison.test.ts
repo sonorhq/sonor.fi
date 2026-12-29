@@ -93,13 +93,13 @@ describe.each(COMPARE_HOSTS)("the comparison on the $label", (host) => {
     expect(view.measured.every((result) => result.sonor !== undefined && result.ranked.length > 1)).toBe(true);
   });
 
-  it("answers every feature row for every player, in eight groups of 40 rows", () => {
+  it("answers every feature row for every player, in eight groups of 45 rows", () => {
     expect(view.matrix).toHaveLength(8);
     const ids = view.players.map((entry) => entry.id).sort();
     for (const group of view.matrix) {
       for (const row of group.rows) expect(Object.keys(row.answers).sort()).toEqual(ids);
     }
-    expect(view.matrix.flatMap((group) => group.rows)).toHaveLength(40);
+    expect(view.matrix.flatMap((group) => group.rows)).toHaveLength(45);
   });
 });
 
@@ -171,24 +171,25 @@ describe("the benchmark ranks on the real data", () => {
   it("scores the features as the notes do, with a part as half and not confirmed as none", () => {
     const totals = Object.fromEntries(view.players.map((entry) => [entry.id, entry.features]));
     expect(totals).toEqual({
-      sonor: 29.5,
-      supersonic: 18.5,
-      strawberry: 21.5,
-      tauon: 27.5,
-      feishin: 25.5,
-      finamp: 18,
-      jellybox: 25.5,
-      octoplayer: 29.5,
-      jellyfindesktop: 13.5,
-      aonsoku: 15.5,
+      sonor: 33.5,
+      supersonic: 19.5,
+      strawberry: 22.5,
+      tauon: 31,
+      feishin: 28.5,
+      finamp: 22.5,
+      jellybox: 31,
+      octoplayer: 34,
+      jellyfindesktop: 14.5,
+      aonsoku: 16,
     });
-    expect(view.featureRows).toBe(40);
+    expect(view.featureRows).toBe(45);
   });
 
-  it("lists the 8 features Sonor lacks, and no feature only Sonor has", () => {
+  it("lists the 9 features Sonor lacks, and no feature only Sonor has", () => {
     expect(view.sonorLacks.map((entry) => entry.label)).toEqual([
       "Local music folders",
       "Crossfade",
+      "Exclusive or bit-perfect output",
       "Visualizer",
       "Smart playlists",
       "Podcasts",
@@ -201,7 +202,7 @@ describe("the benchmark ranks on the real data", () => {
 
   it("names the owners of each combination, in speed order", () => {
     const owners = Object.fromEntries(view.combinations.map((combo) => [combo.title, combo.owners]));
-    expect(owners["Desktop, phone and car"]).toEqual(["sonor", "finamp"]);
+    expect(owners["Desktop, phone and car"]).toEqual(["sonor", "finamp", "octoplayer"]);
     expect(owners["Chromecast and DLNA"]).toEqual(["sonor"]);
     expect(owners["Subsonic, Jellyfin, Emby and Plex"]).toEqual(["sonor"]);
     expect(owners["Find it, play it, add it"]).toEqual(["sonor", "octoplayer"]);
@@ -219,7 +220,7 @@ describe("the benchmark ranks on the real data", () => {
     for (const group of view.matrix) {
       for (const row of group.rows) expect(Object.keys(row.answers).sort()).toEqual(ids);
     }
-    expect(view.matrix.flatMap((group) => group.rows)).toHaveLength(40);
+    expect(view.matrix.flatMap((group) => group.rows)).toHaveLength(45);
   });
 
   it("pins each loss-card sentence to the rank it states", () => {

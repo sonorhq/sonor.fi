@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { BENCHMARKS } from "../src/benchmarks";
 import { COMPARE_HOSTS } from "../src/compare-hosts";
 import type { Benchmark } from "../src/benchmark-types";
+import { FEATURES_COMPARED } from "../src/features-compared";
 
 // The compare page reads the built output (the test script runs `vike build` first) and never calls the network.
 beforeEach(() => {
@@ -26,6 +27,19 @@ function hostLinks(html: string) {
     current: match[2].includes('aria-current="true"'),
   }));
 }
+
+/** The other players' repositories on GitHub, as "owner/repo", from the sources of their answers. */
+const PLAYER_REPOS = new Set(
+  FEATURES_COMPARED.groups
+    .flatMap((group) => group.rows)
+    .flatMap((row) => Object.entries(row.values))
+    .filter(([id]) => id !== "sonor")
+    .flatMap(([, value]) => value.source?.match(/^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)/)?.[1] ?? []),
+);
+
+/** The page without its links to the other players' repositories, whose paths may look like ours. */
+const withoutPlayerLinks = (html: string) =>
+  html.replaceAll(/https:\/\/github\.com\/([\w.-]+\/[\w.-]+)[^"]*/g, (link, repo) => (PLAYER_REPOS.has(repo) ? "" : link));
 
 const DESKTOP = BENCHMARKS.linux!;
 const LOW_END = BENCHMARKS.linuxLowEnd!;
@@ -54,10 +68,10 @@ describe.each(PAGES)("the compare page at %s", (url, bench) => {
     expect(html).toContain('class="cmp-rank"');
   });
 
-  it("holds the scorecard in a dialog, and lists the 40 features in the matrix", async () => {
+  it("holds the scorecard in a dialog, and lists the 45 features in the matrix", async () => {
     const html = await render(url);
     expect(html).toContain('<dialog class="compare-modal"');
-    expect(count(html, /<th scope="row" class="cmp-feat-col">/g)).toBe(40);
+    expect(count(html, /<th scope="row" class="cmp-feat-col">/g)).toBe(45);
   });
 
   it("gives every player its sources list", async () => {
@@ -93,9 +107,17 @@ describe.each(PAGES)("the compare page at %s", (url, bench) => {
     const html = await render(url);
     expect(html).not.toContain("Sample data.");
     for (const [, repo] of html.matchAll(/github\.com\/sonorhq\/([\w.-]+)/g)) expect(repo).toBe("sonor");
-    expect(html).not.toContain("core/");
-    expect(html).not.toContain(".java");
+    const own = withoutPlayerLinks(html);
+    expect(own).not.toContain("core/");
+    expect(own).not.toContain(".java");
   });
+});
+
+it("only leaves out links to the compared players when it looks for internal paths", () => {
+  expect([...PLAYER_REPOS].filter((repo) => repo.startsWith("sonorhq/"))).toEqual([]);
+  const other = '<a href="https://github.com/someone/app/blob/main/core/main.go">';
+  expect(withoutPlayerLinks(other)).toBe(other);
+  expect(withoutPlayerLinks('<a href="https://github.com/jeffvli/feishin/blob/v1/core/a.ts">')).toBe('<a href="">');
 });
 
 describe("the machine on the compare page", () => {

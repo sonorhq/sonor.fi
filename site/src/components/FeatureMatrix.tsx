@@ -118,7 +118,7 @@ export function FeatureMatrix({ comparison }: { comparison: Comparison }) {
               const others = combo.owners.filter((id) => id !== SONOR_ID).map((id) => players.find((p) => p.id === id)?.name ?? id);
               return (
                 <li key={combo.title} className="cmp-combo">
-                  <span className="cmp-chip">{others.length === 0 ? "Only Sonor" : `Sonor and ${listed(others)} only`}</span>
+                  <span className="cmp-chip">{others.length === 0 ? "Only Sonor" : `${listed(["Sonor", ...others])} only`}</span>
                   <h4>{combo.title}</h4>
                   <p>{combo.text}</p>
                 </li>
