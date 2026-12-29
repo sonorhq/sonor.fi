@@ -130,6 +130,19 @@ describe("lyrics", () => {
       expect(send({ ...m, roman: ["x".repeat(200), "", ""] }).replies).toEqual([]);
     }
   });
+  it("replaces the lyrics of a key that is sent again, without the old romanised lines", () => {
+    const first = send(raw("lyrics-roman-synced")).state;
+    const { state, replies } = send(raw("lyrics-synced"), first);
+    expect(replies).toEqual([]);
+    expect(lyricsFor(state, "K1")).toEqual(lyricsFor(send(raw("lyrics-synced")).state, "K1"));
+    expect(lyricsFor(state, "K1")).not.toHaveProperty("roman");
+  });
+  it("keeps the shown lyrics when they are sent again with bad romanised lines", () => {
+    const first = send(raw("lyrics-roman-plain")).state;
+    const { state, replies } = send({ ...fixture("lyrics-roman-plain"), roman: ["a"] }, first);
+    expect(replies).toEqual([{ type: "error", v: 1, code: "BAD_MESSAGE", ref: "lyrics" }]);
+    expect(state).toBe(first);
+  });
   it("is shown only for the playing key", () => {
     const { state } = send(raw("lyrics-plain"));
     expect(lyricsFor(state, "K1")).not.toBeNull();

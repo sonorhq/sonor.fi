@@ -14,12 +14,12 @@ this channel only carries what the standard messages cannot: the upcoming queue 
   field types, is answered with `error` / `BAD_MESSAGE` (unknown types are never an error).
 - A message is at most 60,000 bytes of UTF-8 (the Cast limit is 64 KB; the rest is headroom).
   The sender must stay under it; the receiver answers a larger one with `error` / `TOO_LARGE`.
-- Text fields (`app`, keys, `title`, `artist`, `album`, `source`, lyrics lines, words and romanised lines) are at
-  most 200 Unicode code points (what Go's `utf8.RuneCountInString` counts; an emoji is one); the sender cuts longer ones and the receiver answers `BAD_MESSAGE` to a
-  message with a longer one. Other `BAD_MESSAGE` cases: more than 5 `next` items, `index` not below
-  `total`, an `image` that is not an `https://` URL, `words` or `roman` whose length differs from
-  `lines`, a
-  missing `v`, `type` or required field.
+- Text fields (`app`, keys, `title`, `artist`, `album`, `source`, lyrics lines, words and romanised
+  lines) are at most 200 Unicode code points (what Go's `utf8.RuneCountInString` counts; an emoji is
+  one); the sender cuts longer ones and the receiver answers `BAD_MESSAGE` to a message with a longer
+  one. Other `BAD_MESSAGE` cases: more than 5 `next` items, `index` not below `total`, an `image` that
+  is not an `https://` URL, `words` or `roman` whose length differs from `lines`, a missing `v`,
+  `type` or required field.
 
 ## Media customData
 
@@ -136,8 +136,9 @@ Answer to `hello`. Lists what the receiver understands and the size limit it enf
 ```
 
 The sender only sends the message types listed in `features` (`hello` and `clear` are always
-allowed). `roman` is not a message type: it says the receiver draws the `lyrics` field of that name. A sender must cope with a receiver that never answers `hello` (an older receiver) by
-sending nothing on this channel.
+allowed). `roman` is not a message type: it says the receiver draws the `lyrics` field of that name.
+A sender must cope with a receiver that never answers `hello` (an older receiver) by sending nothing
+on this channel.
 
 ### error
 
