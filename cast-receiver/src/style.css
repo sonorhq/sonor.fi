@@ -150,6 +150,8 @@ body { color: var(--text); font-family: Roboto, system-ui, "Helvetica Neue", Ari
 }
 /* The reading under a line in another script: it takes its line's colour, opacity and scale. */
 .line .roman { display: block; margin-top: .1em; font-size: .65em; font-weight: 500; line-height: 1.3; }
+/* The first placement of new lyrics: no line grows or fades into its state. */
+.track.snap .line { transition: none; }
 .line.past { color: var(--text); opacity: .25; }
 .line.current { color: var(--text); transform: scale(1.08); }
 .line.current .word.sung { color: var(--accent); }

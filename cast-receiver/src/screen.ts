@@ -205,7 +205,10 @@ const place = (offset: number): void => {
   // Without the transition, and a read to flush the style, the first placement jumps instead of sliding.
   snap = false;
   lyricsTrack.style.transition = "none";
+  // The lines too: new rows take their past and current look at once, not by fading from the plain one.
+  lyricsTrack.classList.add("snap");
   lyricsTrack.style.transform = transform;
   void lyricsTrack.offsetHeight;
   lyricsTrack.style.transition = "";
+  lyricsTrack.classList.remove("snap");
 };
