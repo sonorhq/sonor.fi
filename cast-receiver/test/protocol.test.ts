@@ -23,7 +23,7 @@ const bad = (message: unknown, ref?: string) => {
 
 describe("fixtures", () => {
   it("are compact", () => {
-    for (const name of ["queue", "lyrics-synced", "lyrics-plain", "lyrics-none", "lyrics-truncated", "clear", "ready"]) {
+    for (const name of ["queue", "lyrics-synced", "lyrics-plain", "lyrics-none", "lyrics-truncated", "lyrics-roman-plain", "lyrics-roman-synced", "clear", "ready"]) {
       expect(raw(name)).toBe(JSON.stringify(JSON.parse(raw(name))));
     }
   });
@@ -111,6 +111,24 @@ describe("lyrics", () => {
     bad({ ...s, words: [[[1, 2]], [], []] }, "lyrics");
     bad({ ...(fixture("lyrics-plain")), lines: [1] }, "lyrics");
     bad({ ...(fixture("lyrics-plain")), lines: ["x".repeat(201)] }, "lyrics");
+  });
+  it("stores romanised lines in both shapes, and none when the sender has none", () => {
+    for (const name of ["lyrics-roman-plain", "lyrics-roman-synced"]) {
+      const lyrics = lyricsFor(send(raw(name)).state, "K1");
+      expect(lyrics).toMatchObject({ roman: ["jageun changmun", "", "dasi georeoga"] });
+    }
+    for (const name of ["lyrics-plain", "lyrics-synced"]) {
+      expect(lyricsFor(send(raw(name)).state, "K1")).not.toHaveProperty("roman");
+    }
+  });
+  it("rejects malformed romanised lines", () => {
+    for (const name of ["lyrics-roman-plain", "lyrics-roman-synced"]) {
+      const m = fixture(name);
+      for (const roman of ["a", null, ["a", ""], ["a", "", "b", "c"], ["a", "", 1], ["x".repeat(201), "", ""]]) {
+        bad({ ...m, roman }, "lyrics");
+      }
+      expect(send({ ...m, roman: ["x".repeat(200), "", ""] }).replies).toEqual([]);
+    }
   });
   it("is shown only for the playing key", () => {
     const { state } = send(raw("lyrics-plain"));
@@ -261,6 +279,24 @@ describe("fitLyrics", () => {
     // One more line would not have fit.
     const more = { ...fitted, lines: l.lines.slice(0, fitted.lines.length + 1) };
     expect(byteLength({ type: "lyrics", v: 1, ...more })).toBeGreaterThan(MAX_BYTES);
+  });
+  it("keeps the romanised lines when dropping word timing is enough", () => {
+    const l = { ...synced(900, true), roman: Array(900).fill("reading") } as Extract<Lyrics, { synced: true }>;
+    expect(byteLength(l)).toBeGreaterThan(MAX_BYTES);
+    const fitted = fitLyrics(l) as Extract<Lyrics, { synced: true }>;
+    expect(fitted.words).toBeUndefined();
+    expect(fitted.roman).toHaveLength(900);
+  });
+  it("drops the romanised lines before any line, and keeps word timing that then fits", () => {
+    const l = { ...synced(3, true), roman: Array(3).fill("r".repeat(200)) } as Extract<Lyrics, { synced: true }>;
+    const fitted = fitLyrics(l, 500) as Extract<Lyrics, { synced: true }>;
+    expect(fitted.roman).toBeUndefined();
+    expect(fitted.words).toHaveLength(3);
+    expect(fitted.lines).toHaveLength(3);
+    expect(fitted.truncated).toBe(false);
+    const cut = fitLyrics(l, 120) as Extract<Lyrics, { synced: true }>;
+    expect(cut.roman).toBeUndefined();
+    expect(cut.truncated).toBe(true);
   });
   it("cuts plain lyrics too, and respects a smaller limit", () => {
     const plain: Lyrics = { key: "K1", synced: false, source: "x", truncated: false, lines: Array(100).fill("hello world") };

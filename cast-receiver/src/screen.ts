@@ -130,11 +130,17 @@ const renderLyrics = (lyrics: Lyrics | null): void => {
   rows = [];
   lyricsTrack.replaceChildren();
   if (!lyrics || lyrics.none || lyrics.lines.length === 0) return;
-  rows = lyricLines(lyrics).map(({ text, words }) => {
+  rows = lyricLines(lyrics).map(({ text, words, roman }) => {
     const line = el("p", "line");
     const segments = wordSegments(words);
     if (segments) for (const segment of segments) line.append(el("span", "word", segment));
     else line.textContent = text;
+    if (roman) {
+      const reading = el("span", "roman", roman);
+      // Read aloud it would double every line, in a voice made for another language.
+      reading.setAttribute("aria-hidden", "true");
+      line.append(reading);
+    }
     return { el: line, words, top: 0, height: 0 };
   });
   lyricsTrack.append(...rows.map((row) => row.el));

@@ -27,14 +27,18 @@ export const screenMode = (hasMedia: boolean, lyrics: Lyrics | null): Mode => {
 export const wordSegments = (words: WordTiming[] | null | undefined): string[] | null =>
   words && words.length > 0 ? words.map(([, , text]) => text) : null;
 
-/** The lines of shown lyrics with their word timing; an empty word list (a line without timing) becomes null. */
-export const lyricLines = (lyrics: Exclude<Lyrics, { none: true }>): { text: string; words: WordTiming[] | null }[] =>
-  lyrics.synced
+/** The lines of shown lyrics with their word timing and reading; an empty one of either becomes null. */
+export const lyricLines = (
+  lyrics: Exclude<Lyrics, { none: true }>,
+): { text: string; words: WordTiming[] | null; roman: string | null }[] => {
+  const roman = (i: number): string | null => lyrics.roman?.[i] || null;
+  return lyrics.synced
     ? lyrics.lines.map(([, text], i) => {
         const words = lyrics.words?.[i];
-        return { text, words: words && words.length > 0 ? words : null };
+        return { text, words: words && words.length > 0 ? words : null, roman: roman(i) };
       })
-    : lyrics.lines.map((text) => ({ text, words: null }));
+    : lyrics.lines.map((text, i) => ({ text, words: null, roman: roman(i) }));
+};
 
 /** How many of a line's words have started by `ms`; those are filled with the accent. */
 export const sungWords = (words: WordTiming[], ms: number): number => {

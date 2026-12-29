@@ -1,1 +1,1 @@
-{"type":"ready","v":1,"features":["queue","lyrics"],"maxBytes":60000}
+{"type":"ready","v":1,"features":["queue","lyrics","roman"],"maxBytes":60000}
