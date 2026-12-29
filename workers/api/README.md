@@ -19,7 +19,7 @@ A copy GitHub stops answering for is served for up to an hour, then not at all, 
 | `X-Sonor-Lang` | the app's UI language setting, when there is one |
 | `X-Sonor-Expires` | the beta's expiry date, when there is one |
 
-Each value keeps only `[A-Za-z0-9._:+-]` characters, is cut to 40. An empty `X-Sonor-Commit` records `unknown`, an empty `X-Sonor-Lang` or `X-Sonor-Expires` records `""`.
+Each value keeps only `[A-Za-z0-9._:+-]` characters and is cut to 40. An empty `X-Sonor-Commit` records `unknown`, an empty `X-Sonor-Lang` or `X-Sonor-Expires` records `""`.
 
 - `200` with the release as `application/json`. The release is the newest non-draft one, pre-releases included, by publish date.
 - `503` with `Retry-After: 60` and a JSON error when the copy is more than an hour old, counted from GitHub's last good answer. The apps fall back to GitHub directly, which corrects a stale copy.
@@ -46,8 +46,6 @@ The store link the answer carries is `IOS_STORE_URL` in `wrangler.jsonc`'s `vars
 ## What is recorded
 
 One Analytics Engine data point per `GET /v1/releases/latest` that is a real app check (dataset `sonor_release_checks`). It's written after the response is sent, so recording never delays the check.
-
-A request counts only when `X-Sonor-Version` is a release version (`1.2.3` or `1.2.3-beta.4`) and `X-Sonor-OS`, `X-Sonor-Arch` and `X-Sonor-Platform` are all present. Crawlers, curl and dev builds get the same response but aren't recorded.
 
 A request counts only when `X-Sonor-Version` is a release version (`1.2.3` or `1.2.3-beta.4`) and `X-Sonor-OS`, `X-Sonor-Arch` and `X-Sonor-Platform` are all present. Crawlers, curl and dev builds get the same response but aren't recorded.
 
@@ -116,7 +114,7 @@ Without the token the endpoint goes stale: the Cloudflare IPs the Worker shares 
 ## Layout
 
 - `src/index.ts`: routing, header clamping, the data point (recorded through `waitUntil`).
-- `src/state.ts`: the `ApiState` Durable Object (SQLite): the monthly salt, the cached release, the optional GitHub token.
+- `src/state.ts`: the `ApiState` Durable Object (SQLite): the monthly salt, the cached release, the published iOS build, the optional GitHub token.
 - `wrangler.jsonc`: the route (`api.sonor.fi`, no `workers.dev` URL), bindings (`API_STATE`, `RELEASE_CHECKS`, `UPSTREAM_CHECKS`), the SQLite migration, observability off.
 - `scripts/stats.sh`: prints the release check counts from the Analytics Engine dataset (see "Querying the counts").
 - `test/api.test.ts`: the tests, run inside workerd with `@cloudflare/vitest-plugin`. GitHub is stubbed, so they need no network.
@@ -144,7 +142,7 @@ pnpm exec wrangler login            # or export CLOUDFLARE_API_TOKEN and CLOUDFL
 pnpm --filter sonor-api exec wrangler deploy
 ```
 
-- The website is a separate Worker with static assets (`site/wrangler.jsonc`, the successor of Pages); `wrangler deploy` in `site/` creates it and its `sonor.fi` and `www.sonor.fi` custom domains. Its Worker (`site/src/index.ts`) redirects http to https and www to the apex, and adds HSTS and the other security headers to the page.
+- The website is a separate Worker with static assets (`site/wrangler.jsonc`); `wrangler deploy` in `site/`, after `pnpm --filter sonor-site build`, creates it and its `sonor.fi` and `www.sonor.fi` custom domains. Its Worker (`site/+server.ts`, with the rules in `site/src/edge.ts`) redirects http to https and www to the apex, and adds HSTS and the other security headers to the page.
 - The Worker deploy creates the Durable Object namespace, the `api.sonor.fi` DNS record and certificate. The zone `sonor.fi` must be on this Cloudflare account.
 - The Analytics Engine dataset is created on the first write, so it needs no setup.
 
@@ -159,7 +157,7 @@ Set up the environment once, in the repository's Settings:
 3. Optional: Required reviewers, to approve each deploy by hand.
 4. Environment secrets (not repository secrets): add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
-The token: create one from the "Edit Cloudflare Workers" template, scoped to the one account, and add Cloudflare Pages edit for the website deploy.
+The token: create one from the "Edit Cloudflare Workers" template, scoped to the one account.
 
-The workflow runs the tests, then `wrangler deploy` for this Worker, then `wrangler deploy` in `site/` for the website. The API deploy runs only when the repo variable `DEPLOY_API` is `true`.
-Pull requests run `typecheck`, `test` and the site check in `.github/workflows/ci.yml`, without secrets.
+The workflow runs the tests, then `wrangler deploy` for this Worker, then builds the website and runs `wrangler deploy` in `site/`. The API deploy runs only when the repo variable `DEPLOY_API` is `true`. After a deploy that changed `site/`, it pings IndexNow.
+Pull requests run `typecheck`, `test` and `build` in `.github/workflows/ci.yml`, without secrets.
