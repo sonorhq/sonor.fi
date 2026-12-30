@@ -35,6 +35,8 @@ Both site commands serve `http://localhost`. The http-to-https redirect applies 
 
 A push to `main` runs `.github/workflows/deploy.yml` in the `production` environment, the only place the Cloudflare secrets reach. It runs the tests, deploys the API Worker when the repo variable `DEPLOY_API` is `"true"`, builds the site with `POSTHOG_KEY`, runs `wrangler deploy` for the site, and pings IndexNow when `site/` changed.
 
+A new Sonor version gets one pull request here with everything it adds: the compare table, the feature cards, the privacy page if data handling changed, and new pictures of the screens that changed. Merge it as soon as that version is published, never before or days later.
+
 Do not deploy by hand unless the owner asks. Turn on cookieless tracking in PostHog before you set `POSTHOG_KEY`, or PostHog discards every event.
 
 ## Issues

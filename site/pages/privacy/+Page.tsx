@@ -7,7 +7,7 @@ export default function Page() {
   return (
     <article className="narrow-page policy">
       <h1>Privacy policy</h1>
-      <p className="updated">Last updated: 24 December 2026</p>
+      <p className="updated">Last updated: 30 December 2026</p>
 
       <p>
         Sonor is a music player for servers you choose. It has no accounts and no ads, and the app carries no
@@ -101,6 +101,12 @@ export default function Page() {
         When your server has no lyrics for a song, Sonor asks <a href="https://lrclib.net" target="_blank" rel="noopener noreferrer">LRCLIB</a> with the song's
         title, artist, album and length. LRCLIB sees your IP address. This is on by default; turn it off with Settings ›
         Privacy › Look up lyrics online.
+      </p>
+      <h3>The Japanese dictionary</h3>
+      <p>
+        Lyrics in other scripts are turned into Latin letters on your device, and the lyrics are sent nowhere for it.
+        Reading Japanese kanji needs a dictionary, which Sonor downloads from GitHub only when you press Download.
+        GitHub sees your IP address, as it does for any visitor.
       </p>
       <h3>Artist pictures from the web</h3>
       <p>

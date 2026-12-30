@@ -25,7 +25,7 @@ const NUDGE: Record<CompareHostId, Record<string, Nudge>> = {
   },
   "low-end": {
     [SONOR_ID]: [-14, 5, "end"],
-    jellybox: [0, 24, "middle"],
+    jellybox: [0, -12, "middle"],
     feishin: [-12, 7, "end"],
     octoplayer: [0, -14, "middle"],
     tauon: [10, 4, "start"],
