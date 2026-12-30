@@ -112,11 +112,11 @@ export const CORE_FEATURES: Feature[] = [
       src: "/screenshots/features/lyrics.webp",
       width: 1600,
       height: 1005,
-      alt: "Sonor's Lyrics panel beside an album page, with the line being sung highlighted word by word and the lines further away blurred.",
+      alt: "Sonor's Lyrics panel beside an album page, with the Japanese line being sung highlighted word by word, the same line in Latin letters under it, and the lines further away blurred.",
       ready: true,
       phone: {
         src: "/screenshots/phone/lyrics.webp",
-        alt: "Synced lyrics on the phone, with the line being sung highlighted and the lines further away blurred.",
+        alt: "Synced lyrics on the phone, with the Japanese line being sung highlighted, the same line in Latin letters under it, and the lines further away blurred.",
         ready: true,
       },
     },
