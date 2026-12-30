@@ -783,6 +783,13 @@ describe("iOS builds", () => {
     expect((await storedIos())?.version).toBe("0.2.0-beta.1");
   });
 
+  it("accepts the move from 0.1.0 betas to 1.0.0 betas, and never goes back", async () => {
+    expect((await publish({ version: "0.1.0-beta.35" })).status).toBe(200);
+    expect((await publish({ version: "1.0.0-beta.1" })).status).toBe(200);
+    expect((await publish({ version: "0.1.0-beta.36" })).status).toBe(409);
+    expect((await storedIos())?.version).toBe("1.0.0-beta.1");
+  });
+
   it("lets force overwrite a lower version", async () => {
     await publish({ version: "0.1.0-beta.3" });
     const res = await publish({ version: "0.1.0-beta.2", force: true });
