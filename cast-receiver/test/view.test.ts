@@ -150,16 +150,24 @@ describe("lyricLines", () => {
       truncated: false,
     };
     const rows = lyricLines(lyrics);
-    expect(rows[0]).toEqual({ text: "Timed line", words: [[0, 500, "Timed"], [500, 500, " "], [500, 1000, "line"]] });
-    expect(rows[1]).toEqual({ text: "Untimed line", words: null });
-    expect(rows[2]).toEqual({ text: "", words: null });
+    expect(rows[0]).toEqual({ text: "Timed line", words: [[0, 500, "Timed"], [500, 500, " "], [500, 1000, "line"]], roman: null });
+    expect(rows[1]).toEqual({ text: "Untimed line", words: null, roman: null });
+    expect(rows[2]).toEqual({ text: "", words: null, roman: null });
   });
   it("gives plain lines no words", () => {
     const lyrics: Lyrics = { key: "K1", synced: false, source: "lrclib", lines: ["a", "b"], truncated: false };
     expect(lyricLines(lyrics)).toEqual([
-      { text: "a", words: null },
-      { text: "b", words: null },
+      { text: "a", words: null, roman: null },
+      { text: "b", words: null, roman: null },
     ]);
+  });
+  it("gives each line its reading, and none for an empty one", () => {
+    const roman = ["sakura", ""];
+    const both: Exclude<Lyrics, { none: true }>[] = [
+      { key: "K1", synced: false, source: "x", lines: ["桜", "b"], roman, truncated: false },
+      { key: "K1", synced: true, source: "x", lines: [[0, "桜"], [1, "b"]], roman, truncated: false },
+    ];
+    for (const lyrics of both) expect(lyricLines(lyrics).map((row) => row.roman)).toEqual(["sakura", null]);
   });
 });
 

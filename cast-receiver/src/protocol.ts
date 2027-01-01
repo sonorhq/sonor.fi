@@ -5,7 +5,7 @@ export const VERSION = 1;
 export const MAX_BYTES = 60_000;
 export const MAX_TEXT = 200;
 export const MAX_NEXT = 5;
-export const FEATURES = ["queue", "lyrics"] as const;
+export const FEATURES = ["queue", "lyrics", "roman"] as const;
 
 export interface NextItem {
   key: string;
@@ -34,9 +34,11 @@ export type Lyrics =
       source: string;
       lines: [startMs: number, text: string][];
       words?: WordTiming[][];
+      /** One romanised reading per line, "" for a line without one. */
+      roman?: string[];
       truncated: boolean;
     }
-  | { key: string; none?: false; synced: false; source: string; lines: string[]; truncated: boolean };
+  | { key: string; none?: false; synced: false; source: string; lines: string[]; roman?: string[]; truncated: boolean };
 
 export interface State {
   /** True once a `hello` was answered. */
@@ -119,6 +121,12 @@ const parseQueue = (m: Record<string, unknown>): QueueInfo => {
   return { current: text(m.current, false), index, total, next: next.map(parseNext) };
 };
 
+const parseRoman = (raw: unknown, lines: number): string[] => {
+  const roman = list(raw);
+  if (roman.length !== lines) throw new Bad();
+  return roman.map((r) => text(r));
+};
+
 const parseLyrics = (m: Record<string, unknown>): Lyrics => {
   const key = text(m.key, false);
   if (m.none === true) return { key, none: true };
@@ -127,8 +135,11 @@ const parseLyrics = (m: Record<string, unknown>): Lyrics => {
   const truncated = m.truncated === undefined ? false : m.truncated;
   if (typeof truncated !== "boolean") throw new Bad();
   const lines = list(m.lines);
+  const roman = m.roman === undefined ? undefined : parseRoman(m.roman, lines.length);
   if (!m.synced) {
-    return { key, synced: false, source, lines: lines.map((l) => text(l)), truncated };
+    const plain: Lyrics = { key, synced: false, source, lines: lines.map((l) => text(l)), truncated };
+    if (roman) plain.roman = roman;
+    return plain;
   }
   const synced = lines.map((l): [number, string] => {
     const pair = list(l);
@@ -136,6 +147,7 @@ const parseLyrics = (m: Record<string, unknown>): Lyrics => {
     return [num(pair[0]), text(pair[1])];
   });
   const out: Lyrics = { key, synced: true, source, lines: synced, truncated };
+  if (roman) out.roman = roman;
   if (m.words !== undefined) {
     const words = list(m.words);
     if (words.length !== synced.length) throw new Bad();
@@ -219,28 +231,32 @@ export const activeLine = (lines: [number, string][], ms: number): number => {
 };
 
 /**
- * Reference implementation of the sender's size rule (drop word timing first, then cut lines from
- * the end and set `truncated`). The receiver never sends lyrics; this pins the rule down for the
- * fixtures and tests, and Sonor's Go sender implements the same rule.
+ * Reference implementation of the sender's size rule, pinned down for the tests; Sonor's Go sender
+ * implements it too. It cannot restore the Latin lines the sender folds into `roman`.
  */
 export const fitLyrics = (lyrics: Lyrics, maxBytes = MAX_BYTES): Lyrics => {
+  if (lyrics.none) return lyrics;
   // The limit applies to the whole message, envelope included.
   const size = (l: Lyrics): number => byteLength({ type: "lyrics", v: VERSION, ...l });
-  if (lyrics.none || size(lyrics) <= maxBytes) return lyrics;
-  let fitted: Lyrics = lyrics;
-  if (fitted.synced && fitted.words) {
-    const { words: _dropped, ...rest } = fitted;
-    fitted = rest;
-    if (size(fitted) <= maxBytes) return fitted;
-  }
+  const bare = (l: Lyrics): Lyrics => {
+    const copy = { ...l } as Lyrics & { words?: unknown };
+    delete copy.words;
+    return copy;
+  };
+  // Every line, without the word timing when that is what makes it fit.
+  const whole = (l: Lyrics): Lyrics | null => [l, bare(l)].find((c) => size(c) <= maxBytes) ?? null;
+  const { roman, ...found } = lyrics;
+  const complete = whole(lyrics) ?? (roman ? whole(found) : null);
+  if (complete) return complete;
+  const cut = bare(found) as Exclude<Lyrics, { none: true }>;
   // Binary search for the most lines that fit.
   let lo = 0;
-  let hi = fitted.lines.length;
+  let hi = cut.lines.length;
   while (lo < hi) {
     const mid = Math.ceil((lo + hi) / 2);
-    const candidate = { ...fitted, lines: fitted.lines.slice(0, mid), truncated: true } as Lyrics;
+    const candidate = { ...cut, lines: cut.lines.slice(0, mid), truncated: true } as Lyrics;
     if (size(candidate) <= maxBytes) lo = mid;
     else hi = mid - 1;
   }
-  return { ...fitted, lines: fitted.lines.slice(0, lo), truncated: true } as Lyrics;
+  return { ...cut, lines: cut.lines.slice(0, lo), truncated: true } as Lyrics;
 };
